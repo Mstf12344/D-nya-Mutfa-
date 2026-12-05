@@ -326,3 +326,50 @@ footer{border-top:1px solid var(--ink);font-size:12.5px;line-height:1.7;padding:
 @media (prefers-reduced-motion:no-preference){.pl{animation:plfloat 7s ease-in-out infinite;animation-delay:calc(var(--i)*-1.4s)}}
 @keyframes plfloat{50%{translate:0 -6px}}
 @media (max-width:900px){.pl-stage{border-left:0;padding-left:0;min-height:240px;aspect-ratio:1/.7}}
+
+/* ====== MOBİL: uygulama hissi + performans ====== */
+html{-webkit-tap-highlight-color:transparent}
+button,a,.chip,.pchip,.card{touch-action:manipulation}
+@media (max-width:900px),(pointer:coarse){
+  /* bulanıklık efektleri telefonu en çok yoran şeylerden: kapat, düz renk kullan */
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .bar{background:var(--surface)!important}
+  .card:hover,.pantry:hover{transform:none}
+  .card:hover .art img{transform:none}
+  .card{content-visibility:auto;contain-intrinsic-size:auto 132px}
+  .rv{transition-duration:.25s!important}
+}
+@media (max-width:640px){
+  .wrap{padding-left:14px;padding-right:14px}
+  /* alt menü: düz, atlas stilinde */
+  .mnav{background:var(--surface)!important;border-top:2px solid var(--ink);padding:0 0 env(safe-area-inset-bottom,0px)!important;gap:0}
+  .mnav button{border-radius:0!important;padding:9px 0 7px!important;min-height:58px;color:var(--muted)}
+  .mnav button+button{border-left:1px solid var(--line)}
+  .mnav .ml{font:600 10.5px var(--mono);letter-spacing:.02em}
+  .mnav button[aria-current="page"]{background:var(--ink)!important;color:var(--bg)!important}
+  .mnav .mi{filter:none;opacity:1;font-size:20px}
+  .mnav button[aria-current="page"] .mi{filter:invert(1)}
+  /* yemek asistanı düğmesi menünün üstünde, küçük ve yuvarlak */
+  .ai-fab{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;right:12px!important;width:52px;height:52px;padding:0!important;justify-content:center;gap:0}
+  .ai-fab{background:var(--ink)!important;border-radius:50%!important;box-shadow:0 6px 16px rgba(0,0,0,.3)!important}
+  .ai-fab .fab-ring{display:none}
+  .ai-fab #aiFabLbl{display:none}
+  .ai-fab>span:not(#aiFabLbl){width:52px!important;height:52px!important;background:transparent!important;font-size:27px!important}
+  /* tarif kartları: yatay, kompakt — ekranda 4-5 tarif görünür */
+  .grid{gap:10px}
+  .card{flex-direction:row;min-height:116px}
+  .card .art{width:108px;min-width:108px;height:auto!important;min-height:116px;border-bottom:0!important;border-right:1px solid var(--line);font-size:40px}
+  .card .art .fl{display:none}
+  .card .body{padding:10px 12px;gap:3px;min-width:0}
+  .card h3{font-size:16.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card p{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .meta{font-size:11.5px;gap:10px;padding-top:6px;flex-wrap:wrap}
+  .card .tags,.card .badges{display:none}
+  .card .fav{top:6px;right:6px;width:32px;height:32px}
+  /* dokunma hedefleri */
+  .chip,.pchip{min-height:40px}
+  select,.btn{min-height:44px}
+  /* kahraman: daha kısa */
+  .pl-stage{min-height:210px}
+  .sheet,.cook{border-radius:0}
+}
