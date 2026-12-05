@@ -5844,19 +5844,6 @@ function details(){
   var bar=D.createElement("div");bar.className="prog";bar.setAttribute("aria-hidden","true");D.body.appendChild(bar);
   var tick=0;function prog(){var h=D.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";tick=0}
   addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(prog)},{passive:true});prog();
-  if(!FINE)return;
-  var co=D.createElement("div");co.className="coords";co.setAttribute("aria-hidden","true");D.body.appendChild(co);
-  var ret=D.createElement("div");ret.className="reticle";ret.innerHTML="<i></i>";D.body.appendChild(ret);
-  var tx=0,ty=0,x=0,y=0,rr=0;
-  function loop(){x+=(tx-x)*.22;y+=(ty-y)*.22;ret.style.transform="translate("+x+"px,"+y+"px)";rr=requestAnimationFrame(loop)}
-  addEventListener("pointermove",function(e){
-    tx=e.clientX;ty=e.clientY;if(!ret.classList.contains("on")){ret.classList.add("on");x=tx;y=ty}
-    var lon=(e.clientX/innerWidth*360-180),lat=(90-e.clientY/innerHeight*180);
-    co.textContent=Math.abs(lat).toFixed(2)+"°"+(lat>=0?"N":"S")+"  "+Math.abs(lon).toFixed(2)+"°"+(lon>=0?"E":"W");
-    ret.classList.toggle("big",!!e.target.closest&&!!e.target.closest("a,button,.card,.chip,select,input"));
-    if(!rr&&!RM)rr=requestAnimationFrame(loop);if(RM){ret.style.transform="translate("+tx+"px,"+ty+"px)"}
-  },{passive:true});
-  D.addEventListener("pointerleave",function(){ret.classList.remove("on")});
 }
 function rail(){
   var items=[["rTop",".hero"],["rCuis","#cuisines"],["rPan","#pantry"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
