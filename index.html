@@ -3217,7 +3217,7 @@ function filtered(){
   if(state.sort==="fast")list.sort((a,b)=>a.mins-b.mins);
   else if(state.sort==="az")list.sort((a,b)=>L(a,"title").localeCompare(L(b,"title"),LANG));
   else if(state.sort==="kcal")list.sort((a,b)=>(a.kcal||9999)-(b.kcal||9999));
-  else{const ph=r=>r.src!=="wb"&&(r.img||photoUrl(r.key))?0:1; /* fotoğrafı olan yemekler önce, kendi içinde karışık dağılım */
+  else{const ph=r=>r.src!=="wb"?((r.img||photoUrl(r.key))?0:2):(r.wb&&!r.wb.drawn?1:2); /* fotoğrafı olan yemekler önce, kendi içinde karışık dağılım */
     list.sort((a,b)=>ph(a)-ph(b)||(state.country==="all"?mixRank(a)-mixRank(b):0))}
   return list;
 }
