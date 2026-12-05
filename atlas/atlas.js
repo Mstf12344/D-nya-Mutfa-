@@ -15,7 +15,7 @@ var TXT={
       ph:"Tarif, mutfak veya komut ara…",acts:"Eylemler",secs:"Bölümler",cuisines:"Mutfaklar",recipes:"Tarifler",none:"Sonuç yok",
       pantry:"Mutfağımda ne var?",wheel:"Yemek çarkı",fav:"Favorilerim",voice:"Şefin sesi",theme:"Temayı değiştir",acct:"Hesap / giriş",
       top:"Başa dön",toCuis:"Mutfaklara git",toRec:"Tariflere git",hintNav:"gezin",hintOpen:"aç",hintClose:"kapat",menu:"Menü",
-      rTop:"Başlangıç",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar dönsün"},
+      rTop:"Başlangıç",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar sana dönsün"},
   en:{cuis:"Cuisines",cuisSub:"Browse like an atlas: touch a country, get its recipes.",find:"Find a cuisine…",all:"Show all cuisines",less:"Show fewer",
       ph:"Search recipes, cuisines or commands…",acts:"Actions",secs:"Sections",cuisines:"Cuisines",recipes:"Recipes",none:"No results",
       pantry:"What's in my kitchen?",wheel:"Food wheel",fav:"My favourites",voice:"Chef's voice",theme:"Switch theme",acct:"Account / sign in",
@@ -157,6 +157,31 @@ function hairline(){
   start();
 }
 
+
+/* ---------- Gerçek yemek fotoğrafları: imleçle eğilen tabaklar ---------- */
+function plates(){
+  var host=D.querySelector(".hb-main");if(!host||host.querySelector(".pl-stage"))return;
+  var want=[["it-2",44,0,22],["es-0",36,40,0],["tr-4",31,64,50],["it-1",27,31,60],["th-0",24,78,4]],list=[];
+  try{want.forEach(function(w){var r=RECIPES.find(function(x){return x.key===w[0]});var u=r&&(r.img||photoUrl(r.key));if(u)list.push({r:r,u:u,d:w[1],x:w[2],y:w[3]})})}catch(e){}
+  if(!list.length)return;
+  var st=D.createElement("div");st.className="pl-stage";
+  st.innerHTML=list.map(function(o,i){var nm="";try{nm=L(o.r,"title")}catch(e){nm=o.r.title}
+    return '<button type="button" class="pl" data-k="'+o.r.key+'" style="--d:'+o.d+'%;left:'+o.x+'%;top:'+o.y+'%;--i:'+i+'" aria-label="'+nm.replace(/"/g,"&quot;")+'"><span class="pl-i"><img src="'+o.u+'" alt="" loading="eager"></span><span class="pl-n">'+nm.replace(/</g,"&lt;")+'</span></button>'}).join("");
+  host.appendChild(st);
+  st.querySelectorAll(".pl").forEach(function(b){b.addEventListener("click",function(){try{openSheet(b.dataset.k)}catch(e){}})});
+  if(RM||!FINE)return;
+  var px=0,py=0,run=0,cx=0,cy=0;
+  function frame(){cx+=(px-cx)*.1;cy+=(py-cy)*.1;
+    st.querySelectorAll(".pl").forEach(function(b,i){var k=1+i*.18;
+      b.style.setProperty("--ry",(cx*16*k).toFixed(2)+"deg");b.style.setProperty("--rx",(-cy*14*k).toFixed(2)+"deg");
+      b.style.setProperty("--tx",(cx*-10*k).toFixed(1)+"px");b.style.setProperty("--ty",(cy*-8*k).toFixed(1)+"px");
+      b.style.setProperty("--gx",(50+cx*40)+"%");b.style.setProperty("--gy",(40+cy*40)+"%")});
+    run=(Math.abs(px-cx)>.002||Math.abs(py-cy)>.002)?requestAnimationFrame(frame):0}
+  D.addEventListener("pointermove",function(e){var r=st.getBoundingClientRect();
+    px=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(innerWidth/2)));py=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(innerHeight/2)));
+    if(!run)run=requestAnimationFrame(frame)},{passive:true});
+}
+
 /* ---------- Mutfak bölümü: başlık, arama, katlama ---------- */
 function cuisines(){
   var chips=$("chips"),f=D.querySelector(".filters");if(!chips||!f||D.querySelector(".cu-head"))return;
@@ -264,7 +289,7 @@ function palette(){
 /* ---------- Başlat ---------- */
 function init(){
   try{icons()}catch(e){}
-  try{hairline()}catch(e){console.warn("hairline",e)}
+  try{plates()}catch(e){console.warn("plates",e)}
   try{cuisines()}catch(e){console.warn("cuisines",e)}
   try{palette()}catch(e){console.warn("palette",e)}
   try{reveal()}catch(e){}

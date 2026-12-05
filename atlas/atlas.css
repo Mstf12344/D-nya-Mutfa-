@@ -308,3 +308,21 @@ footer{border-top:1px solid var(--ink);font-size:12.5px;line-height:1.7;padding:
   .au-main{width:calc(100% - 24px)}
   .au-card{box-shadow:4px 4px 0 var(--ink)!important}
 }
+
+/* ---------- Gerçek tabaklar ---------- */
+.pl-stage{position:relative;aspect-ratio:1/.82;min-height:280px;border-left:1px dashed var(--line);padding-left:var(--space-4);perspective:900px}
+.pl-stage::before{content:"";position:absolute;inset:6% 4% 4% 8%;border-radius:50%;border:1px dashed var(--line);opacity:.8;pointer-events:none}
+.pl-stage::after{content:"";position:absolute;inset:18% 14% 16% 18%;border-radius:50%;border:1px dashed var(--line);opacity:.6;pointer-events:none}
+.pl{position:absolute;width:var(--d);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);
+  transform:translate3d(var(--tx,0),var(--ty,0),0) rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d;will-change:transform;transition:filter .2s}
+.pl-i{display:block;position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 5px var(--surface),0 0 0 6px var(--ink),0 22px 26px -14px rgba(20,38,43,.55)}
+.pl-i img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform .5s var(--ease)}
+.pl-i::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--gx,40%) var(--gy,30%),rgba(255,255,255,.34),transparent 46%)}
+.pl:hover .pl-i img{transform:scale(1.22)}
+.pl:hover .pl-i{box-shadow:0 0 0 5px var(--surface),0 0 0 6px var(--accent),0 26px 30px -14px rgba(20,38,43,.6)}
+.pl-n{position:absolute;left:50%;top:100%;margin-top:10px;transform:translateX(-50%);white-space:nowrap;font:500 11.5px var(--mono);color:var(--muted);background:var(--bg);padding:1px 6px;opacity:0;transition:opacity .2s}
+.pl:hover .pl-n,.pl:focus-visible .pl-n{opacity:1;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.pl{animation:plfloat 7s ease-in-out infinite;animation-delay:calc(var(--i)*-1.4s)}}
+@keyframes plfloat{50%{translate:0 -6px}}
+@media (max-width:900px){.pl-stage{border-left:0;padding-left:0;min-height:240px;aspect-ratio:1/.7}}
