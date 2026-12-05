@@ -15,12 +15,12 @@ var TXT={
       ph:"Tarif, mutfak veya komut ara…",acts:"Eylemler",secs:"Bölümler",cuisines:"Mutfaklar",recipes:"Tarifler",none:"Sonuç yok",
       pantry:"Mutfağımda ne var?",wheel:"Yemek çarkı",fav:"Favorilerim",voice:"Şefin sesi",theme:"Temayı değiştir",acct:"Hesap / giriş",
       top:"Başa dön",toCuis:"Mutfaklara git",toRec:"Tariflere git",hintNav:"gezin",hintOpen:"aç",hintClose:"kapat",menu:"Menü",
-      rTop:"Başlangıç",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"Eller kenarda, tencereler seninle"},
+      rTop:"Başlangıç",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar dönsün"},
   en:{cuis:"Cuisines",cuisSub:"Browse like an atlas: touch a country, get its recipes.",find:"Find a cuisine…",all:"Show all cuisines",less:"Show fewer",
       ph:"Search recipes, cuisines or commands…",acts:"Actions",secs:"Sections",cuisines:"Cuisines",recipes:"Recipes",none:"No results",
       pantry:"What's in my kitchen?",wheel:"Food wheel",fav:"My favourites",voice:"Chef's voice",theme:"Switch theme",acct:"Account / sign in",
       top:"Back to top",toCuis:"Go to cuisines",toRec:"Go to recipes",hintNav:"navigate",hintOpen:"open",hintClose:"close",menu:"Menu",
-      rTop:"Start",rCuis:"Cuisines",rPan:"Pantry",rRec:"Recipes",cap:"Move the pointer, the pots follow"}
+      rTop:"Start",rCuis:"Cuisines",rPan:"Pantry",rRec:"Recipes",cap:"Move the pointer, the dishes turn"}
 };
 function T(k){return TXT[lang()][k]}
 
@@ -67,7 +67,7 @@ function sweep(){D.querySelectorAll(CLEAN_SEL+",#sheetBody p").forEach(function(
 function hairline(){
   var host=D.querySelector(".hb-main");if(!host||host.querySelector(".hl-stage"))return;
   var stage=D.createElement("div");stage.className="hl-stage";
-  stage.innerHTML='<svg viewBox="0 0 680 380" role="img" aria-label="'+(lang()==="en"?"Line drawings of a pot, a cutting board with a knife, a stove and a jar":"Tencere, bıçaklı kesme tahtası, ocak ve kavanoz çizgi çizimleri")+'"></svg><span class="hl-cap">'+T("cap")+'</span>';
+  stage.innerHTML='<svg viewBox="0 0 680 380" role="img" aria-label="'+(lang()==="en"?"Line drawings of a pizza, a bowl of soup, a burger and sushi":"Pizza, çorba kasesi, hamburger ve suşi çizgi çizimleri")+'"></svg><span class="hl-cap">'+T("cap")+'</span>';
   host.appendChild(stage);
   var S=stage.querySelector("svg"),NS="http://www.w3.org/2000/svg",SC=54;
   function mk(t,a){var e=D.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
@@ -84,13 +84,31 @@ function hairline(){
   function cyl(cx,cy,cz,r,h,o){o=o||{};var n=26,b=[],t=[];
     for(var i=0;i<n;i++){var a=i/n*6.2832;b.push([cx+r*Math.cos(a),cy,cz+r*Math.sin(a)]);t.push([cx+r*Math.cos(a),cy+h,cz+r*Math.sin(a)])}
     return {t:"cyl",b:b,u:t,a:o.a,c:[cx,cy+h/2,cz],pv:o.pv,ry:o.ry}}
+  function frus(cx,cy,cz,r0,r1,h,o){o=o||{};var n=26,b=[],t=[];
+    for(var i=0;i<n;i++){var a=i/n*6.2832;b.push([cx+r0*Math.cos(a),cy,cz+r0*Math.sin(a)]);t.push([cx+r1*Math.cos(a),cy+h,cz+r1*Math.sin(a)])}
+    return {t:"cyl",b:b,u:t,a:o.a,c:[cx,cy+h/2,cz],pv:o.pv,ry:o.ry}}
+  function line(x1,y1,z1,x2,y2,z2,o){o=o||{};return {t:"line",p:[[x1,y1,z1],[x2,y2,z2]],a:o.a,c:[(x1+x2)/2,(y1+y2)/2+.01,(z1+z2)/2]}}
   function ring(cx,cy,cz,r,o){o=o||{};var n=26,p=[];for(var i=0;i<n;i++){var a=i/n*6.2832;p.push([cx+r*Math.cos(a),cy,cz+r*Math.sin(a)])}
     return {t:"ring",p:p,a:o.a,c:[cx,cy,cz]}}
+  function grp(P,g){P.forEach(function(x){if(!x.g)x.g=g});return P}
+  function pizza(){var P=[cyl(0,0,0,1.35,.12)],i,a;
+    for(i=0;i<6;i++){a=i/6*6.2832+.3;P.push(line(0,.125,0,1.35*Math.cos(a),.125,1.35*Math.sin(a)))}
+    [[.55,.2],[-.5,.4],[.1,-.65],[-.45,-.5],[.75,-.35]].forEach(function(q){P.push(cyl(q[0],.12,q[1],.2,.04,{a:1}))});
+    P.push(ring(0,.125,0,1.12));
+    return grp(P,[0,0])}
+  function bowl(){var P=[frus(0,0,0,.5,1.15,.85),ring(0,.78,0,.98,{a:1}),ring(.25,.78,.2,.42),ring(-.35,.78,-.2,.3),
+    box(.3,1.02,0,1.5,.07,.07,{pv:[0,0,0],ry:.5}),box(.3,1.02,.22,1.5,.07,.07,{pv:[0,0,0],ry:.5})];return grp(P,[0,0])}
+  function burger(){return grp([frus(0,0,0,1.0,1.05,.28),cyl(0,.28,0,1.08,.2),box(0,.5,0,1.95,.05,1.95,{a:1,pv:[0,0,0],ry:.78}),
+    cyl(0,.55,0,1.1,.07),frus(0,.62,0,1.12,.55,.55),
+    cyl(-.3,1.17,.1,.07,.03,{a:0}),cyl(.2,1.14,-.25,.07,.03),cyl(.25,1.1,.3,.07,.03),cyl(-.1,1.19,-.15,.07,.03)],[0,0])}
+  function maki(){var P=[],pos=[[-.62,-.5],[.62,-.5],[0,.55]];
+    pos.forEach(function(q){var A=[cyl(q[0],0,q[1],.5,.55),ring(q[0],.55,q[1],.33),cyl(q[0],.55,q[1],.14,.02,{a:1})];grp(A,[q[0],q[1]]);P=P.concat(A)});
+    return P}
   var OBJ=[
-    {x:110,y:290,k:.0,parts:[cyl(0,0,0,1,1,{}),box(-1.2,.72,0,.34,.14,.2),box(1.2,.72,0,.34,.14,.2),cyl(0,1,0,1.05,.15),cyl(0,1.15,0,.17,.17,{a:1})],steam:[[-22,-118],[8,-126]]},
-    {x:285,y:290,k:.5,parts:[box(0,.09,0,2.7,.18,1.8),box(-.4,.23,.15,1.25,.05,.3,{pv:[-.4,0,.15],ry:.4}),box(.62,.27,.0,.62,.1,.16,{a:1,pv:[-.4,0,.15],ry:.4})],steam:[]},
-    {x:470,y:292,k:1.0,parts:[box(0,.5,0,2.3,1,2),ring(-.52,1,-.48,.34,{a:1}),ring(.52,1,-.48,.34),ring(-.52,1,.5,.34),ring(.52,1,.5,.34),cyl(-.7,1,-.92,.09,.14),cyl(.7,1,-.92,.09,.14)],steam:[]},
-    {x:600,y:290,k:1.5,parts:[cyl(0,0,0,.56,1.35),cyl(0,1.35,0,.62,.2,{a:1})],steam:[]}
+    {x:112,y:292,k:.0,parts:pizza(),steam:[]},
+    {x:285,y:292,k:.5,parts:bowl(),steam:[[-26,-92],[8,-100]]},
+    {x:452,y:296,k:1.0,parts:burger(),steam:[]},
+    {x:588,y:292,k:1.5,parts:maki(),steam:[]}
   ];
   /* sabit DOM */
   OBJ.forEach(function(o){
@@ -111,7 +129,7 @@ function hairline(){
   function draw(o,th){
     var calls=[],parts=o.parts.map(function(pt,idx){
       function T3(p){p=rp(p,pt.pv,pt.ry);return rot(p,th)}
-      var c=T3(pt.c);return {pt:pt,T3:T3,d:depth(c),y:pt.c[1],idx:idx}});
+      var c=T3(pt.g?[pt.g[0],0,pt.g[1]]:pt.c);return {pt:pt,T3:T3,d:depth(c),y:pt.c[1],idx:idx}});
     parts.sort(function(a,b){return Math.abs(a.d-b.d)>.04?a.d-b.d:(a.y-b.y||a.idx-b.idx)});
     parts.forEach(function(q){var pt=q.pt,cls=pt.a?" hl-a":"";
       if(pt.t==="box"){var V=pt.v.map(q.T3),fs=pt.F.map(function(f){var dd=0;f.forEach(function(i){dd+=depth(V[i])});return {f:f,d:dd/4}});
@@ -119,7 +137,7 @@ function hairline(){
         fs.forEach(function(f){calls.push([path(f.f.map(function(i){return proj(V[i])}),1),"hl-f"+cls])})}
       else if(pt.t==="cyl"){var B=pt.b.map(q.T3).map(proj),U=pt.u.map(q.T3).map(proj);
         calls.push([path(hull(B.concat(U)),1),"hl-f"+cls]);calls.push([path(U,1),"hl-f"+cls])}
-      else{calls.push([path(pt.p.map(q.T3).map(proj),1),"hl-s"+cls])}});
+      else if(pt.t==="line"){calls.push([path(pt.p.map(q.T3).map(proj),0),"hl-s"+cls])}else{calls.push([path(pt.p.map(q.T3).map(proj),1),"hl-s"+cls])}});
     for(var i=0;i<o.pool.length;i++){var c=calls[i];if(c){o.pool[i].setAttribute("d",c[0]);o.pool[i].setAttribute("class",c[1])}else if(o.pool[i].getAttribute("d"))o.pool[i].setAttribute("d","")}
   }
   var base=.62,yaw=base,tgt=base,px=.5,active=0,run=0,vis=1,t0=performance.now();
