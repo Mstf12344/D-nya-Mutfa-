@@ -2912,6 +2912,7 @@ const WB_ART_TYPES=[
 function wbArtType(r){
   const t=(r.title+" "+(r.wbCourse||"")).toLowerCase();
   const c=r.wbCourse||"";
+  if(/b[oö]rek|samosa|empanada|pasty|pasties|filled pastr|spring roll/.test(t))return"bread";
   if(c==="Beverage")return"drink";if(c==="Sauce")return"sauce";if(c==="Dessert")return"dessert";if(c==="Bread")return"bread";if(c==="Soup")return"soup";if(c==="Salad")return"salad";
   const hit=WB_ART_TYPES.find(([,re])=>re.test(t));return hit?hit[0]:"plate";
 }
@@ -3168,7 +3169,10 @@ document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IM
     if(!r&&im.alt)r=RECIPES.find(x=>L(x,"title")===im.alt);
     if(r&&r.src==="wb"){im.src=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country});return}}catch(_){}
   im.alt="";im.style.visibility="hidden"},true);
-function artHTML(r){const u=r.img||photoUrl(r.key);return u?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy">`:r.emoji}
+function thumbUrl(r){ /* Wikibooks fotoğrafları çoğunlukla çizim/tarama; listede sitenin kendi çizimi, detayda özgün görsel */
+  if(r.src==="wb"&&r.wb&&!r.wb.drawn)return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
+  return r.img||photoUrl(r.key)}
+function artHTML(r){const u=thumbUrl(r);return u?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy">`:r.emoji}
 let PROFILE=(()=>{
   const ok=n=>{try{const u=JSON.parse(localStorage.getItem("bm-auth-users")||"{}");return !!(n&&u[String(n).trim().replace(/\s+/g," ").toLocaleLowerCase("tr")]&&store.get("bm-profiles",{})[n])}catch(e){return false}};
   try{const s=sessionStorage.getItem("bm-session");if(s){const n=JSON.parse(s);if(ok(n))return n}}catch(e){}
@@ -3212,7 +3216,7 @@ function filtered(){
   if(state.sort==="fast")list.sort((a,b)=>a.mins-b.mins);
   else if(state.sort==="az")list.sort((a,b)=>L(a,"title").localeCompare(L(b,"title"),LANG));
   else if(state.sort==="kcal")list.sort((a,b)=>(a.kcal||9999)-(b.kcal||9999));
-  else{const ph=r=>r.src!=="wb"?((r.img||photoUrl(r.key))?0:2):(r.wb&&!r.wb.drawn?1:2); /* fotoğrafı olan yemekler önce, kendi içinde karışık dağılım */
+  else{const ph=r=>r.src!=="wb"&&(r.img||photoUrl(r.key))?0:1; /* fotoğrafı olan yemekler önce, kendi içinde karışık dağılım */
     list.sort((a,b)=>ph(a)-ph(b)||(state.country==="all"?mixRank(a)-mixRank(b):0))}
   return list;
 }
@@ -3544,7 +3548,7 @@ function renderPantryResults(keep){
   if(!res.length){box.innerHTML=`<p class="p-empty">${t("pNone")}</p>`;return}
   const allRes=res;res=res.slice(0,pantryShow);
   box.innerHTML=`<h3 class="p-rtitle">${t("pResTitle",allRes.length)}</h3><div class="p-grid">${res.map(x=>{
-    const r=x.r,pct=Math.round(x.have/x.total*100),u=r.img||photoUrl(r.key),full=!x.miss.length;
+    const r=x.r,pct=Math.round(x.have/x.total*100),u=thumbUrl(r),full=!x.miss.length;
     const shown=x.miss.slice(0,6),more=x.miss.length-shown.length;
     return `<button class="p-card${full?" full":""}" data-key="${r.key}" style="--c:${col(r.country)}">
       <div class="p-thumb">${u?`<img src="${u}" alt="" loading="lazy">`:r.emoji}</div>
@@ -5528,7 +5532,7 @@ function whDishStage(c){
   let ds=whDishes(c).slice();const mixH=(h,t,w)=>{const p=x=>parseInt(h.slice(x,x+2),16),q=x=>parseInt(t.slice(x,x+2),16);return "#"+[1,3,5].map(i=>Math.round(p(i)*(1-w)+q(i)*w).toString(16).padStart(2,"0")).join("")};
   const shades=[c.color,mixH(c.color,"#000000",.32),mixH(c.color,"#ffffff",.22)];
   if(ds.length>12){for(let i=ds.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ds[i],ds[j]]=[ds[j],ds[i]]}ds.length=12}
-  WH.items=ds.map((r,i)=>({ref:r,label:L(r,"title"),color:shades[ds.length%3===1&&i===ds.length-1&&i>0?1:i%(ds.length===2?2:3)],img:r.img||photoUrl(r.key),emoji:r.emoji||"🍽️"}));
+  WH.items=ds.map((r,i)=>({ref:r,label:L(r,"title"),color:shades[ds.length%3===1&&i===ds.length-1&&i>0?1:i%(ds.length===2?2:3)],img:thumbUrl(r),emoji:r.emoji||"🍽️"}));
   whSteps();
   if(ds.length===1){whDraw(WH.items.concat(WH.items));$("whSpin").disabled=true;$("whMsg").textContent=whT("only");whShowDish(ds[0]);return}
   whDraw(WH.items);$("whSpin").disabled=false;$("whMsg").textContent=whT("hintD")(CN(c),ds.length);
