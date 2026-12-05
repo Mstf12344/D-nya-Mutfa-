@@ -3169,8 +3169,9 @@ document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IM
     if(!r&&im.alt)r=RECIPES.find(x=>L(x,"title")===im.alt);
     if(r&&r.src==="wb"){im.src=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country});return}}catch(_){}
   im.alt="";im.style.visibility="hidden"},true);
-function thumbUrl(r){ /* Wikibooks fotoğrafları çoğunlukla çizim/tarama; listede sitenin kendi çizimi, detayda özgün görsel */
-  if(r.src==="wb"&&r.wb&&!r.wb.drawn)return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
+const WB_BAD_IMG=new Set([129664, 129762]); /* görseli çizim/şema olan tarifler: yerine sitenin kendi çizimi */
+function thumbUrl(r){
+  if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId))return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
   return r.img||photoUrl(r.key)}
 function artHTML(r){const u=thumbUrl(r);return u?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy">`:r.emoji}
 let PROFILE=(()=>{
