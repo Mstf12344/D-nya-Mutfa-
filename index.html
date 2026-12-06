@@ -6934,7 +6934,6 @@ const _rs4=renderSheet;renderSheet=function(){_rs4.apply(this,arguments);try{add
 
 /* ---------- giriş noktaları ---------- */
 const mb=document.getElementById("moodBox");
-if(mb){const d=document.createElement("div");d.className="tools-row";d.id="toolsRow";mb.insertAdjacentElement("afterend",d)}
 function paintTools(){const d=$("toolsRow");if(!d)return;d.innerHTML=`<button type="button" id="tlConv">⚖️ ${esc(T("conv"))}<small>${esc(T("convS"))}</small></button><button type="button" id="tlQuiz">🧠 ${esc(T("quiz"))}<small>${esc(T("quizS"))}</small></button>`;$("tlConv").onclick=openConv;$("tlQuiz").onclick=openQuiz}
 const ml=document.querySelector("#msSheet .ms-list");
 if(ml){[["msConv","⚖️",openConv],["msQuiz","🧠",openQuiz]].forEach(([id,ic,fn])=>{const b=document.createElement("button");b.className="ms-row";b.id=id;b.innerHTML=`<span>${ic}</span><b></b><em>›</em>`;b.onclick=fn;ml.insertBefore(b,ml.firstChild)})}
