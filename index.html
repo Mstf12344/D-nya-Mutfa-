@@ -6297,7 +6297,7 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){set
 <!--/ATLAS-JS-->
 <style>
 .pwa-pill{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:140;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:var(--ink,#1a1a1a);color:var(--bg,#fff);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:600 13.5px var(--sans,system-ui)}
-.pwa-pill button{border:0;border-radius:999px;padding:8px 14px;font:700 13px inherit;cursor:pointer;background:#B7351C;color:#fff}
+.pwa-pill button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;background:#B7351C;color:#fff}
 .pwa-pill .x{background:transparent;color:inherit;opacity:.7;padding:6px 8px;font-size:16px}
 .pwa-off{position:fixed;top:0;left:0;right:0;z-index:300;text-align:center;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;background:#8a5a00;color:#fff;font:600 12.5px var(--sans,system-ui)}
 </style>
@@ -6343,11 +6343,11 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){set
 .srv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .srv b{font:700 13px var(--mono,monospace);letter-spacing:.02em}
 .srv .st{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.srv .st button{width:36px;height:34px;border:0;background:transparent;color:var(--ink);font:700 18px/1 inherit;cursor:pointer}
+.srv .st button{width:36px;height:34px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:18px;line-height:1;font-family:inherit;cursor:pointer}
 .srv .st output{min-width:34px;text-align:center;font:800 15px var(--mono,monospace)}
-.srv .rs{margin-left:auto;border:0;background:none;color:var(--accent,#B7351C);font:600 12.5px inherit;cursor:pointer;text-decoration:underline}
+.srv .rs{margin-left:auto;border:0;background:none;color:var(--accent,#B7351C);font-weight:600;font-size:12.5px;font-family:inherit;cursor:pointer;text-decoration:underline}
 .shop-add{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.shop-add button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 13px inherit;cursor:pointer}
+.shop-add button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
 .shop-add button.p{background:var(--ink);color:var(--bg)}
 #shopSheet .sl-grp{margin:14px 0 4px;font:700 12px var(--mono,monospace);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 #shopSheet .sl-i{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
@@ -6356,7 +6356,7 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){set
 #shopSheet .sl-i.d span{text-decoration:line-through;opacity:.5}
 #shopSheet .sl-i .x{border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer;padding:4px 8px}
 #shopSheet .sl-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-#shopSheet .sl-bar button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 13px inherit;cursor:pointer}
+#shopSheet .sl-bar button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
 #shopSheet .sl-bar button.p{background:var(--ink);color:var(--bg)}
 #shopSheet{max-height:86vh;overflow:auto}
 #shopBtn .sb{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:#B7351C;color:#fff;font:700 10.5px/17px var(--mono,monospace);text-align:center;padding:0 4px}
@@ -6479,7 +6479,7 @@ window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("shopSheet").hidde
 .dtr h3{margin:4px 0 2px;font:500 clamp(20px,5vw,28px) var(--serif,Georgia,serif);line-height:1.15}
 .dtr p{margin:0 0 10px;color:var(--muted);font-size:14px}
 .dtr .ac{display:flex;gap:8px;flex-wrap:wrap}
-.dtr .ac button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 13px inherit;cursor:pointer}
+.dtr .ac button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
 .dtr .ac button.p{background:var(--ink);color:var(--bg)}
 @media (max-width:520px){.dtr{grid-template-columns:104px 1fr;gap:12px;padding:12px}.dtr .di{width:104px;height:104px}}
 #planSheet{max-height:90vh;overflow:auto}
@@ -6489,20 +6489,20 @@ window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("shopSheet").hidde
 .pl-it{display:flex;align-items:center;gap:10px;padding:4px 0}
 .pl-it .th{width:42px;height:42px;border-radius:10px;overflow:hidden;background:var(--bg);display:grid;place-items:center;flex:none}
 .pl-it .th img{width:100%;height:100%;object-fit:cover}
-.pl-it button.o{flex:1;text-align:left;border:0;background:none;color:var(--ink);font:600 15px inherit;cursor:pointer;padding:6px 0}
+.pl-it button.o{flex:1;text-align:left;border:0;background:none;color:var(--ink);font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;padding:6px 0}
 .pl-it .x{border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer;padding:4px 8px}
-.pl-add{border:1.5px dashed var(--line);background:none;color:var(--muted);border-radius:999px;padding:6px 12px;font:600 12.5px inherit;cursor:pointer;margin-top:2px}
+.pl-add{border:1.5px dashed var(--line);background:none;color:var(--muted);border-radius:999px;padding:6px 12px;font-weight:600;font-size:12.5px;font-family:inherit;cursor:pointer;margin-top:2px}
 .pl-pick{margin:8px 0 2px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .pl-pick input{width:100%;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:10px;padding:9px 12px;font:inherit;background:var(--surface);color:var(--ink)}
 .pl-res{max-height:220px;overflow:auto;margin-top:6px}
-.pl-res button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 4px;font:600 14px inherit;cursor:pointer;border-bottom:1px solid var(--line)}
+.pl-res button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 4px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;border-bottom:1px solid var(--line)}
 .pl-res .th{width:36px;height:36px;border-radius:8px;overflow:hidden;background:var(--surface);display:grid;place-items:center;flex:none}
 .pl-res .th img{width:100%;height:100%;object-fit:cover}
 .pl-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.pl-bar button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 13px inherit;cursor:pointer}
+.pl-bar button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
 .pl-bar button.p{background:var(--ink);color:var(--bg)}
 .plan-days{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.plan-days button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 11px;font:700 12.5px inherit;cursor:pointer}
+.plan-days button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 11px;font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer}
 @media (max-width:640px){.bar #planBtn{display:none!important}}
 </style>
 <div class="pm-scrim" id="planScrim" hidden></div>
@@ -6590,7 +6590,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("planSheet").hidden)close
 <style id="subCss">
 .ing li{position:relative}
 .ing li label{padding-right:46px}
-.sub-b{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:32px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:700 15px/1 inherit;cursor:pointer}
+.sub-b{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:32px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
 .sub-b[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sub-p{list-style:none;margin:0;padding:12px 14px;background:var(--bg);border-left:3px solid var(--accent,#B7351C);border-bottom:1px solid var(--line);font-size:14.5px}
 .sub-p b{display:block;font:700 12px var(--mono,monospace);letter-spacing:.04em;text-transform:uppercase;color:var(--accent,#B7351C);margin-bottom:6px}
@@ -6702,7 +6702,7 @@ window.__subRule=rule;
 .mood h3{margin:0 0 4px;font:500 clamp(20px,5vw,26px) var(--serif,Georgia,serif)}
 .mood>p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .mood-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.mood-chips button{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font:700 13.5px inherit;cursor:pointer}
+.mood-chips button{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}
 .mood-chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .mood-res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mood-res button.m{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;overflow:hidden;cursor:pointer;color:var(--ink);padding:0}
@@ -6710,7 +6710,7 @@ window.__subRule=rule;
 .mood-res .im img{width:100%;height:100%;object-fit:cover;display:block}
 .mood-res .tx{padding:8px 9px 10px;font:700 13px/1.25 inherit}
 .mood-res .tx small{display:block;margin-top:3px;font-weight:500;color:var(--muted);font-size:11.5px}
-.mood-more{margin-top:10px;border:0;background:none;color:var(--accent,#B7351C);font:700 13px inherit;cursor:pointer;text-decoration:underline}
+.mood-more{margin-top:10px;border:0;background:none;color:var(--accent,#B7351C);font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;text-decoration:underline}
 @media (max-width:520px){.mood-res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mood-res .tx{font-size:12px}}
 #passSheet{max-height:90vh;overflow:auto}
 .pass-top{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
@@ -6800,6 +6800,148 @@ const _rh2=renderHero;renderHero=function(){_rh2.apply(this,arguments);try{paint
 const _lp=typeof loadProfileData==="function"?loadProfileData:null;if(_lp)loadProfileData=function(){const r=_lp.apply(this,arguments);if(!$("passSheet").hidden)paintPass();return r};
 lab();paintMood();addDayBtn();
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("passSheet").hidden)closePass()});
+})();
+</script>
+<style id="toolsCss">
+.tools-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.tools-row button{flex:1 1 150px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;text-align:left}
+.tools-row button small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+#convSheet,#quizSheet{max-height:92vh;overflow:auto}
+.cv-tabs{display:flex;gap:6px;margin:6px 0 12px}.cv-tabs button{flex:1;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}.cv-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.cv-row label{display:flex;flex-direction:column;gap:4px;font:700 11.5px var(--mono,monospace);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cv-row input,.cv-row select,#cvIng{width:100%;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:10px;padding:10px;font-weight:600;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.cv-out{margin:14px 0 6px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:800 26px var(--serif,Georgia,serif);text-align:center;word-break:break-word}
+.cv-out small{display:block;font-weight:500;font-size:12.5px;font-family:inherit;color:var(--muted);margin-top:4px}
+.cv-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cv-quick span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-weight:600;font-size:12.5px;font-family:inherit;background:var(--surface)}
+.qz-q{margin:6px 0 12px;text-align:center}.qz-q .ph{width:100%;max-width:340px;aspect-ratio:1/1;margin:8px auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:60px}
+.qz-q .ph img{width:100%;height:100%;object-fit:cover}
+.qz-q h3{margin:6px 0;font:500 20px var(--serif,Georgia,serif)}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qz-opts button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 8px;font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.qz-opts button.ok{background:#2f8f4e;color:#fff;border-color:#2f8f4e}.qz-opts button.no{background:#c0392b;color:#fff;border-color:#c0392b}
+.qz-meta{display:flex;justify-content:space-between;font:700 12px var(--mono,monospace);color:var(--muted);margin-bottom:4px}
+.qz-end{text-align:center;padding:10px 0}.qz-end .big{font:800 54px var(--serif,Georgia,serif)}.qz-end button{margin:6px 4px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}.qz-end button.p{background:var(--ink);color:var(--bg)}
+</style>
+<div class="pm-scrim" id="convScrim" hidden></div>
+<section class="pm msheet" id="convSheet" role="dialog" aria-modal="true" aria-labelledby="convTitle" hidden>
+  <button class="icon-btn pm-close" id="convClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="convTitle">⚖️</h2><div id="convBody"></div>
+</section>
+<div class="pm-scrim" id="quizScrim" hidden></div>
+<section class="pm msheet" id="quizSheet" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+  <button class="icon-btn pm-close" id="quizClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="quizTitle">🧠</h2><div id="quizBody"></div>
+</section>
+<script>
+(function(){
+const en=()=>LANG==="en";
+const T=k=>({
+ conv:en()?"Measure converter":"Ölçü dönüştürücü",convS:en()?"cups, spoons, grams, °C…":"bardak, kaşık, gram, °C…",
+ quiz:en()?"Cuisine quiz":"Mutfak testi",quizS:en()?"Which country is this dish from?":"Bu yemek hangi ülkenin?",
+ vol:en()?"Volume / weight":"Hacim / ağırlık",temp:en()?"Temperature":"Sıcaklık",
+ amount:en()?"Amount":"Miktar",from:en()?"From":"Birim",to:en()?"To":"Çevir",ing:en()?"Ingredient (for volume ↔ weight)":"Malzeme (hacim ↔ ağırlık için)",
+ which:en()?"Which country is this dish from?":"Bu yemek hangi ülkenin?",score:en()?"Score":"Skor",q:en()?"Question":"Soru",
+ again:en()?"Play again":"Tekrar oyna",share:en()?"Share":"Paylaş",done:en()?"Quiz finished!":"Test bitti!",
+ copied:en()?"Result copied":"Sonuç kopyalandı",card:en()?"📤 Share card":"📤 Paylaşım kartı",cardMk:en()?"Making card…":"Kart hazırlanıyor…",cardFail:en()?"Couldn't make the card":"Kart oluşturulamadı",
+ gas:en()?"Gas mark":"Gaz ayarı",near:en()?"≈ nearest":"≈ en yakın"})[k];
+
+/* ---------- ölçü dönüştürücü ---------- */
+const VOL={tsp:[4.92892,"tsp","çay kaşığı (US)"],tbsp:[14.7868,"tbsp","yemek kaşığı (US)"],cup:[236.588,"cup (US)","bardak (US, 240 ml)"],sb:[200,"Turkish tea glass → su bardağı (200 ml)","su bardağı (200 ml)"],cb:[100,"çay bardağı (100 ml)","çay bardağı (100 ml)"],yk:[15,"tbsp (15 ml)","yemek kaşığı (15 ml)"],ck:[5,"tsp (5 ml)","çay kaşığı (5 ml)"],ml:[1,"ml","ml"],l:[1000,"l","litre"],floz:[29.5735,"fl oz","fl oz"]};
+const WT={g:[1,"g","gram"],kg:[1000,"kg","kg"],oz:[28.3495,"oz","ons (oz)"],lb:[453.592,"lb","pound (lb)"]};
+const DENS={water:[1,"Water / milk","Su / süt"],flour:[.528,"Plain flour","Un"],sugar:[.845,"Granulated sugar","Toz şeker"],brown:[.9,"Brown sugar (packed)","Esmer şeker"],icing:[.5,"Icing sugar","Pudra şekeri"],butter:[.959,"Butter","Tereyağı"],oil:[.913,"Oil","Sıvı yağ"],honey:[1.42,"Honey / molasses","Bal / pekmez"],rice:[.78,"Rice (raw)","Pirinç (çiğ)"],oats:[.38,"Rolled oats","Yulaf ezmesi"],cocoa:[.36,"Cocoa powder","Kakao"],salt:[1.22,"Table salt","Sofra tuzu"],yog:[1.03,"Yoghurt","Yoğurt"],bulgur:[.72,"Bulgur","Bulgur"]};
+const U=()=>({...Object.fromEntries(Object.entries(VOL).map(([k,v])=>[k,{f:v[0],t:"v",n:en()?(k==="sb"?"su bardağı (200 ml)":v[1]):v[2]}])),...Object.fromEntries(Object.entries(WT).map(([k,v])=>[k,{f:v[0],t:"w",n:en()?v[1]:v[2]}]))});
+const fmtN=v=>{if(!isFinite(v))return"—";const a=Math.abs(v);return String(a>=100?Math.round(v):a>=10?+v.toFixed(1):+v.toFixed(2))};
+const GAS=[[135,1],[150,2],[165,3],[180,4],[190,5],[200,6],[220,7],[230,8],[245,9]];
+let cvTab="vol",cvSt={a:1,f:"cup",t:"g",i:"flour",c:180,cu:"C"};
+function paintConv(){
+  const u=U(),b=$("convBody");$("convTitle").textContent="⚖️ "+T("conv");
+  const opts=(sel)=>Object.entries(u).map(([k,v])=>`<option value="${k}"${k===sel?" selected":""}>${esc(v.n)}</option>`).join("");
+  const tabs=`<div class="cv-tabs"><button data-t="vol" aria-pressed="${cvTab==="vol"}">${esc(T("vol"))}</button><button data-t="temp" aria-pressed="${cvTab==="temp"}">${esc(T("temp"))}</button></div>`;
+  if(cvTab==="vol"){
+    b.innerHTML=tabs+`<div class="cv-row"><label>${esc(T("amount"))}<input id="cvA" type="number" inputmode="decimal" step="any" value="${cvSt.a}"></label><label>${esc(T("from"))}<select id="cvF">${opts(cvSt.f)}</select></label></div>
+    <div class="cv-row"><label>${esc(T("to"))}<select id="cvT">${opts(cvSt.t)}</select></label><label>${esc(T("ing"))}<select id="cvIng">${Object.entries(DENS).map(([k,v])=>`<option value="${k}"${k===cvSt.i?" selected":""}>${esc(en()?v[1]:v[2])}</option>`).join("")}</select></label></div>
+    <div class="cv-out" id="cvO"></div><div class="cv-quick" id="cvQ"></div>`;
+    const calc=()=>{cvSt.a=parseFloat($("cvA").value);cvSt.f=$("cvF").value;cvSt.t=$("cvT").value;cvSt.i=$("cvIng").value;
+      const a=cvSt.a,F=u[cvSt.f],To=u[cvSt.t],d=DENS[cvSt.i][0];let base=a*F.f;if(F.t!==To.t){base=F.t==="v"?base*d:base/d}
+      $("cvO").innerHTML=isFinite(a)?`${fmtN(base/To.f)} <span style="font-size:16px">${esc(To.n)}</span>${F.t!==To.t?`<small>${esc(en()?DENS[cvSt.i][1]:DENS[cvSt.i][2])}</small>`:""}`:"—";
+      const q=[["cup","g"],["tbsp","g"],["sb","g"],["tsp","ml"]].filter(x=>x[0]!==cvSt.f);
+      $("cvQ").innerHTML=q.slice(0,3).map(([f,t])=>{const F2=u[f],T2=u[t],base2=F2.t==="v"&&T2.t==="w"?F2.f*d:F2.f;return `<span>1 ${esc(F2.n)} ≈ ${fmtN(base2/T2.f)} ${esc(T2.n)}</span>`}).join("")};
+    ["cvA","cvF","cvT","cvIng"].forEach(id=>$(id).oninput=calc);calc();
+  }else{
+    b.innerHTML=tabs+`<div class="cv-row"><label>${esc(T("amount"))}<input id="cvC" type="number" inputmode="decimal" step="any" value="${cvSt.c}"></label><label>${esc(T("from"))}<select id="cvU"><option value="C"${cvSt.cu==="C"?" selected":""}>°C</option><option value="F"${cvSt.cu==="F"?" selected":""}>°F</option></select></label></div><div class="cv-out" id="cvO"></div>`;
+    const calc=()=>{cvSt.c=parseFloat($("cvC").value);cvSt.cu=$("cvU").value;const c=cvSt.cu==="C"?cvSt.c:(cvSt.c-32)*5/9,f=cvSt.cu==="C"?cvSt.c*9/5+32:cvSt.c;
+      const g=GAS.reduce((p,x)=>Math.abs(x[0]-c)<Math.abs(p[0]-c)?x:p,GAS[0]);
+      $("cvO").innerHTML=isFinite(c)?`${cvSt.cu==="C"?fmtN(f)+" °F":fmtN(c)+" °C"}<small>${esc(T("gas"))} ${g[1]} (${esc(T("near"))} ${g[0]} °C)</small>`:"—"};
+    ["cvC","cvU"].forEach(id=>$(id).oninput=calc);calc()}
+  b.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{cvTab=x.dataset.t;paintConv()})}
+function openConv(){const ms=$("msSheet");if(ms&&!ms.hidden&&typeof closeMs==="function")closeMs();paintConv();$("convSheet").hidden=false;$("convScrim").hidden=false}
+function closeConv(){$("convSheet").hidden=true;$("convScrim").hidden=true}
+$("convClose").onclick=closeConv;$("convScrim").onclick=closeConv;
+
+/* ---------- mutfak testi ---------- */
+let QZ=null;
+function qpool(){return RECIPES.filter(r=>r.src!=="wb"&&thumbUrl(r)&&r.country&&!r.country.mdb)}
+function newQuiz(){
+  const pool=qpool().sort(()=>Math.random()-.5),seen=new Set(),qs=[];
+  const countries=[...new Set(RECIPES.filter(r=>r.src!=="wb"&&r.country).map(r=>r.country))];
+  for(const r of pool){if(seen.has(r.country.id))continue;seen.add(r.country.id);
+    const wrong=countries.filter(c=>c!==r.country).sort(()=>Math.random()-.5).slice(0,3);
+    qs.push({r,opts:[r.country,...wrong].sort(()=>Math.random()-.5)});if(qs.length>=10)break}
+  QZ={qs,i:0,sc:0,ans:null}}
+function paintQuiz(){
+  const b=$("quizBody");$("quizTitle").textContent="🧠 "+T("quiz");if(!QZ)newQuiz();
+  if(QZ.i>=QZ.qs.length){const n=QZ.qs.length,p=QZ.sc/n;const msg=p>=.9?"🏆":p>=.6?"🎉":p>=.3?"👍":"🍳";
+    b.innerHTML=`<div class="qz-end"><div>${msg}</div><div class="big">${QZ.sc} / ${n}</div><p>${esc(T("done"))}</p><button class="p" id="qzShare">${esc(T("share"))}</button><button id="qzAgain">${esc(T("again"))}</button></div>`;
+    $("qzAgain").onclick=()=>{QZ=null;paintQuiz()};
+    $("qzShare").onclick=async()=>{const text=(en()?`I scored ${QZ.sc}/${n} on the World Kitchen cuisine quiz! 🍽️`:`Dünya Mutfağı mutfak testinde ${QZ.sc}/${n} yaptım! 🍽️`)+" "+location.origin;
+      try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast(T("copied"))}}catch(e){}};return}
+  const q=QZ.qs[QZ.i];
+  b.innerHTML=`<div class="qz-meta"><span>${esc(T("q"))} ${QZ.i+1}/${QZ.qs.length}</span><span>${esc(T("score"))}: ${QZ.sc}</span></div><div class="qz-q"><h3>${esc(T("which"))}</h3><div class="ph"><img src="${thumbUrl(q.r)}" alt="" decoding="async"></div><b>${esc(L(q.r,"title"))}</b></div><div class="qz-opts">${q.opts.map(c=>`<button type="button" data-c="${esc(c.id)}">${FL(c)} ${esc(CN(c))}</button>`).join("")}</div>`;
+  b.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{if(QZ.ans)return;QZ.ans=x.dataset.c;const ok=x.dataset.c===q.r.country.id;if(ok)QZ.sc++;
+    b.querySelectorAll("[data-c]").forEach(y=>{if(y.dataset.c===q.r.country.id)y.classList.add("ok");else if(y===x)y.classList.add("no")});
+    setTimeout(()=>{QZ.i++;QZ.ans=null;paintQuiz()},ok?700:1400)})}
+function openQuiz(){const ms=$("msSheet");if(ms&&!ms.hidden&&typeof closeMs==="function")closeMs();if(!QZ||QZ.i>=QZ.qs.length)newQuiz();paintQuiz();$("quizSheet").hidden=false;$("quizScrim").hidden=false}
+function closeQuiz(){$("quizSheet").hidden=true;$("quizScrim").hidden=true}
+$("quizClose").onclick=closeQuiz;$("quizScrim").onclick=closeQuiz;
+
+/* ---------- paylaşım kartı ---------- */
+function loadImg(src){return new Promise(res=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
+function wrap(ctx,text,x,y,w,lh,max){const words=text.split(" ");let line="",n=0;for(const wd of words){const t=line?line+" "+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=wd;if(++n>=max-1)break}else line=t}ctx.fillText(line,x,y);return y+lh}
+async function shareCard(r){
+  toast(T("cardMk"));
+  try{
+    const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+    x.fillStyle="#F6EFE3";x.fillRect(0,0,W,H);
+    const u=thumbUrl(r),img=u?await loadImg(u):null;
+    if(img){const rr=Math.max(W/img.width,760/img.height),w=img.width*rr,h=img.height*rr;x.save();x.beginPath();x.rect(0,0,W,760);x.clip();x.drawImage(img,(W-w)/2,(760-h)/2,w,h);x.restore()}
+    else{x.fillStyle=(r.country&&r.country.color)||"#3B070B";x.fillRect(0,0,W,760);x.font="260px serif";x.textAlign="center";x.fillText(r.emoji||"🍽️",W/2,470)}
+    x.fillStyle="#3B070B";x.fillRect(0,760,W,10);
+    x.textAlign="left";x.fillStyle="#B7351C";x.font="700 30px monospace";x.fillText((CN(r.country)||"").toUpperCase(),70,840);
+    x.fillStyle="#1a1410";x.font="500 76px Georgia, serif";let y=wrap(x,L(r,"title"),70,930,940,88,2);
+    x.fillStyle="#5c5148";x.font="600 36px sans-serif";x.fillText([L(r,"time"),L(r,"serves"),LV(r.level)].filter(v=>v&&v!=="—").join("  ·  "),70,y+20);
+    x.fillStyle="#3B070B";x.fillRect(0,H-150,W,150);x.fillStyle="#FFF3F1";x.font="700 44px Georgia, serif";x.fillText("WORLD KITCHEN · DÜNYA MUTFAĞI",70,H-82);x.font="500 30px monospace";x.fillText(location.host,70,H-36);
+    const blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)throw 0;
+    const name=(L(r,"title")||"tarif").replace(/[^\wÀ-ɏ]+/g,"-").slice(0,40)+".png",file=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:L(r,"title"),text:L(r,"title")+" – "+location.origin});return}catch(e){if(e&&e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+  }catch(e){toast(T("cardFail"))}}
+function addCardBtn(){
+  const body=$("sheetBody");if(!body)return;const r=RECIPES.find(x=>x.key===state.open);if(!r)return;
+  const row=body.querySelector(".actions");if(!row||row.querySelector("#cardBtn"))return;
+  const b=document.createElement("button");b.type="button";b.className="btn";b.id="cardBtn";b.textContent=T("card");b.onclick=()=>shareCard(r);row.appendChild(b)}
+const _rs4=renderSheet;renderSheet=function(){_rs4.apply(this,arguments);try{addCardBtn()}catch(e){console.error(e)}};
+
+/* ---------- giriş noktaları ---------- */
+const mb=document.getElementById("moodBox");
+if(mb){const d=document.createElement("div");d.className="tools-row";d.id="toolsRow";mb.insertAdjacentElement("afterend",d)}
+function paintTools(){const d=$("toolsRow");if(!d)return;d.innerHTML=`<button type="button" id="tlConv">⚖️ ${esc(T("conv"))}<small>${esc(T("convS"))}</small></button><button type="button" id="tlQuiz">🧠 ${esc(T("quiz"))}<small>${esc(T("quizS"))}</small></button>`;$("tlConv").onclick=openConv;$("tlQuiz").onclick=openQuiz}
+const ml=document.querySelector("#msSheet .ms-list");
+if(ml){[["msConv","⚖️",openConv],["msQuiz","🧠",openQuiz]].forEach(([id,ic,fn])=>{const b=document.createElement("button");b.className="ms-row";b.id=id;b.innerHTML=`<span>${ic}</span><b></b><em>›</em>`;b.onclick=fn;ml.insertBefore(b,ml.firstChild)})}
+const lab=()=>{const a=$("msConv"),b=$("msQuiz");if(a)a.querySelector("b").textContent=T("conv");if(b)b.querySelector("b").textContent=T("quiz")};
+const _sl4=setLang;setLang=function(){_sl4.apply(this,arguments);lab();paintTools();if(!$("convSheet").hidden)paintConv();if(!$("quizSheet").hidden)paintQuiz()};
+lab();paintTools();
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("convSheet").hidden)closeConv();if(!$("quizSheet").hidden)closeQuiz()}});
 })();
 </script>
 <style id="appCss">
