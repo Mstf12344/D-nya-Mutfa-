@@ -2995,7 +2995,7 @@ function mdbToRecipe(o){
 function mdbMerge(list){
   if(!list||!list.length)return 0;
   const have=new Set(RECIPES.map(r=>r.key));let n=0;
-  list.forEach(o=>{if(!o||!o.i||have.has("wb-"+o.i))return;const r=mdbToRecipe(o);if(!r.ing.length&&!r.steps.length)return;RECIPES.push(r);have.add(r.key);n++});
+  const HIDE=/^Abacha Mmiri/i;list.forEach(o=>{if(!o||!o.i||have.has("wb-"+o.i)||HIDE.test(o.n||""))return;const r=mdbToRecipe(o);if(!r.ing.length&&!r.steps.length)return;RECIPES.push(r);have.add(r.key);n++});
   MDB_INFO.count=RECIPES.filter(r=>r.src==="wb").length;
   try{MIX=null}catch(e){}
   return n;
