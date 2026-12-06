@@ -447,7 +447,7 @@ select{height:38px;border-radius:999px;border:1px solid var(--line);background:v
 @media (max-width:640px){
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   /* Üst menüde yalnızca logo, arama ve profil kalsın; diğerleri alt menüye taşındı */
-  .bar #wheelBtn,.bar #favToggle,.bar #langBtn,.bar #sizeBtn,.bar #themeBtn,.bar #gateBtn,.bar #installBtn,.bar #userBtn{display:none!important}
+  .bar #wheelBtn,.bar #favToggle,.bar #sizeBtn,.bar #themeBtn,.bar #gateBtn,.bar #installBtn,.bar #userBtn{display:none!important}
   .bar .wrap{flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
   .logo{margin-right:auto}
   .search{order:0;flex-basis:100%}
@@ -896,8 +896,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 .note-box summary em{font-style:normal;font-weight:600;font-size:12.5px;color:#3DDC84}
 .note-box textarea{width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:14.5px;resize:vertical}
 @media (max-width:640px){.pp-flags{grid-template-columns:repeat(5,1fr)}.pp-tabs button{font-size:12px}.pp-badges{grid-template-columns:repeat(3,1fr)!important}}
+.lp{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font:800 11.5px var(--mono,monospace);letter-spacing:.03em}
+.lp b{padding:4px 8px;line-height:1;color:var(--ink)}.lp b.on{background:var(--ink);color:var(--bg)}
+#langBtn{width:auto!important;min-width:0;padding:0 6px}
+@media (max-width:640px){#langBtn{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;height:34px}.lp{font-size:10px}.lp b{padding:4px 6px}.bar .wrap{gap:6px!important}}
 </style>
-<style>#langBtn,#msLang,#auLang,#gateLang{display:none!important}#gate{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<style>#msLang,#auLang,#gateLang{display:none!important}#gate{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <style id="authCss">
 .au{position:fixed;inset:0;z-index:200;font-family:inherit;color:#2b1a14;
   background:#f6eee3;background-image:radial-gradient(rgba(150,90,60,.10) 1.2px,transparent 1.3px),radial-gradient(120% 60% at 50% 0%,#fff8ee 0%,#f6eee3 55%,#efe3d3 100%);background-size:18px 18px,100% 100%}
@@ -2368,7 +2372,7 @@ const NEEDS={
 
 /* ---- i18n ---- */
 const EN_ADJ={tr:"Turkish",it:"Italian",jp:"Japanese",mx:"Mexican",in:"Indian",fr:"French",cn:"Chinese",es:"Spanish",th:"Thai",kr:"Korean"};
-let LANG="en"; /* site yalnızca İngilizce */
+let LANG="en";try{const _l=JSON.parse(localStorage.getItem("bm-lang")||"null");if(_l==="tr")LANG="tr"}catch(e){}
 const T={
  tr:{docTitle:"Dünya Mutfağı — Tarifler ve Hikâyeleri",logo:"Dünya Mutfağı",searchLabel:"Tarif veya malzeme ara",searchPh:"Tarif veya malzeme ara: avokado, tavuk…",
   favTitle:"Favorilerim",favAria:"Sadece favorileri göster",sizeTitle:"Yazı ve görsel boyutu",themeTitle:"Tema seç",langTitle:"Switch to English",langLbl:"EN",
@@ -2421,7 +2425,7 @@ function applyStatic(){
   att("#favToggle","title","favTitle");att("#favToggle","aria-label","favAria");
   att("#sizeBtn","title","sizeTitle");att("#sizeBtn","aria-label","sizeTitle");
   att("#themeBtn","title","themeTitle");att("#themeBtn","aria-label","themeTitle");
-  att("#langBtn","title","langTitle");att("#pantryBtn","title","pBtn");att("#pantryBtn","aria-label","pBtn");att("#langBtn","aria-label","langTitle");txt("#langLbl","langLbl");
+  att("#langBtn","title","langTitle");att("#pantryBtn","title","pBtn");att("#pantryBtn","aria-label","pBtn");att("#langBtn","aria-label","langTitle");langPill();
   {const h=q(".hero h1");if(h){const v=t("heroH1"),i=v.indexOf(",");h.innerHTML=i>0?`<span class="h-l1">${esc(v.slice(0,i+1))}</span><span class="h-l2">${esc(v.slice(i+1).trim())}<i class="h-dot">.</i></span>`:esc(v)}
    const rt=q("#hbRingTxt");if(rt)rt.textContent=LANG==="en"?`WORLD KITCHEN • RECIPE ATLAS • ${DATA.length} CUISINES • ${RECIPES.length} RECIPES •`:`DÜNYA MUTFAĞI • TARİF ATLASI • ${DATA.length} ÜLKE • ${RECIPES.length} TARİF •`;
    const ey=q("#heroEye");if(ey)ey.innerHTML=`<span>${LANG==="en"?"Recipe atlas":"Tarif atlası"}</span><b></b><span>${DATA.length} ${LANG==="en"?"cuisines":"ülke"} / ${RECIPES.length} ${LANG==="en"?"recipes":"tarif"}</span>`}txt("#legends h2","legH2");txt("#legends > p","legP");txt("#legendToggle","legendToggle");
@@ -2432,7 +2436,8 @@ function applyStatic(){
   att("#closeSheet","aria-label","close");att("#shareBtn","aria-label","copyList");att("#shareBtn","title","copyList");att("#sheetFav","aria-label","addFav");
   att("#cook","aria-label","cookMode");att("#closeCook","aria-label","exitCook");txt("#prevStep","prev");
 }
-function setLang(l){l="en";/* site yalnızca İngilizce */LANG=l;store.set("bm-lang",l);applyStatic();if(typeof mdbStatic==="function")mdbStatic();if(typeof whStatic==="function"){whStatic();if(!$("whModal").hidden&&!WH.spinning){whFilters();WH.stage==="dish"&&WH.country?whDishStage(WH.country):whCountryStage()}}if(typeof voiceStatic==="function")voiceStatic();if(typeof mnavUpdate==="function")mnavUpdate();if(typeof aiStatic==="function"){aiStatic();if(!$("aiPanel").hidden){aiRender();aiRenderSugs()}}renderHero();renderChips();refresh();if(typeof updateUserBtn==="function")updateUserBtn();toast(t("langSet"))}
+function langPill(){const b=$("langBtn");if(!b)return;b.innerHTML=`<span class="lp"><b class="${LANG==="tr"?"on":""}">TR</b><b class="${LANG==="en"?"on":""}">EN</b></span>`;b.title=LANG==="tr"?"Switch to English":"Türkçeye geç";b.setAttribute("aria-label",b.title)}
+function setLang(l){l=l==="tr"?"tr":"en";LANG=l;store.set("bm-lang",l);applyStatic();if(typeof mdbStatic==="function")mdbStatic();if(typeof whStatic==="function"){whStatic();if(!$("whModal").hidden&&!WH.spinning){whFilters();WH.stage==="dish"&&WH.country?whDishStage(WH.country):whCountryStage()}}if(typeof voiceStatic==="function")voiceStatic();if(typeof mnavUpdate==="function")mnavUpdate();if(typeof aiStatic==="function"){aiStatic();if(!$("aiPanel").hidden){aiRender();aiRenderSugs()}}renderHero();renderChips();refresh();if(typeof updateUserBtn==="function")updateUserBtn();toast(t("langSet"))}
 
 /* ---- Türkiye: 10 yeni tarif ---- */
 PANTRY.push(
