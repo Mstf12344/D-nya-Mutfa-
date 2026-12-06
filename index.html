@@ -2985,12 +2985,12 @@ function mdbToRecipe(o){
   const credit=`Bu tarif Wikibooks Cookbook’tan alınmıştır ve CC BY-SA 4.0 lisansıyla paylaşılır; malzemeler ve yapılış özgün hâliyle İngilizcedir.`;
   const creditEn=`This recipe comes from the Wikibooks Cookbook and is shared under CC BY-SA 4.0.`;
   return {title:o.n,emoji:"🍽️",mins,time:wm?wbFmt(wm,false):E.time,serves:o.sv?o.sv+" kişilik":"—",level,diet:E.diet,
-    desc:`${c.name} · ${course[0]} · Wikibooks`,yt:o.n+" recipe",ing,steps,
-    tip:(o.nt&&o.nt[0])||"Wikibooks tarifi; içerik İngilizcedir.",story:credit+(o.in?" Wikibooks’taki açıklama: “"+o.in+"”":""),
-    legend:false,img:o.p||wbArt({title:o.n,wbCourse:o.c,country:c}),src:"wb",wbId:o.i,wbCourse:o.c||"",ytUrl:"",key,country:c,order:RECIPES.length,
+    desc:o.own?`${c.name} · ${course[0]}`:`${c.name} · ${course[0]} · Wikibooks`,yt:o.n+" recipe",ing,steps,
+    tip:(o.nt&&o.nt[0])||(o.own?"":"Wikibooks tarifi; içerik İngilizcedir."),story:(o.own?"Bu tarif Dünya Mutfağı’na özgüdür.":credit)+(o.in?" Wikibooks’taki açıklama: “"+o.in+"”":""),
+    own:!!o.own,legend:false,img:o.p||wbArt({title:o.n,wbCourse:o.c,country:c}),src:"wb",wbId:o.i,wbCourse:o.c||"",ytUrl:"",key,country:c,order:RECIPES.length,
     wb:{url,drawn:!o.p,img:o.p?{a:o.pa||"",l:o.pl||"",u:o.pu||"",r:!!o.pr}:null},
-    en:{time:wm?wbFmt(wm,true):E.timeEn,serves:o.sv?"Serves "+o.sv:"—",desc:`${o.a==="Unknown"?"World":o.a} · ${course[1]} · Wikibooks`,
-      story:creditEn+(o.in?" "+o.in:""),tip:(o.nt&&o.nt[0])||"Recipe from the Wikibooks Cookbook."}};
+    en:{time:wm?wbFmt(wm,true):E.timeEn,serves:o.sv?"Serves "+o.sv:"—",desc:`${o.a==="Unknown"?"World":o.a} · ${course[1]}${o.own?"":" · Wikibooks"}`,
+      story:(o.own?"This recipe is original to Dünya Mutfağı.":creditEn)+(o.in?" "+o.in:""),tip:(o.nt&&o.nt[0])||"Recipe from the Wikibooks Cookbook."}};
 }
 function mdbMerge(list){
   if(!list||!list.length)return 0;
@@ -3000,10 +3000,13 @@ function mdbMerge(list){
   try{MIX=null}catch(e){}
   return n;
 }
-mdbMerge(WB_DATA);
+/* Elle eklenen tarifler */
+const WB_EXTRA=[{"i": 9000001, "n": "Lahmacun (Turkish Thin Meat Flatbread)", "a": "Turkish", "c": "Main course", "L": ["§ Dough", "500 g (4 cups) plain flour", "1 tsp salt", "1 tsp sugar", "1 tsp instant dry yeast", "about 250 ml (1 cup) lukewarm water", "2 tbsp olive oil", "§ Topping", "300 g minced lamb or beef", "2 medium tomatoes, grated and drained", "1 medium onion, grated and squeezed dry", "1 green pepper, finely chopped", "3 garlic cloves, crushed", "1 small bunch of parsley, finely chopped", "1 tbsp tomato paste", "1 tbsp red pepper paste (biber salçası)", "1 tsp paprika", "1 tsp pul biber (chilli flakes)", "1 tsp salt", "½ tsp black pepper", "§ To serve", "Lemon wedges", "Fresh parsley", "Sliced red onion (optional)", "Sumac (optional)"], "s": ["Mix the flour, salt, sugar and yeast. Add the water and olive oil and knead for 8–10 minutes until smooth and elastic. Cover and let rise for 1 hour.", "Mix all the topping ingredients in a bowl until it becomes a thick, spreadable paste. If it is wet, drain off the excess liquid, otherwise the dough will turn soggy.", "Heat the oven to its highest setting, 250 °C (480 °F), with a baking tray or pizza stone inside.", "Divide the dough into 8 balls. On a floured surface roll each one out as thin as you can, almost see-through, to about 20–25 cm (8–10 in) across.", "Spread a thin, even layer of topping over each round, right to the edges. Use about 2 heaped tablespoons each.", "Bake one or two at a time for 5–7 minutes, until the edges are lightly golden and the base is crisp but still bendable. Do not overbake.", "Serve hot, scattered with parsley and onion, with lemon squeezed over. Roll it up around the herbs and eat it with your hands."], "k": ["flour", "salt", "sugar", "yeast", "water", "olive oil", "lamb", "beef", "tomatoes", "onion", "green pepper", "garlic", "parsley", "tomato paste", "pepper paste", "paprika", "chilli flakes", "lemon", "sumac"], "nt": ["Roll the dough very thin and keep the topping thin too; that is what makes lahmacun crisp.", "Squeeze the grated onion and tomato well so the mixture is not watery.", "A very hot oven is the key; a home oven works best with a preheated pizza stone or inverted baking tray."], "in": "Lahmacun is a thin, crisp flatbread topped with spiced minced meat, tomato and herbs, a staple of Turkish street food and the southeast of the country. It is usually rolled up around fresh parsley with a squeeze of lemon.", "tm": "1 hour 30 minutes", "df": 3, "sv": 4, "v": 0, "own": 1, "p": "https://commons.wikimedia.org/wiki/Special:FilePath/Lahmacun_in_Istanbul.jpg?width=640", "pa": "LWYang", "pl": "CC BY 2.0", "pu": "https://commons.wikimedia.org/wiki/File:Lahmacun_in_Istanbul.jpg"}];
+mdbMerge(WB_DATA.concat(WB_EXTRA));
 /* Wikibooks kaynak ve lisans notu (CC BY-SA 4.0 gereği her tarifte gösterilir) */
 function wbCredit(r){
   if(!r.wb)return"";const en=LANG==="en",im=r.wb.img;
+  if(r.own)return im&&im.l?`<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(im.a)} · <a href="${esc(im.u)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(im.l)}</div>`:"";
   return `<div class="wb-credit"><b>📖 ${en?"Source":"Kaynak"}:</b> <a href="${r.wb.url}" target="_blank" rel="noopener">Wikibooks Cookbook – ${esc(r.title)}</a>
     · ${en?"Licence":"Lisans"}: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${en?"en":"tr"}" target="_blank" rel="noopener">CC BY-SA 4.0</a>
     · ${en?"Adapted for this site’s layout.":"Sitenin düzenine uyarlanmıştır."}
