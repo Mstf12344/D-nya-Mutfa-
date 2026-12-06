@@ -1590,10 +1590,9 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     <button class="voice-btn" id="voiceBtn" aria-pressed="false"><span class="vi">🔇</span><span id="voiceLbl">Read aloud off</span></button>
   </div>
   <div class="pitch-row" id="pitchRow" hidden>
-    <button class="chip" id="femaleBtn" aria-pressed="false">♀ Higher, softer voice</button>
-    <label class="pitch"><span id="pitchLbl">Voice pitch</span>
-      <input type="range" id="pitch" min="0.6" max="2" step="0.1" value="1">
-      <b id="pitchVal">Normal</b></label>
+    <label class="pitch"><span id="rateLbl">Speed</span>
+      <input type="range" id="rate" min="0.6" max="1.6" step="0.05" value="0.95">
+      <b id="rateVal">Normal</b></label>
   </div>
   <div class="dots" id="dots"></div>
   <div class="cook-main" id="cookMain"></div>
@@ -3444,19 +3443,12 @@ let voiceOn=canSpeak&&store.get("bm-voice",false)===true;
 const FEMALE=/(female|kadın|woman|yelda|emel|seda|filiz|samantha|zira|karen|victoria|susan|allison|ava|serena|moira|tessa|fiona|aria|jenny|libby|sonia|kyoko|o-ren|yuna|sora|mei-?jia|ting-?ting|sin-?ji|haruka|ayumi|nanami|sayaka|heami|sunhi|jimin|huihui|yaoyao|xiaoxiao|xiaoyi|hsiaochen|hanhan|kanya|premwadee|achara|linh|hoaimy|damayanti|gadis|amira|lekha|swara|neerja|kalpana|heera)/i;
 const ASIA=/^(ja|ko|zh|th|vi|id|ms|hi|ta|te|bn|fil|km|lo|my|ne|si|mn)/i;
 let voiceName=store.get("bm-voice-name","");
-const FEMALE_PITCH=1.6;
-let pitchTouched=store.get("bm-pitch-set",false)===true;
-let pitchV=pitchTouched?(+store.get("bm-pitch",FEMALE_PITCH)||FEMALE_PITCH):FEMALE_PITCH;
-function effPitch(){
-  if(pitchTouched)return pitchV;
-  const v=pickVoice(LANG==="en"?"en-US":"tr-TR");
-  return v&&FEMALE.test(v.name)?1:FEMALE_PITCH;
-}
-function pitchWord(v){return v<0.95?t("pLow"):v<1.25?t("pNormal"):v<1.75?t("pHigh"):t("pVeryHigh")}
+let voiceRate=(()=>{const v=+store.get("bm-voice-rate",.95);return v>=.6&&v<=1.6?v:.95})();
+function effPitch(){return 1}
+function rateWord(v){const tr=LANG!=="en";return v<.8?(tr?"Yavaş":"Slow"):v<1.1?"Normal":v<1.4?(tr?"Hızlı":"Fast"):(tr?"Çok hızlı":"Very fast")}
 function updatePitchUI(){
   const row=$("pitchRow");if(!row)return;row.hidden=!canSpeak;
-  const ep=effPitch();$("pitch").value=ep;$("pitchVal").textContent=pitchWord(ep);$("pitchLbl").textContent=t("pitchLbl");
-  const fb=$("femaleBtn");fb.textContent=t("femaleBtn");fb.setAttribute("aria-pressed",ep>=1.4);
+  $("rate").value=voiceRate;$("rateVal").textContent=rateWord(voiceRate)+" · "+(+voiceRate).toFixed(2).replace(/0$/,"")+"×";$("rateLbl").textContent=LANG==="en"?"Speed":"Hız";
 }
 function allVoices(){try{return speechSynthesis.getVoices()||[]}catch(e){return[]}}
 function pickVoice(lang){
@@ -3487,7 +3479,7 @@ function speak(text){
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     const lang=LANG==="en"?"en-US":"tr-TR";u.lang=lang;const v=pickVoice(lang);if(v){u.voice=v;u.lang=v.lang}
-    u.rate=.95;u.pitch=Math.min(2,Math.max(0,effPitch()));speechSynthesis.speak(u);
+    u.rate=voiceRate;u.pitch=1;speechSynthesis.speak(u);
   }catch(e){}
 }
 function stopSpeak(){if(canSpeak){try{speechSynthesis.cancel()}catch(e){}}}
@@ -5761,14 +5753,8 @@ $("closeSheet").onclick=closeSheet;$("scrim").onclick=closeSheet;
 $("sheetFav").onclick=()=>toggleFav(state.open);
 $("shareBtn").onclick=copyList;
 $("closeCook").onclick=closeCook;
-$("pitch").oninput=e=>{pitchV=+e.target.value;$("pitchVal").textContent=pitchWord(pitchV);$("femaleBtn").setAttribute("aria-pressed",pitchV>=1.4)};
-$("pitch").onchange=e=>{pitchV=+e.target.value;pitchTouched=true;store.set("bm-pitch-set",true);store.set("bm-pitch",pitchV);if(!voiceOn){voiceOn=true;store.set("bm-voice",true);updateVoiceBtn()}speak(currentStepText())};
-$("femaleBtn").onclick=()=>{
-  const on=effPitch()<1.4;pitchV=on?FEMALE_PITCH:1;pitchTouched=true;store.set("bm-pitch-set",true);store.set("bm-pitch",pitchV);updatePitchUI();
-  toast(on?t("femaleOn"):t("femaleOff"));
-  if(!voiceOn){voiceOn=true;store.set("bm-voice",true);updateVoiceBtn()}
-  speak(currentStepText());
-};
+$("rate").oninput=e=>{voiceRate=+e.target.value;$("rateVal").textContent=rateWord(voiceRate)+" · "+voiceRate.toFixed(2).replace(/0$/,"")+"×"};
+$("rate").onchange=e=>{voiceRate=+e.target.value;store.set("bm-voice-rate",voiceRate);if(!voiceOn){voiceOn=true;store.set("bm-voice",true);updateVoiceBtn()}speak(currentStepText())};
 $("voiceSel").onchange=e=>{
   voiceName=e.target.value;store.set("bm-voice-name",voiceName);updatePitchUI();
   const v=allVoices().find(x=>x.name===voiceName);
