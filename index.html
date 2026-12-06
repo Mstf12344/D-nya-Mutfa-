@@ -10,6 +10,7 @@
 <meta property="og:url" content="https://dunya-mutfagi.vercel.app/">
 <meta name="description" content="World Kitchen is a free recipe atlas: around 2,000 recipes from more than 100 countries, with cooking mode, timers, a food wheel and a 'what can I cook' ingredient finder.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%233B070B%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFF3F1%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229.3%22%20stroke-width%3D%221.4%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%226.4%22/%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2216%22%20rx%3D%222.8%22%20ry%3D%226.4%22/%3E%3Cpath%20d%3D%22M9.6%2016h12.8M10.6%2012.8h10.8M10.6%2019.2h10.8%22/%3E%3Cpath%20d%3D%22M2.4%205.5v4.2M4.2%205.5v4.2M6%205.5v4.2M2.4%209.7c0%201.6.8%202.5%201.8%202.5S6%2011.3%206%209.7M4.2%2012.2V26.5%22/%3E%3Cpath%20d%3D%22M28.6%2026.5V5.5c-1.9%201.1-2.8%203.9-2.8%206.9%200%201.5.9%202.4%202.8%202.6%22/%3E%3C/g%3E%3C/svg%3E">
+<script>(function(){try{var st=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone||/[?&]app=1/.test(location.search);if(st){document.documentElement.classList.add("app");if(/[?&]app=1/.test(location.search))sessionStorage.setItem("force-app","1")}else if(sessionStorage.getItem("force-app"))document.documentElement.classList.add("app")}catch(e){}})()</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dünya Mutfağı">
@@ -903,7 +904,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 .lp{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font:800 11.5px var(--mono,monospace);letter-spacing:.03em}
 .lp b{padding:4px 8px;line-height:1;color:var(--ink)}.lp b.on{background:var(--ink);color:var(--bg)}
 #langBtn{width:auto!important;min-width:0;padding:0 6px}
-@media (max-width:640px){#langBtn{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;height:34px}.lp{font-size:10px}.lp b{padding:4px 6px}.bar .wrap{gap:6px!important}}
+@media (max-width:640px){#langBtn{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;height:34px}.lp{font-size:10px}.lp b{padding:4px 6px}.bar .wrap{gap:6px!important;height:auto!important;padding-top:8px!important;padding-bottom:8px!important}.bar #pantryBtn{display:none!important}.bar .search{flex:1 1 100%;order:5}}
 </style>
 <style>#msLang,#auLang,#gateLang{display:none!important}#gate{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <style id="authCss">
@@ -6345,5 +6346,28 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){set
   try{if(new URLSearchParams(location.search).get("open")==="pantry")addEventListener("load",()=>setTimeout(()=>{const b=document.getElementById("pantryBtn");b&&b.click()},1200))}catch(e){}
 })();
 </script>
+<style id="appCss">
+html.app{overscroll-behavior:none;-webkit-touch-callout:none}
+html.app body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;padding-top:0}
+html.app input,html.app textarea,html.app [contenteditable],html.app .ai-msg,html.app .sh-body p,html.app .steps li{-webkit-user-select:text;user-select:text}
+html.app img{-webkit-user-drag:none;user-drag:none}
+html.app footer{display:none!important}
+html.app .bar{padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+html.app .hero{padding-top:6px;padding-bottom:0}
+html.app .hero-box{padding-top:14px;padding-bottom:14px}
+html.app .hb-top,html.app .hb-mark,html.app .hb-foot .flags,html.app #heroText,html.app .hb-c{display:none!important}
+html.app .hb-main h1{font-size:clamp(26px,7.4vw,36px)!important;margin:0 0 6px}
+html.app .hb-foot{margin-top:6px}
+html.app .wh-cta{width:100%}
+html.app a[href^="http"]:not(.keep){-webkit-touch-callout:default}
+html.app button,html.app .card,html.app .chip{-webkit-tap-highlight-color:transparent;cursor:default}
+html.app #appSplash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#3B070B;transition:opacity .35s ease .1s}
+html.app #appSplash img{width:96px;height:96px;border-radius:24px;animation:spPop .6s ease both}
+html.app #appSplash.out{opacity:0;pointer-events:none}
+@keyframes spPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.pwa-pill{display:none}html:not(.app) .pwa-pill{display:flex}
+</style>
+<div id="appSplash" aria-hidden="true" hidden><img src="/icons/icon-192.png" alt=""></div>
+<script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>
