@@ -7253,12 +7253,12 @@ function paint(){
     b.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{cur=MENUS.find(m=>m.id===x.dataset.m);paint();$("evSheet").scrollTop=0})}
   else{const ds=dishes(cur),warn=window.dietOk&&window.dietCount&&window.dietCount();
     b.innerHTML=`<button type="button" class="ev-back" id="evBack">← ${L2("Tüm menüler","All menus")}</button><h3 style="margin:4px 0 2px;font-size:22px">${cur.e} ${esc(en()?cur.en:cur.tr)}</h3><p style="color:var(--muted);margin:0">${esc(en()?cur.den:cur.dtr)}</p>`+
-    ds.map(([c,r])=>{const bad=warn&&!dietOk(r),u=thumbUrl(r);return `<div class="ev-h">${esc(CRS[c][en()?1:0])}</div><button type="button" class="ev-dish" data-k="${esc(r.key)}"><span class="ph">${u?`<img src="${u}" alt="" loading="lazy">`:esc(r.emoji||"🍽️")}</span><span><b>${esc(L(r,"title"))}</b><small>${esc(L(r,"time"))} · ${esc(CNm(r))}</small>${bad?`<br><small class="w">⚠️ ${L2("Diyet/alerji filtrene uymuyor","Doesn't match your diet/allergy filter")}</small>`:""}</span></button>`}).join("")+
+    ds.map(([c,r])=>{const bad=warn&&!dietOk(r),u=thumbUrl(r);return `<div class="ev-h">${esc(CRS[c][en()?1:0])}</div><button type="button" class="ev-dish" data-k="${esc(r.key)}"><span class="ph">${u?`<img src="${u}" alt="" loading="lazy">`:esc(r.emoji||"🍽️")}</span><span><b>${esc(L(r,"title"))}</b><small>${esc(L(r,"time"))} · ${CNm(r)}</small>${bad?`<br><small class="w">⚠️ ${L2("Diyet/alerji filtrene uymuyor","Doesn't match your diet/allergy filter")}</small>`:""}</span></button>`}).join("")+
     `<div class="ev-act"><button type="button" class="p" id="evShop">🛒 ${L2("Tüm malzemeleri listeye ekle","Add all ingredients to list")}</button></div>`;
     $("evBack").onclick=()=>{cur=null;paint()};
     b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{closeEv();openSheet(x.dataset.k)});
     $("evShop").onclick=()=>{if(!window.shopAddRecipes)return;if(typeof PROFILE!=="undefined"&&!PROFILE){try{askAccount("shop")}catch(e){}return}const n=window.shopAddRecipes(ds.map(x=>x[1].key));toast("🛒 "+L2(`${n} malzeme eklendi`,`${n} ingredients added`));closeEv();window.openShop&&window.openShop()}}}
-function CNm(r){try{return FL(r.country)+" "+CN(r.country)}catch(e){return""}}
+function CNm(r){try{return FL(r.country)+" "+esc(CN(r.country))}catch(e){return""}}
 function openEv(){const ms=$("msSheet");if(ms&&!ms.hidden&&typeof closeMs==="function")closeMs();cur=null;paint();$("evSheet").hidden=false;$("evScrim").hidden=false}
 function closeEv(){$("evSheet").hidden=true;$("evScrim").hidden=true}
 $("evClose").onclick=closeEv;$("evScrim").onclick=closeEv;
