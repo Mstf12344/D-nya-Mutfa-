@@ -6119,6 +6119,16 @@ const ChefAI=(()=>{
       if(/(ilginc (bir )?bilgi|biliyor muydun|bana bir bilgi|fun fact|did you know|bir bilgi ver|bana ilginc)/.test(n)){const a=E?CFACTS_EN:CFACTS_TR;ctx.k3={kind:"fact"};ctx.q=null;chips([T2("Bir tane daha","One more"),T2("Bilgi yarışması","Quiz me")]);return "💡 "+VAR("fa"+LANG,a)}
       if(/(restoran|kafe|lokanta|dukkan|isletme|mekan|pastane|firin|cafe)\w*/.test(n)&&/\b(isim|ismi|ismini|adi|adini|ad|name)\w*/.test(n)&&/(oner|bul|uret|dusun|fikir|ideas|name)/.test(n)||/name ideas|business name/.test(n))return nameGen();
     }
+    if(/(icecek|icilecek|drink|beverage|ne icsem|icmek icin)/.test(n)&&!/(yemek|tatli|corba)/.test(n)){
+      const hot=/(sicak|isit|kis|hot|warm|winter)/.test(n),cold=/(soguk|serin|yaz|ferah|cold|cool|summer|iced)/.test(n);
+      const HOTW=/(sahlep|salep|kahve|coffee|cay|tea|cocoa|chocolate|sicak|hot|mulled|chai)/i,COLDW=/(ayran|limonata|lemonade|smoothie|shake|iced|soguk|cold|juice|sherbet|serbet|lassi)/i;
+      const tt=r=>r.title+" "+(r.en&&r.en.title||"");
+      const DRW=/\b(ayran|tea|chai|coffee|kahve|lemonade|limonata|smoothie|lassi|cocoa|hot chocolate|punch|juice|milkshake|shake|salep|sahlep|serbet|sherbet|horchata|eggnog|cider|agua fresca)\b/i,NOTD=/(cake|bread|biscuit|cookie|sandwich|scone|loaf|marinade|sauce|glaze|rub|chicken|pork|beef|ice cream|eggs?)/i;
+      let d=RECIPES.filter(r=>r.course==="Beverage"||r.key==="tr-8"||(DRW.test(tt(r))&&!NOTD.test(tt(r))));
+      if(hot)d=d.filter(r=>HOTW.test(tt(r))&&!COLDW.test(tt(r)));else if(cold)d=d.filter(r=>COLDW.test(tt(r)));
+      d.sort((a,b)=>(a.src==="wb")-(b.src==="wb")||((a.country&&a.country.id==="tr")?-1:1));
+      const pickD=d.slice(0,6);if(pickD.length){ctx.lastList=pickD;ctx.lastRecipe=pickD[0];ctx.offer={type:"steps",r:pickD[0]};chips([T2("Evet, anlat","Yes, tell me"),T2("Başka öner","Something else")]);
+        return T2(hot?"Sıcak içecek önerilerim: ☕\n":cold?"Serinletici içecek önerilerim: 🧊\n":"İçecek önerilerim: 🥤\n",hot?"Hot drink ideas: ☕\n":cold?"Cool drink ideas: 🧊\n":"Drink ideas: 🥤\n")+pickD.map(r=>"- "+link(r)+" – "+(L(r,"time")||"")).join("\n")+T2("\nİlkini adım adım anlatayım mı?","\nShall I walk you through the first one?")}}
     const dq=dateQ(n);if(dq)return dq;
     if(/\d/.test(n)||/(yarim|ceyrek|bir bucuk|half)/.test(n)){const cv=convertQ(text,n);if(cv)return cv;const mq=mathQ(text,n);if(mq)return mq}
     if(/(nedir|ne demek|ne anlama|anlami|ne oluyor|neye denir|what is|what does|what'?s|means?)/.test(n)&&!kbFind(n)){const t=glossFind(n);if(t){ctx.k3=null;chips([T2("Yemek öner","Suggest a dish"),T2("Başka terim","Another term")]);return K.gloss[t]}}

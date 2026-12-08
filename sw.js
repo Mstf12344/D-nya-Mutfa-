@@ -1,5 +1,5 @@
 /* Dünya Mutfağı – service worker (çevrimdışı kullanım) */
-const VER = "dm-v27";
+const VER = "dm-v28";
 const SHELL = `${VER}-shell`, RUNTIME = `${VER}-runtime`, IMG = `${VER}-img`;
 const PRECACHE = ["/", "/index.html", "/veri/veri.js", "/veri/turk-tarifleri.js", "/veri/sef-bilgi.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
