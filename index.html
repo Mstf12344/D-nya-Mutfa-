@@ -4645,7 +4645,7 @@ const ChefAI=(()=>{
   }
   const COUNTRY_WORDS={tr:["turk","turkiye","turkish","osmanli"],it:["ital","italy"],jp:["japon","japan"],mx:["meksika","mexic"],in:["hint","hindistan","india"],
     fr:["fransa","fransiz","france","french"],cn:["cin","china","chinese"],es:["ispanya","ispanyol","spain","spanish"],th:["tayland","tay ","thai"],kr:["kore","korea"]};
-  function findCountry(text){const t=" "+N(text)+" ";for(const [id,ws] of Object.entries(COUNTRY_WORDS))if(ws.some(w=>t.includes(w)))return id;return null}
+  function findCountry(text){const tk=tok(text);for(const [id,ws] of Object.entries(COUNTRY_WORDS))if(ws.some(w=>{w=w.trim();return tk.some(x=>x===w||(w.length>=3&&x.startsWith(w)&&x.length-w.length<=5))}))return id;return null}
   const GENERIC=new Set(["corbasi","soup","butter","chicken","tavuklu","french","chinese","dumplings","turkish","stuffed","leaves","baked","pudding","aubergine","noahs","olive","valenciana","margherita"].map(N));
   function findRecipe(text){
     const t=N(text);let best=null,bestLen=0;
@@ -4686,6 +4686,14 @@ const ChefAI=(()=>{
       const need=NEEDS[r.key]||[];
       if(f.ings.length){const have=need.filter(q=>(Array.isArray(q)?q:[q]).some(x=>f.ings.includes(x))).length;if(!have)return null;s+=have*3-(need.length-have)*.25;why.push("ing")}
       if(f.not&&f.not.length&&need.flat().some(x=>f.not.includes(x)))return null;
+      if(window.dietOk&&!window.dietOk(r))return null;
+      if(f.d&&f.d.length&&!(r.diet&&f.d.every(x=>r.diet.d.includes(x))))return null;
+      if(f.a&&f.a.length&&(!r.diet||f.a.some(x=>r.diet.a.includes(x))))return null;
+      if(f.mild&&SPICY(r))return null;
+      if(f.light&&!(r.kcal&&r.kcal<=450&&!DESSERT.has(r.key)))return null;
+      if(f.main&&(DESSERT.has(r.key)||isSoup(r)||catsOf(r).some(c=>c==="dessert"||c==="salad")))return null;
+      if(f.cat&&!catsOf(r).includes(f.cat))return null;
+      if(f.kids&&(r.mins>60||r.level!=="Kolay"&&r.level!=="Orta"))return null;
       if(f.noDessert&&(DESSERT.has(r.key)||catsOf(r).includes("dessert")))return null;
       if(f.noSoup&&isSoup(r))return null;
       if(f.country){if(r.country.id!==f.country)return null;s+=2}
@@ -4696,6 +4704,7 @@ const ChefAI=(()=>{
       if(f.dessert){if(!DESSERT.has(r.key))return null;s+=2}
       if(f.soup){if(!isSoup(r))return null;s+=2}
       if(favs.size){const fb=[...favs].map(idx).filter(i=>i>=0);if(fb.length)s+=fb.reduce((a,b)=>a+cos(V()[idx(r.key)],V()[b]),0)/fb.length}
+      if(typeof thumbUrl==='function'&&thumbUrl(r))s+=.6;if(r.src!=='wb')s+=.8;
       s+=Math.random()*.15;                                  // aynı soruda biraz çeşitlilik
       return {r,s};
     }).filter(Boolean).sort((a,b)=>b.s-a.s);
@@ -4724,14 +4733,14 @@ const ChefAI=(()=>{
     susam_yagi:["zeytinyağı + bir tutam kavrulmuş susam"],soya:["tuz + biraz et suyu (renk için biraz pekmez)"],
     et_suyu:["su + bir tutam tuz ve tereyağı","sebze suyu"],feslegen:["taze nane veya maydanoz"],antep_fistigi:["ceviz","fındık"],
     yufka:["milföy hamuru (tadı farklı olur)"],pul_biber:["toz kırmızı biber + bir tutam acı biber"],maya:["kabartma tozu (dokusu farklı olur)"],
-    kiyma:["ince doğranmış mantar (vejetaryen)","mercimek (vejetaryen)"],tavuk:["hindi göğsü","tofu (vejetaryen)"],karides:["tavuk","mantar"]
+    kiyma:["ince doğranmış mantar (vejetaryen)","mercimek (vejetaryen)"],tavuk:["hindi göğsü","tofu (vejetaryen)"],karides:["tavuk","mantar"],domates:["1 yemek kaşığı domates salçası + ½ bardak su (1 domates yerine)","konserve doğranmış domates","közlenmiş kırmızı biber (renk ve tat için)"],sogan:["soğan tozu (1 çay k. ≈ 1 küçük soğan)","pırasanın beyaz kısmı","arpacık soğan veya yeşil soğan"],sarimsak:["sarımsak tozu (¼ çay k. ≈ 1 diş)","taze soğanın yeşil kısmı"],limon:["sirke (yarı miktarda)","sumak (ekşilik için)","portakal suyu + birkaç damla sirke"],un:["nişasta (yarı miktarda)","irmik","tatlılarda yulaf veya badem unu"],seker:["bal (¾ oranında)","pekmez","esmer şeker"],makarna:["erişte","pirinç","bulgur"],pirinc:["bulgur","kinoa","arpa şehriye"],patates:["tatlı patates","kabak","havuç"],kimyon:["köri tozu (az miktarda)","kişniş tohumu + biraz kırmızı biber"],maydanoz:["dereotu","kişniş","taze soğan yeşili"],biber:["pul biber","kapya biber","kırmızı biber salçası"],nane:["taze nane yerine kuru nane (⅓ miktarında)","maydanoz"]
   };
   const SUBS_EN={tereyagi:["olive or sunflower oil (use ¾ the amount)","margarine","coconut oil for baking"],yumurta:["for baking, 1 tbsp flaxseed + 3 tbsp water (rest 5 min)","half a mashed banana (desserts)","3 tbsp yoghurt"],
     sut:["almond, oat or soy milk","yoghurt thinned with water"],krema:["strained yoghurt + a little milk","labneh","coconut cream"],mascarpone:["labneh + a little cream","cream cheese (a bit tangier)"],
     pastirma:["smoked turkey or beef ham"],peynir_sert:["well-aged hard cheese"],mozzarella:["mild melting cheese"],kisnis:["parsley + a little lime zest"],limon_otu:["lemon zest"],
     balik_sosu:["soy sauce + a pinch of salt","mashed anchovy + soy sauce"],demirhindi:["2 tbsp lemon juice + 1 tbsp pomegranate molasses"],mirin:["1 tbsp honey or sugar + 1 tbsp white vinegar"],
     dashi:["chicken stock + a piece of dried seaweed"],gochujang:["red pepper paste + honey + soy sauce + chilli flakes"],garam_masala:["cumin + ground coriander + cinnamon + clove"],safran:["turmeric (for colour)"],
-    tortilla:["lavash or flatbread"],kedi_dili:["sponge cake slices"],asma_yapragi:["blanched cabbage leaves"],sirke:["lemon juice"],nisasta:["flour (twice the amount)"],kiyma:["finely chopped mushrooms (vegetarian)","lentils (vegetarian)"],tavuk:["turkey breast","tofu (vegetarian)"]};
+    tortilla:["lavash or flatbread"],kedi_dili:["sponge cake slices"],asma_yapragi:["blanched cabbage leaves"],sirke:["lemon juice"],nisasta:["flour (twice the amount)"],kiyma:["finely chopped mushrooms (vegetarian)","lentils (vegetarian)"],tavuk:["turkey breast","tofu (vegetarian)"],domates:["1 tbsp tomato paste + ½ cup water (per tomato)","canned chopped tomatoes","roasted red pepper (for colour and taste)"],sogan:["onion powder (1 tsp ≈ 1 small onion)","white part of a leek","shallots or spring onions"],sarimsak:["garlic powder (¼ tsp ≈ 1 clove)","green part of spring onion"],limon:["vinegar (half the amount)","sumac (for sourness)","orange juice + a few drops of vinegar"],un:["starch (half the amount)","semolina","oat or almond flour in desserts"],seker:["honey (¾ amount)","molasses","brown sugar"],makarna:["noodles","rice","bulgur"],pirinc:["bulgur","quinoa","orzo"],patates:["sweet potato","pumpkin","carrot"],kimyon:["curry powder (a little)","coriander seeds + a pinch of chilli"],maydanoz:["dill","coriander","green of spring onion"],biber:["chilli flakes","roasted red pepper","pepper paste"],nane:["dried mint instead of fresh (⅓ amount)","parsley"]};
 
   /* ---------- Porsiyon hesaplama ---------- */
   const FR={"½":.5,"¼":.25,"¾":.75};
@@ -4968,7 +4977,7 @@ const ChefAI=(()=>{
     if(/\b(nedir|kimdir|ne demek|nerede|ne zaman|kac tane|who is|what is|where is|when)\b/.test(n))
       return en()?"I don't know that one; I'm a small AI that doesn't use the internet. 📚 You can teach me though: **learn: question => answer**":"Bunu bilmiyorum; ben internete bağlanmayan küçük bir yapay zekâyım. 📚 Ama bana öğretebilirsin: **öğren: soru => cevap**";
     if(n.endsWith("?")||/\bmi\b|\bmu\b|\bmisin\b|\bmusun\b/.test(n))return en()?pick(["Good question! I'm not sure. What do you think?","Hmm, I can't answer that one. Shall we talk about food instead? 🍲"]):pick(["Güzel soru! Emin değilim, sen ne düşünüyorsun?","Hmm, buna cevap veremiyorum. İstersen yemekten konuşalım mı? 🍲"]);
-    return en()?pick(["Interesting! Tell me more. 🙂","I see. How does that make you feel?","Really? And then what happened?"]):pick(["İlginç! Biraz daha anlatır mısın? 🙂","Anlıyorum. Bu sana nasıl hissettiriyor?","Öyle mi? Sonra ne oldu?","Hmm, bunu hiç düşünmemiştim. Devam et 🙂"]);
+    return askWhat(n);
   }
 
   /* ---------- 6) DÜŞÜNME KATMANI: tarifi okuma + akıl yürütme ----------
@@ -5282,6 +5291,252 @@ const ChefAI=(()=>{
     return null;
   }
   let qRaw="";
+
+  /* ---------- 7) AKILLI KATMAN: soru sorarak daraltma, kısıt hafızası, mutfak bilgisi, karşılaştırma ---------- */
+  const SPICY=r=>{const nd=(NEEDS[r.key]||[]).flat();return nd.some(x=>/aci_biber|pul_biber|gochujang|harissa|sriracha|jalapeno|aci_sos|cayenne|curry|kimchi|chili|chilli/.test(x))||/\b(chili|chilli|cayenne|jalape|sriracha|harissa|hot pepper|pul biber|aci biber|acili|spicy)\b/i.test(N(recLines(r).join(" | ")))};
+  const S0=()=>({time:null,people:null,ings:[],d:[],a:[],mild:false,kids:false,light:false,main:false,cat:null,country:null,easy:false,veg:false,dessert:false,soup:false,asked:0});
+  ctx.slots=S0();ctx.ask=null;
+  const ANYRX=/fark etmez|farketmez|farki yok|hepsi|herhangi|any|doesn'?t matter|no preference|whatever|surprise me|sasirt|bilmiyorum|bilmem/;
+  function parseC(text,n){
+    const c={},add=(k,v)=>{if(k==="d"||k==="a")c[k]=[...new Set([...(c[k]||[]),...v])];else c[k]=v};
+    if(/\bvegan\b/.test(n))add("d",["vegan"]);
+    else if(/vejetaryen|etsiz|vegetarian|meatless|et yemiyorum/.test(n))add("veg",true);
+    if(/glutensiz|gluten[ -]?free|gluten yok|glutensiz|colyak|celiac/.test(n))add("d",["gf"]);
+    if(/sutsuz|sut urunsuz|laktozsuz|dairy[ -]?free|sut yok|sut urunu yok|lactose/.test(n))add("d",["df"]);
+    const A=[];
+    if(/fistiksiz|yer fistigi (yok|olmasin|alerji)|peanut|fistik alerji/.test(n))A.push("yerfistigi");
+    if(/kuruyemissiz|cevizsiz|findiksiz|bademsiz|nut[ -]?free|tree nut|kuruyemis (yok|alerji|olmasin)/.test(n))A.push("kuruyemis");
+    if(/yumurtasiz|egg[ -]?free|yumurta (yok|alerji|olmasin)/.test(n))A.push("yumurta");
+    if(/soyasiz|soy[ -]?free|soya (yok|olmasin|alerji)/.test(n))A.push("soya");
+    if(/susamsiz|sesame/.test(n))A.push("susam");
+    if(/kabuklu (deniz )?(urun)?(ler)?(siz| yok| alerji)|shellfish|karides alerji/.test(n))A.push("kabuklu");
+    if(/baliksiz|fish[ -]?free|balik (yok|alerji|olmasin)/.test(n))A.push("balik");
+    if(A.length)add("a",A);
+    if(/acisiz|aci olmasin|acili olmasin|acisi az|not spicy|no spice|mild|cocuk|kids?|child|bebek|toddler/.test(n))add("mild",true);
+    if(/cocug|cocuk|kids?|child|bebek|toddler/.test(n))add("kids",true);
+    if(/hafif|diyet|az kalorili|dusuk kalori|light|low.?cal|saglikli|healthy|kilo/.test(n))add("light",true);
+    if(/ana yemek|main (dish|course)|doyurucu|hearty/.test(n))add("main",true);
+    if(/tatli|dessert|sweet|tatlimsi/.test(n))add("dessert",true);
+    if(/corba|soup/.test(n))add("soup",true);
+    const cats=[[/salata|salad/,"salad"],[/makarna|pasta|spagetti|spaghetti/,"pasta"],[/pilav|rice dish|pirinc yemegi/,"rice"],[/kahvalti|breakfast|brunch|yumurtali/,"egg"],[/hamur isi|borek|pogaca|bread|pastry/,"bread"],[/balik|fish|seafood|deniz urun/,"fish"],[/baklagil|nohut|fasulye|mercimek yemegi|legume/,"legume"],[/sebze yemegi|vegetable dish/,"veg"]];
+    for(const [rx,k] of cats)if(rx.test(n)){add("cat",k);break}
+    if(/kolay|basit|easy|simple|beginner|acemi/.test(n))add("easy",true);
+    let t=findMinutes(text);const nn=n;
+    if(/yarim saat|half an? hour|30 dk/.test(nn))t=30;else if(/(bir|1) saat\b|an hour|1 ?h\b|60 ?dk/.test(nn))t=60;else if(/(iki|2) saat|2 hours/.test(nn))t=120;
+    if(t)add("time",t);
+    const ings=ANYRX.test(n)?[]:findIngredients(text);if(ings.length)add("ings",ings);
+    const co=findCountry(text);if(co)add("country",co);
+    const pe=findPeople(text);if(pe)add("people",pe);
+    return c;
+  }
+  const cKeys=c=>Object.keys(c).filter(k=>!["people"].includes(k)&&!(Array.isArray(c[k])&&!c[k].length)&&c[k]!==false&&c[k]!==null&&c[k]!==undefined);
+  function mergeSlots(c){const S=ctx.slots;
+    for(const k of cKeys(c)){if(Array.isArray(c[k]))S[k]=[...new Set([...(S[k]||[]),...c[k]])];else S[k]=c[k]}
+    if(c.people)S.people=c.people;return S}
+  function slotsToF(S,drop){
+    const f={ings:S.ings.slice(),country:S.country,minutes:S.time,easy:S.easy,veg:S.veg,drink:false,dessert:S.dessert,soup:S.soup,not:[],d:S.d.slice(),a:S.a.slice(),mild:S.mild,kids:S.kids,light:S.light,main:S.main,cat:S.cat};
+    (drop||[]).forEach(k=>{if(k==="time")f.minutes=null;else if(k==="easy")f.easy=false;else if(k==="light")f.light=false;else if(k==="country")f.country=null;else if(k==="kids")f.kids=false;else if(k==="cat")f.cat=null;else if(k==="main")f.main=false;else if(k==="dessert")f.dessert=false;else if(k==="soup")f.soup=false});
+    return f}
+  const hasDiet=S=>S.d.length||S.a.length||S.veg;
+  function answerFromSlots(S,intro){
+    ctx.shown=new Set();
+    const tries=[[],["kids"],["time"],["time","easy"],["time","easy","light"],["time","easy","light","kids","cat","main"],["time","easy","light","kids","cat","main","country"],["time","easy","light","kids","cat","main","country","dessert","soup"]];
+    for(let i=0;i<tries.length;i++){
+      const f=slotsToF(S,tries[i]);
+      if(!recommendAll(f).length)continue;
+      const dropped=tries[i].filter(k=>({time:S.time,easy:S.easy,light:S.light,kids:S.kids,cat:S.cat,main:S.main,country:S.country,dessert:S.dessert,soup:S.soup})[k]);
+      let note="";
+      if(dropped.length){const nm2={time:en()?"the time limit":"süre sınırını",easy:en()?"the 'easy' condition":"'kolay' şartını",light:en()?"the 'light' condition":"'hafif' şartını",kids:en()?"the kid-friendly filter":"çocuk filtresini",cat:en()?"the dish type":"yemek türünü",main:en()?"the main-dish condition":"ana yemek şartını",country:en()?"the cuisine":"mutfak şartını",dessert:en()?"the dessert condition":"tatlı şartını",soup:en()?"the soup condition":"çorba şartını"};
+        note=(en()?`I found nothing matching everything, so I relaxed ${dropped.map(k=>nm2[k]).join(", ")} (your diet and allergy choices are never relaxed):\n`:`Hepsine uyan bir şey bulamadım; ${dropped.map(k=>nm2[k]).join(", ")} esnettim (diyet ve alerji seçimlerini asla esnetmem):\n`)}
+      let out=(intro?intro+"\n\n":"")+note+recommendReply(f,false);
+      if(S.people)out+=(en()?`\n\n👥 For ${S.people} people, just say "make the first one for ${S.people}" and I'll scale the amounts.`:`\n\n👥 ${S.people} kişi için "ilkini ${S.people} kişilik yap" dersen miktarları uyarlarım.`);
+      if(hasDiet(S)||S.mild||S.light)out+=en()?"\n⚠️ Based on ingredient lists; always check labels if you have a serious allergy.":"\n⚠️ Malzeme listelerine göre eleniyor; ciddi alerjin varsa etiketleri yine de kontrol et.";
+      const refine=[];if(!S.time)refine.push(en()?"Faster":"Daha hızlı");if(!S.light)refine.push(en()?"Lighter":"Daha hafif");if(!S.mild)refine.push(en()?"Not spicy":"Acısız olsun");if(!S.d.includes("vegan")&&!S.veg)refine.push(en()?"Vegetarian":"Vejetaryen");
+      chips([en()?"Show me how to make the first":"İlkini nasıl yaparım?",en()?"Something else":"Başka öner",...refine.slice(0,2)]);
+      return out}
+    chips([en()?"Start over":"Baştan başlayalım"]);
+    ctx.slots=S0();
+    return en()?"I couldn't find anything that fits those diet/allergy choices together. Want to loosen one of them, or start over?":"Bu diyet/alerji tercihlerine birlikte uyan bir tarif bulamadım. Birini gevşetelim mi, yoksa baştan mı başlayalım?"}
+  function askNext(S,lead){
+    S.asked++;const lines=[];
+    if(S.time===null&&!S.skipTime){ctx.ask="time";chips(en()?["15 min","30 min","1 hour","Doesn't matter"]:["15 dk","30 dk","1 saat","Fark etmez"]);
+      return (lead?lead+"\n\n":"")+(en()?"How much time do you have for cooking?":"Yemek için ne kadar vaktin var?")}
+    ctx.ask="kind";chips(en()?["Soup","Main dish","Dessert","Vegetarian","With what I have","Surprise me"]:["Çorba","Ana yemek","Tatlı","Vejetaryen","Elimdekilerle","Sürpriz yap"]);
+    return (lead?lead+"\n\n":"")+(en()?"What are you in the mood for? (a type, a cuisine, or tell me what you have)":"Ne canın çekiyor? (bir tür, bir mutfak ya da elindeki malzemeler)")}
+  const HUNGRY=/^(acikt|acim|karnim (cok )?ac|aciktim|ne (yapsam|pisirsem|yesem|yapayim|hazirlasam|yiyelim|yapalim|pisirelim)|yemek yapmak istiyorum|bir seyler? (yapmak|pisirmek|yemek) (istiyorum)?|canim (bir sey|bir seyler|yemek|tatli|corba)|bi(r)? sey oner|bir sey oner|yemek oner|yemek icin fikir|i'?m hungry|im hungry|i am hungry|what (should|can|shall) i (cook|make|eat)|what to (cook|make|eat)|suggest (a |some )?(dish|meal|food)|dinner ideas?|(ogle|aksam) yemegi|kahvaltida ne|ne yiyelim|bu aksam ne|misafir)/;
+  /* ---- mutfak bilgisi ---- */
+  const KB=[
+   [[["pilav","pirinc","rice"],["lapa","yapis","tane tane","dagil","sticky","mushy","gummy","clump"]],
+    "🍚 Pilavın tane tane olması için:\n- Pirinci ılık tuzlu suda 20–30 dk beklet.\n- Suyu berraklaşana kadar yıkayıp nişastasını at.\n- Önce yağda 2–3 dk kavur.\n- Oran: 1 bardak pirinç : 1,5 bardak sıcak su.\n- Pişince kapağı açma; 10 dk demlendir (kapağın altına peçete koy).",
+    "🍚 For fluffy, separate grains:\n- Soak the rice in warm salted water for 20–30 min.\n- Rinse until the water runs clear to remove starch.\n- Toast it in oil for 2–3 min.\n- Ratio: 1 cup rice : 1.5 cups hot water.\n- Don't lift the lid when done; rest 10 min (a towel under the lid helps)."],
+   [[["makarna","pasta","spagetti","spaghetti"],["kac dakika","ne kadar","sure","how long","minute","hasla","boil"]],
+    "🍝 Makarna genelde 8–11 dk haşlanır; paketin süresinden 1 dk erken alırsan al dente olur. Bol kaynar suya (100 g makarna ≈ 1 litre, litre başına ~10 g tuz) at, yağ koyma, bitirmeden bir kepçe suyunu ayır — sosu bağlamaya yarar.",
+    "🍝 Pasta usually takes 8–11 min; take it 1 min before the packet time for al dente. Use plenty of boiling water (100 g pasta ≈ 1 litre, ~10 g salt per litre), no oil, and save a ladle of pasta water to bind the sauce."],
+   [[["yumurta","egg"],["hasla","boil","kac dakika","how long"]],
+    "🥚 Kaynayan suya koy: 6 dk → akışkan sarı, 8 dk → kıvamlı yumuşak, 10–12 dk → tam katı. Hemen buzlu suya alırsan kabuğu kolay soyulur.",
+    "🥚 Lower into boiling water: 6 min → runny yolk, 8 min → soft-set, 10–12 min → fully set. Cool in ice water so the shell peels easily."],
+   [[["tuz","salt"],["fazla","cok","kacti","oversalt","too much","salty","tuzlu oldu"]],
+    "🧂 Yemek fazla tuzlu olduysa: su/et suyu ekleyip hacmi artır, bir patates doğrayıp ekle (tuzu çeker, sonra çıkar), birkaç damla limon veya bir kaşık yoğurt/domates dengeler. Kuru yemeklerde yanına yavan pilav veya ekmek ver.",
+    "🧂 If it's too salty: add water or stock to dilute, drop in a chopped potato (remove later), balance with a little lemon, yoghurt or tomato, and serve with plain rice or bread."],
+   [[["sogan","onion"],["agla","gozum","cry","tears","yakiyor"]],
+    "🧅 Soğanı doğramadan önce 15 dk buzdolabında (ya da 10 dk dondurucuda) soğut, keskin bıçak kullan, kök kısmını en son kes. Gözün yanıyorsa ağzında bir parça ekmek tutmak da işe yarar derler.",
+    "🧅 Chill the onion for 15 min in the fridge (or 10 in the freezer), use a very sharp knife and cut the root end last."],
+   [[["yogurt","yoghurt"],["kes","curdle","ayril","split","kesil"]],
+    "🥛 Yoğurt kesilmesin diye: yemeğe katmadan önce 1 yk nişasta (ya da yumurta sarısı) ile çırp, tek yönde karıştır, kaynarken değil ateşi kısınca ekle, tam yağlı yoğurt kullan. Ayranlı/yoğurtlu çorbalarda yoğurdu önce sıcak sudan birkaç kaşıkla ısıt (temperleme).",
+    "🥛 To stop yoghurt splitting: whisk 1 tbsp starch (or an egg yolk) into it, stir in one direction, add it off the boil on low heat and use full-fat yoghurt. Temper it with a few spoonfuls of the hot liquid first."],
+   [[["et","meat","dana","kuzu","beef","lamb","kavurma"],["sert","yumusa","tough","tender","lastik","pismiyor"]],
+    "🥩 Et yumuşamıyorsa: kısık ateşte ve kapalı kapakla daha uzun pişir (kuşbaşı 60–90 dk), sıvı yağ yerine sıvıda pişir, biraz asit (domates, limon, sirke) yumuşatır, tuzu sonda at. Çiğ ette kesim yönü ve dinlendirmek de önemlidir.",
+    "🥩 For tough meat: cook longer, low and covered (cubes 60–90 min), braise in liquid, add a little acid (tomato, lemon, vinegar), and salt towards the end."],
+   [[["et","steak","biftek","tavuk","meat"],["dinlendir","rest","dinlen"]],
+    "🥩 Pişen eti 5–10 dk folyo altında dinlendir; suyu dağılır, kesince akmaz ve daha yumuşak olur.",
+    "🥩 Rest cooked meat 5–10 min under foil; the juices redistribute so it stays tender."],
+   [[["mercimek","nohut","fasulye","bean","lentil","chickpea","baklagil"],["islat","soak","kac saat","overnight"]],
+    "🫘 Kırmızı ve yeşil mercimek ıslatma gerektirmez. Nohut ve kuru fasulyeyi 8–12 saat ıslat, ıslatma suyunu at; tuzu pişirme sonuna bırak. Bir tutam karbonat pişmeyi hızlandırır.",
+    "🫘 Red and green lentils need no soaking. Soak chickpeas and dried beans 8–12 h, discard the water, salt at the end; a pinch of baking soda speeds cooking."],
+   [[["yag","oil","kizart","fry","fritoz"],["derece","sicak","temperature","hot","hazir","hazir mi"]],
+    "🍟 Derin kızartma için yağ 170–180 °C olmalı. Termometre yoksa içine bir ekmek parçası at: 30 sn'de altın renge dönüyorsa hazırdır. Çok soğuksa yağ çeker, çok sıcaksa dışı yanar içi çiğ kalır.",
+    "🍟 Deep-frying oil should be 170–180 °C. Without a thermometer drop in a bread cube: golden in ~30 s means it's ready. Too cold = greasy, too hot = burnt outside, raw inside."],
+   [[["hamur","maya","dough","yeast","ekmek"],["kabar","mayala","rise","proof","kabarmiyor"]],
+    "🍞 Hamur kabarmıyorsa: maya taze mi? Su ılık olmalı (35–40 °C; sıcak mayayı öldürür), bir tutam şeker mayayı uyandırır, tuz doğrudan mayaya değmesin, hamuru ılık ve rüzgârsız yerde 1–1,5 saat dinlendir.",
+    "🍞 If dough won't rise: check the yeast is fresh, water should be lukewarm (35–40 °C; hot kills yeast), a pinch of sugar helps, keep salt off the yeast, and rest the dough somewhere warm for 1–1.5 h."],
+   [[["bulgur"],["oran","kac","bardak","ratio","water","su"]],
+    "🌾 Pilavlık bulgur: 1 bardak bulgura 1,5–2 bardak sıcak su; kısık ateşte 12–15 dk pişir, 10 dk demle.",
+    "🌾 Pilaf bulgur: 1 cup bulgur to 1.5–2 cups hot water; simmer 12–15 min, rest 10 min."],
+   [[["pirinc","rice","basmati"],["oran","kac su","bardak","ratio","kac bardak","how much water"]],
+    "🍚 Türk pilavı (baldo/osmancık): 1 bardak pirinç : 1,5 bardak sıcak su. Basmati/jasmin: 1 : 1,5. Esmer pirinç: 1 : 2–2,5 ve daha uzun (35–40 dk).",
+    "🍚 Turkish-style pilaf rice: 1 cup rice : 1.5 cups hot water. Basmati/jasmine: 1 : 1.5. Brown rice: 1 : 2–2.5 and longer (35–40 min)."],
+   [[["corba","soup","sos","sauce"],["kivam","koyu","sulu","thick","thin","kivamli","koyulas","incelt"]],
+    "🥣 Koyulaştırmak için: 1 yk un/nişastayı soğuk suyla açıp ekle, birkaç kaşık pirinç/patates ezip kat ya da bir kısmını blenderdan geçir. İnceltmek için sıcak su veya et suyu ekle, tuzu yeniden ayarla.",
+    "🥣 To thicken: stir in 1 tbsp flour/starch mixed with cold water, mash some rice/potato in, or blend part of it. To thin, add hot water or stock and re-season."],
+   [[["tereyag","butter","sarimsak","garlic"],["yan","burn","kahve","yanmasin","aci"]],
+    "🧈 Tereyağı ve sarımsak çabuk yanar: ateşi kıs, tereyağına biraz sıvı yağ karıştır, sarımsağı en son ekleyip 30 sn çevir. Yanık sarımsak acı olur, baştan başlamak en iyisi.",
+    "🧈 Butter and garlic burn fast: lower the heat, mix a little oil into the butter, add garlic last and stir for 30 s. Burnt garlic turns bitter — start over."],
+   [[["firin","oven"],["derece","sicaklik","temperature","gaz","gas","fan","kac derece"]],
+    "🔥 Fırın rehberi: 150 °C yavaş pişirme, 180 °C orta (kek, tavuk, kurabiye), 200–220 °C sıcak (börek, sebze kavurma), 230–250 °C pizza/ekmek. Turbo (fanlı) fırında tarifin derecesinden ~20 °C düş.",
+    "🔥 Oven guide: 150 °C slow cooking, 180 °C medium (cakes, chicken, cookies), 200–220 °C hot (börek, roasted veg), 230–250 °C pizza/bread. With a fan oven reduce by ~20 °C."],
+   [[["saklan","store","dolap","fridge","buzluk","freez","kac gun","how long keep","bozulur","last","leftover","artan"],["yemek","pisen","cooked","pilav","et","tavuk","corba","soup","rice","leftover","artan"]],
+    "🧊 Pişmiş yemek buzdolabında 3–4 gün, derin dondurucuda 2–3 ay saklanır. Pilavı hızla soğutup 1 gün içinde tüket. Çiğ tavuk/kıyma 1–2 gün. Yemeği tek seferde, iyice kızana kadar ısıt.",
+    "🧊 Cooked food keeps 3–4 days in the fridge, 2–3 months frozen. Cool rice fast and eat within a day; raw chicken/mince 1–2 days. Reheat once, until piping hot."],
+   [[["kek","cake","pandispanya","sponge"],["in","cokt","sink","collapse","kabarm","rise","pismiyor","kuru","dry","cokuyor"]],
+    "🍰 Kek inmesin diye: fırını ilk 20–25 dk açma, kabartma tozu taze olsun, malzemeler oda sıcaklığında olsun, hamuru fazla çırpma, fırın ısısı doğru olsun (iç kısmı pişmeden dışı kızarıyorsa derece fazladır).",
+    "🍰 To stop a cake sinking: don't open the oven for the first 20–25 min, use fresh baking powder, room-temperature ingredients, don't overmix, and check your oven temperature."],
+   [[["brokoli","fasulye","ispanak","sebze","vegetable","broccoli","bean","spinach"],["renk","soluk","color","yesil","green","sararir","kararir"]],
+    "🥦 Yeşil sebzeler rengini kaybetmesin: kısa süre (1–3 dk) bol kaynar tuzlu suda haşla, hemen buzlu suya al; sirke/limonu pişirme sonuna bırak, kapağı açık tut.",
+    "🥦 To keep greens bright: blanch 1–3 min in well-salted boiling water, shock in ice water, add lemon/vinegar at the end and cook uncovered."],
+   [[["patates","potato","fries","kizartma","cips"],["citir","crispy","crunch","crisp"]],
+    "🥔 Çıtır patates: doğrayıp 30 dk soğuk suda beklet (nişasta çıkar), iyice kurula, iki kez kızart (önce ~150 °C, sonra ~190 °C). Fırında yapıyorsan az yağ ve çok sıcak (220 °C) fırın şart.",
+    "🥔 Crispy potatoes: soak cut pieces 30 min in cold water, dry thoroughly, fry twice (~150 °C, then ~190 °C). In the oven use little oil and a hot (220 °C) oven."],
+   [[["balik","fish"],["koku","smell","kokma","kokusu"]],
+    "🐟 Balık kokusu için: taze balık seç, pişirmeden önce limonlu/sirkeli suda 10 dk beklet, tavada az yağda yüksek ateşte pişir; elini paslanmaz çelik ve limonla ov.",
+    "🐟 For fishy smells: buy very fresh fish, soak 10 min in lemon/vinegar water, sear on high heat, and rub hands with lemon and stainless steel."],
+   [[["donmus","dondurulmus","buzluk","frozen","et","tavuk","chicken","meat"],["coz","thaw","defrost","cozdur"]],
+    "🧊 Donmuş eti en güvenlisi buzdolabında bir gece çözdürmektir. Acele varsa torbada soğuk suya batır (kilo başına ~30 dk, suyu değiştir) ya da mikrodalgada çöz ve hemen pişir. Oda sıcaklığında çözdürme.",
+    "🧊 Safest: thaw frozen meat overnight in the fridge. In a hurry, seal it and submerge in cold water (~30 min per kg, change the water) or microwave and cook immediately. Never thaw at room temperature."],
+   [[["tavuk","chicken"],["pismis","pisti","pisip","hazir","done","cooked","pink","kirmizi","pembe","anlarim"]],
+    "🍗 Tavuk pişti mi? En kalın yerin iç sıcaklığı 74 °C olmalı; but-baget kemiğin yanı kesilince suyu berrak akmalı, pembelik olmamalı.",
+    "🍗 Chicken is done at 74 °C in the thickest part; juices run clear at the bone and there is no pink."],
+   [[["karbonat","kabartma","baking soda","baking powder","bicarbonate"],["fark","difference","yerine","instead"]],
+    "⚗️ Karbonat bazik bir maddedir, çalışması için asit ister (yoğurt, limon, pekmez). Kabartma tozu ise karbonat + asit içeren hazır karışımdır. Birbirinin yerine kullanırken oran: 1 çay kaşığı kabartma tozu ≈ ¼ çay kaşığı karbonat + asit.",
+    "⚗️ Baking soda is a base and needs an acid (yoghurt, lemon, molasses). Baking powder already contains soda plus acid. Roughly 1 tsp baking powder ≈ ¼ tsp baking soda + an acid."],
+   [[["aci","spicy","chili","biber","hot"],["fazla","cok","too","azalt","reduce","kurtar","dengele"]],
+    "🌶️ Yemek fazla acı olduysa: süt ürünü (yoğurt, krema), biraz şeker/bal, limon, patates ya da ekstra sebze ile dengele, hacmi artırıp tekrar tuzla.",
+    "🌶️ Too spicy? Balance with dairy (yoghurt, cream), a little sugar/honey, lemon, potato or more vegetables, then dilute and re-season."],
+   [[["turk kahvesi","kahve","coffee"],["kopuk","foam","crema"]],
+    "☕ Türk kahvesinde köpük için: soğuk su, kısık ateş, kahve ve şekeri baştan koy, karıştırdıktan sonra bir daha karıştırma; köpük kabarıp kenara gelince kaynamadan al.",
+    "☕ For Turkish coffee foam: cold water, low heat, add coffee and sugar at the start, stir once, then don't touch it; take it off just before it boils over."],
+   [[["cay","tea"],["demle","brew","kac dakika","how long","nasil"]],
+    "🍵 Çay: suyu kaynat, demliğe koy, kısık ateşte 15–20 dk demle; açık içilecekse 10 dk. Su kaynarken yeni çay ekleme.",
+    "🍵 Tea: boil water, add to the pot, steep on low heat 15–20 min (10 for a lighter cup)."],
+   [[["makarna","pasta","pilav","rice"],["yapis","yapisiyor","stick","clump","topak"]],
+    "🍝 Yapışmaması için bol suda, kaynarken ara ara karıştırarak pişir. Makarnayı süzünce hemen sosla karıştır; pilavı ise yıkayıp nişastasını aldıktan sonra yağda kavur.",
+    "🍝 To avoid sticking: boil in plenty of water and stir now and then; sauce the pasta right after draining. For rice, rinse off starch and toast it in oil first."]
+  ];
+  function kbAnswer(n){let best=null,sc=0;
+    for(const [groups,tr,e] of KB){let ok=true,s=0;for(const g of groups){const h=g.filter(w=>hasW(n,w)).length;if(!h){ok=false;break}s+=h}
+      if(ok&&s>sc){sc=s;best=[tr,e]}}
+    return best}
+  /* ---- iki tarifi karşılaştır ---- */
+  function findTwo(text){
+    const n=N(text),parts=n.split(/\b(?:ile|ve|vs|versus|and|or|mi|mu|mı|mü|yoksa|arasindaki|arasinda|ya da|veya|between|from|farki|fark|difference)\b/).map(x=>x.trim()).filter(x=>x.length>2);
+    const out=[];for(const p of parts){const r=findRecipe(p)||fuzzyRecipe(p);if(r&&!out.includes(r))out.push(r)}
+    return out}
+  function compareReply(a,b){
+    const row=(lbl,x,y)=>`- **${lbl}:** ${x} | ${y}`;
+    const ingN=r=>(NEEDS[r.key]||[]).slice(0,5).map(q=>PN(PANTRY_BY[Array.isArray(q)?q[0]:q])).join(", ")||"—";
+    ctx.lastList=[a,b];ctx.lastRecipe=a;ctx.offer={type:"steps",r:a};
+    chips([en()?"How do I make the first?":"İlkini nasıl yaparım?",en()?"How do I make the second?":"İkincisini nasıl yaparım?",en()?"Which is easier?":"Hangisi daha kolay?"]);
+    const easierN=(r=>({Kolay:1,Orta:2,Zor:3})[r.level]||2);
+    const verdict=en()?`\n\nIn short: ${easierN(a)<easierN(b)?"the first":easierN(a)>easierN(b)?"the second":"neither"} is easier${a.mins!==b.mins?`, and the ${a.mins<b.mins?"first":"second"} is quicker`:""}.`:`\n\nKısaca: ${easierN(a)<easierN(b)?"ilki":easierN(a)>easierN(b)?"ikincisi":"ikisi de aynı zorlukta"}${easierN(a)!==easierN(b)?" daha kolay":""}${a.mins!==b.mins?`, ${a.mins<b.mins?"ilki":"ikincisi"} daha hızlı`:""}.`;
+    return (en()?"Here's a side-by-side look:":"Yan yana bakalım:")+`\n${link(a)}  vs  ${link(b)}\n`+[
+      row(en()?"Cuisine":"Mutfak",CN(a.country),CN(b.country)),row(en()?"Time":"Süre",L(a,"time"),L(b,"time")),row(en()?"Difficulty":"Zorluk",LV(a.level),LV(b.level)),
+      row(en()?"Calories":"Kalori",a.kcal?"≈"+a.kcal:"—",b.kcal?"≈"+b.kcal:"—"),row(en()?"Key ingredients":"Ana malzemeler",ingN(a),ingN(b))].join("\n")+verdict}
+  function askWhat(n){
+    chips(en()?["Suggest a dish","What can I cook with what I have?","I have a cooking question","What can you do?"]:["Yemek öner","Elimdekilerle ne yapabilirim?","Bir mutfak sorusu soracağım","Neler yapabilirsin?"]);
+    return en()?"I didn't quite get that 🙈 Could you tell me which of these you mean?\n- find a dish to cook\n- a recipe from the ingredients you have\n- a cooking question (times, ratios, fixing a dish)\n- details about a specific recipe\nOr just rephrase it in a few words and I'll try again!":"Bunu tam anlayamadım 🙈 Şunlardan hangisini kastediyorsun?\n- Pişirecek bir yemek bulmak\n- Elindeki malzemelerle tarif\n- Bir mutfak sorusu (süre, oran, yemeği kurtarma)\n- Belirli bir tarif hakkında bilgi\nİstersen birkaç kelimeyle yeniden anlat, tekrar deneyeyim!"}
+  function smart(text,n){
+    const S=ctx.slots;
+    // bekleyen soruya cevap
+    if(ctx.ask){
+      const c=parseC(text,n),any=ANYRX.test(n),nums=n.match(/^\s*(\d{1,3})\s*(dk|dakika|min|minutes?)?\s*$/);
+      if(ctx.ask==="time"){
+        if(nums){S.time=+nums[1];ctx.ask=null}
+        else if(any){S.skipTime=true;ctx.ask=null}
+        else if(cKeys(c).length||c.time){mergeSlots(c);ctx.ask=null}
+        else if(/^(saat|1 saat|bir saat)$/.test(n)){S.time=60;ctx.ask=null}
+        else ctx.ask=ctx.ask;
+        if(!ctx.ask){return nextStep(S)}
+      }else if(ctx.ask==="kind"||ctx.ask==="ings"){
+        if(/^(elimdekilerle|elimde olanlarla|with what i have)/.test(n)){ctx.ask="ings";chips(en()?["Chicken, rice","Eggs, tomato, cheese","Minced meat, onion","Potato, onion"]:["Tavuk, pirinç","Yumurta, domates, peynir","Kıyma, soğan","Patates, soğan"]);return en()?"Great — type the ingredients you have, separated by commas (e.g. chicken, rice, tomato).":"Harika — elindeki malzemeleri virgülle yaz (ör. tavuk, pirinç, domates)."}
+        if(any||/surpriz|surprise/.test(n)){ctx.ask=null;return answerFromSlots(S)}
+        if(cKeys(c).length){mergeSlots(c);ctx.ask=null;return answerFromSlots(S)}
+        if(/ana yemek/.test(n)){S.main=true;ctx.ask=null;return answerFromSlots(S)}
+      }
+    }
+    if(ANYRX.test(n)&&tok(n).length<=3){chips(en()?["Something else","Suggest a dish"]:["Başka öner","Yemek öner"]);return en()?"No problem! Pick one of my suggestions above, or say \"something else\" for more.":"Tamam, sorun değil! Yukarıdaki önerilerden birini seçebilirsin ya da \"başka öner\" diyebilirsin."}
+    if(ctx.ask==="people"){const m=n.match(/(\d{1,2})/);if(m){ctx.ask=null;return answer((en()?"scale it for ":"bunu ")+m[1]+(en()?" people":" kişilik yap"))}ctx.ask=null}
+    if(/\bkac kisi(lik)?\b|how many (people|servings)|kac porsiyon/.test(n)&&!/\d/.test(n)&&ctx.lastRecipe){ctx.ask="people";chips(["2","4","6","8"]);return en()?`${link(ctx.lastRecipe)} serves ${ctx.lastRecipe.serves||"a few"} as written. How many people will you cook for? (type a number)`:`${link(ctx.lastRecipe)} yazıldığı hâliyle ${ctx.lastRecipe.serves||"birkaç"} kişilik. Kaç kişi için yapalım? (bir sayı yaz)`}
+    const sub=n.match(/^(?:(?:bende|evde|elimde)\s+)?(.{2,30}?)\s+(?:yoksa|olmazsa|bulamazsam|kalmadiysa|bittiyse|bitmis)\s+(?:ne|neyi|neyle)\b/);
+    if(sub&&!/\byerine\b/.test(n))return answer(sub[1]+" yerine ne kullanırım");
+    const c=parseC(text,n),keys=cKeys(c);
+    // 1) Karşılaştırma
+    if(/\b(farki|fark nedir|farklari|difference|differ|versus|vs\.?|hangisi (daha )?(iyi|kolay|hizli|saglikli)|which is (better|easier|healthier|faster)|compare|karsilastir)/.test(n)||/\bmi\b.*\bmi\b|\bmu\b.*\bmu\b|\bor\b/.test(n)&&/hangisi|which/.test(n)){
+      const two=findTwo(text);
+      if(two.length>=2)return compareReply(two[0],two[1]);
+      if(two.length===1){chips([en()?"Tell me about it":"Onu anlat",en()?"Suggest a dish":"Yemek öner"]);ctx.lastRecipe=two[0];ctx.offer={type:"steps",r:two[0]};
+        return en()?`I only know one of those: ${link(two[0])}. The other isn't in my recipe book. Want me to tell you about this one instead?`:`İkisinden sadece birini biliyorum: ${link(two[0])}. Diğeri tarif defterimde yok. Bunu anlatayım mı?`}
+    }
+    // 2) Mutfak bilgisi
+    if(!/tarif(i|ini)? (ver|anlat)|nasil yapil/.test(n)){const kb=kbAnswer(n);if(kb){chips(en()?["Suggest a dish","Another cooking question"]:["Yemek öner","Başka bir mutfak sorusu"]);return en()?kb[1]:kb[0]}}
+    // 3) Belirsiz / aç / yemek yapmak istiyorum
+    if(HUNGRY.test(n)&&!findRecipe(text)){
+      ctx.slots=S0();const S2=ctx.slots;mergeSlots(c);ctx.ask=null;
+      if(c.people&&!S2.people)S2.people=c.people;
+      return nextStep(S2,en()?"Let's find you something good! 🍽️":"Hadi sana güzel bir şey bulalım! 🍽️")}
+    // 4) Kısıt devam cümlesi ("glütensiz olsun", "daha hızlı", "acısız")
+    const rel=/\b(daha|more|olsun|olmasin|istemiyorum|istiyorum|lutfen|please|de olur|olabilir|ayrica|bir de|and also|also)\b/.test(n)||tok(n).length<=3;
+    if(ctx.lastFilters&&ctx.turns-(ctx.lfTurn||0)<=3&&keys.length&&tok(n).length<=8&&rel&&!findRecipe(text)&&!/yerine|instead|nasil|how/.test(n)){
+      const f0=ctx.lastFilters;
+      ctx.slots=Object.assign(S0(),{ings:(f0.ings||[]).slice(),country:f0.country||null,time:f0.minutes||null,easy:!!f0.easy,veg:!!f0.veg,dessert:!!f0.dessert,soup:!!f0.soup,d:(f0.d||[]).slice(),a:(f0.a||[]).slice(),mild:!!f0.mild,kids:!!f0.kids,light:!!f0.light,main:!!f0.main,cat:f0.cat||null});
+      mergeSlots(c);
+      if(/daha (hizli|cabuk|kisa)|faster|quicker|hizli/.test(n)&&!c.time)ctx.slots.time=Math.max(15,Math.min(30,(ctx.slots.time||45)-15));
+      return answerFromSlots(ctx.slots,en()?"Got it, I've added that:":"Tamam, bunu da ekledim:")}
+    // 5) Misafir / kişi sayısı + belirsiz
+    if(c.people&&!findRecipe(text)&&!ctx.lastRecipe||c.people&&/misafir|guest|davet|party|parti/.test(n)){
+      ctx.slots=S0();mergeSlots(c);return nextStep(ctx.slots,en()?`Cooking for ${c.people}! 🎉`:`${c.people} kişilik bir sofra, harika! 🎉`)}
+    // 6) Sadece kısıt / diyet / alerji ile açık istek ("vegan glütensiz akşam yemeği")
+    if(keys.length>=2&&!findRecipe(text)&&!/yerine|instead|nasil yapilir|how (do|to)/.test(n)){
+      ctx.slots=S0();mergeSlots(c);return answerFromSlots(ctx.slots)}
+    if(keys.length===1&&(c.d||c.a||c.mild||c.light)&&!findRecipe(text)&&(/oner|suggest|yemek|tarif|recipe|dish|meal|ne yap|ne pisir/.test(n)||tok(n).length<=3)){
+      ctx.slots=S0();mergeSlots(c);return nextStep(ctx.slots)}
+    return null}
+  function nextStep(S,lead){
+    const hasKind=S.ings.length||S.cat||S.dessert||S.soup||S.main||S.country||S.veg||hasDiet(S)||S.mild||S.light;
+    const hasTime=S.time!==null||S.skipTime;
+    if(S.asked>=2||(hasKind&&hasTime))return answerFromSlots(S,lead);
+    if(hasKind&&!hasTime&&S.asked>=1)return answerFromSlots(S,lead);
+    if(!hasTime)return askNext(S,lead);
+    return askNext(S,lead)}
+
   function answer(q){
     qRaw=q;ctx.chips=[];ctx.turns++;
     let text=q.trim(),n=N(text);
@@ -5303,6 +5558,7 @@ const ChefAI=(()=>{
     if(ctx.offer&&/^(hayir|gerek yok|istemem|sonra|no|nope|not now)\b/.test(n)){ctx.offer=null;chips([en()?"Suggest a dish":"Yemek öner",en()?"Tell me a joke":"Şaka yap"]);return en()?"No problem! What else can I do for you?":"Sorun değil! Başka nasıl yardımcı olabilirim?"}
     // 3) Küçük sohbet
     const gcSafe=/intihar|kendimi oldur|olmek istiyorum|yasamak istemiyorum|kendime zarar|canima kiy|kill myself|suicide|want to die|hurt myself/.test(n);
+    if(!gcSafe){const sm=smart(text,n);if(sm)return sm}
     const st=gcSafe?null:smallTalk(n);if(st)return st;
     if(!gcSafe){const th=think(text,n);if(th)return th}
     let negIds=[],negCats=[];if(!gcSafe){const sn=splitNeg(text);if(sn.neg.length||sn.cats.length){negIds=sn.neg;negCats=sn.cats;text=sn.text;n=N(text)}}
@@ -5405,7 +5661,7 @@ const ChefAI=(()=>{
     return recommendReply(f,false);
   }
   function recommendReply(f,more){
-    ctx.lastFilters=f;
+    ctx.lastFilters=f;ctx.lfTurn=ctx.turns;
     let all=recommendAll(f).filter(r=>!ctx.shown.has(r.key));
     const list=all.slice(0,3);
     if(!list.length){chips([en()?"Suggest anything":"Herhangi bir şey öner"]);ctx.lastFilters=null;
@@ -5418,6 +5674,11 @@ const ChefAI=(()=>{
     if(f.not&&f.not.length)cond.push((en()?"without ":"")+f.not.map(id=>PN(PANTRY_BY[id])).join(", ")+(en()?"":" olmadan"));
     if(f.veg)cond.push(en()?"vegetarian":"vejetaryen");if(f.easy)cond.push(en()?"easy":"kolay");
     if(f.dessert)cond.push(en()?"dessert":"tatlı");if(f.soup)cond.push(en()?"soup":"çorba");
+    if(f.d&&f.d.length)cond.push(f.d.map(x=>({vegan:"vegan",gf:en()?"gluten-free":"glütensiz",df:en()?"dairy-free":"süt ürünsüz",veg:en()?"vegetarian":"vejetaryen"}[x]||x)).join(", "));
+    if(f.a&&f.a.length)cond.push(f.a.map(x=>({yerfistigi:en()?"peanut-free":"fıstıksız",kuruyemis:en()?"nut-free":"kuruyemişsiz",yumurta:en()?"egg-free":"yumurtasız",soya:en()?"soy-free":"soyasız",balik:en()?"fish-free":"balıksız",susam:en()?"sesame-free":"susamsız",kabuklu:en()?"shellfish-free":"kabuksuz deniz ürünü"}[x]||x)).join(", "));
+    if(f.mild||f.kids)cond.push(f.kids?(en()?"kid-friendly, not spicy":"çocuk dostu, acısız"):(en()?"not spicy":"acısız"));
+    if(f.light)cond.push(en()?"light":"hafif");if(f.main)cond.push(en()?"main dish":"ana yemek");
+    if(f.cat)cond.push(({soup:en()?"soup":"çorba",rice:en()?"rice dish":"pilav",pasta:en()?"pasta":"makarna",egg:en()?"eggs":"yumurtalı",bread:en()?"bread/dough":"hamur işi",salad:en()?"salad":"salata",legume:en()?"legumes":"baklagil",fish:en()?"fish":"balık",chicken:en()?"chicken":"tavuk",meat:en()?"meat":"et",veg:en()?"vegetable":"sebze"})[f.cat]||f.cat);
     const head=more?(en()?"Here are some more:":"İşte birkaç tane daha:"):cond.length?(en()?`My picks (${cond.join(", ")}):`:`Önerilerim (${cond.join(", ")}):`):(en()?`How about one of these${nm()}?`:`Şunlardan birine ne dersin${nm()}?`);
     chips([en()?"Show me how to make the first":"İlkini nasıl yaparım?",en()?"Something else":"Başka öner",en()?"Tell me about the second":"İkincisini anlat"]);
     return head+"\n"+bullets(list.map(r=>{
