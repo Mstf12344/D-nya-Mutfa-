@@ -7133,7 +7133,7 @@ function ring(t){t.done=true;t.rang=now();save();try{beep()}catch(e){}try{naviga
   try{toast("⏱ "+(t.label||fmt(t.dur))+" – "+L2("süre doldu!","time's up!"))}catch(e){}}
 function tick(){let ch=false;T.forEach(t=>{if(!t.done&&!t.paused&&left(t)<=0){ring(t);ch=true}});return ch}
 let h=null;
-function loop(){if(h)return;h=setInterval(()=>{tick();chip();if(!$("tmSheet").hidden)paintLive();if(!T.length){clearInterval(h);h=null}},1000)}
+function loop(){if(h)return;h=setInterval(()=>{const ch=tick();chip();if(!$("tmSheet").hidden){if(ch)paint();else paintLive()}if(!T.length){clearInterval(h);h=null}},1000)}
 function chip(){const c=$("tmChip");if(!T.length){c.hidden=true;c.classList.remove("ring");return}
   c.hidden=false;const dn=T.filter(t=>t.done).length,run=T.filter(t=>!t.done);
   c.classList.toggle("ring",dn>0);
@@ -7163,7 +7163,7 @@ function openTm(){const ms=$("msSheet");if(ms&&!ms.hidden&&typeof closeMs==="fun
 function closeTm(){$("tmSheet").hidden=true;$("tmScrim").hidden=true}
 $("tmClose").onclick=closeTm;$("tmScrim").onclick=closeTm;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("tmSheet").hidden)closeTm()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();chip();if(!$("tmSheet").hidden)paintLive()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){const ch=tick();chip();if(!$("tmSheet").hidden){if(ch)paint();else paintLive()}}});
 /* pişirme modundan ekle */
 const _rc=renderCook;renderCook=function(){_rc.apply(this,arguments);try{
   const tr=document.querySelector("#cookMain .timer");if(!tr)return;const r=RECIPES.find(x=>x.key===state.open);const mins=stepMinutes(L(r,"steps")[state.step]);if(!mins)return;
