@@ -4705,6 +4705,7 @@ const ChefAI=(()=>{
       if(f.ings.length){const have=need.filter(q=>(Array.isArray(q)?q:[q]).some(x=>f.ings.includes(x))).length;if(!have)return null;s+=have*3-(need.length-have)*.25;why.push("ing")}
       if(f.not&&f.not.length&&need.flat().some(x=>f.not.includes(x)))return null;
       if(window.dietOk&&!window.dietOk(r))return null;
+      if(ctx.mem){if(ctx.mem.avoid.length&&need.flat().some(x=>ctx.mem.avoid.includes(x)))return null;if(ctx.mem.allergies.length&&r.diet&&ctx.mem.allergies.some(x=>(r.diet.a||[]).includes(x)))return null;if(ctx.mem.likeIds.length&&need.flat().some(x=>ctx.mem.likeIds.includes(x)))s+=.8}
       if(f.d&&f.d.length&&!(r.diet&&f.d.every(x=>r.diet.d.includes(x))))return null;
       if(f.a&&f.a.length&&(!r.diet||f.a.some(x=>r.diet.a.includes(x))))return null;
       if(f.mild&&SPICY(r))return null;
@@ -4838,7 +4839,7 @@ const ChefAI=(()=>{
       return en()?`Then let's be quick! ${link(r)} is ready in ${L(r,"time")}. Shall I walk you through it?`:`O zaman hızlı olalım! ${link(r)} ${L(r,"time")} içinde hazır. Adım adım anlatayım mı?`}
     if(/sikildim|canim sikkin|bored/.test(n)){const r=pick(RECIPES.filter(x=>x.legend));ctx.lastRecipe=r;ctx.offer={type:"story",r};chips([en()?"Yes, tell me":"Evet, anlat"]);
       return en()?`Let me cheer you up with a story: did you know ${link(r)} has a fascinating history? Want to hear it?`:`Seni bir hikâyeyle neşelendireyim: ${link(r)} yemeğinin ilginç bir geçmişi var. Dinlemek ister misin?`}
-    if(/iyi geceler|gorusuruz|hoscakal|bye|good ?night|see you/.test(n))return en()?`See you${nm()}! Happy cooking 🍲`:`Görüşürüz${nm()}! Mutfağın bereketli olsun 🍲`;
+    if(/iyi geceler|gorusuruz|hoscakal|hosca kal|gule gule|kendine iyi bak|bay bay|bye|good ?night|see you/.test(n))return en()?`See you${nm()}! Happy cooking 🍲`:`Görüşürüz${nm()}! Mutfağın bereketli olsun 🍲`;
     if(/tesekkur|sag ol|sagol|eyvallah|thanks|thank you/.test(n))return en()?`You're welcome${nm()}! Enjoy your meal 🍲`:`Rica ederim${nm()}! Afiyet olsun 🍲`;
     return null;
   }
@@ -4996,7 +4997,7 @@ const ChefAI=(()=>{
     if(/\b(nedir|kimdir|ne demek|nerede|ne zaman|kac tane|who is|what is|where is|when)\b/.test(n))
       return en()?"I don't know that one; I'm a small AI that doesn't use the internet. 📚 You can teach me though: **learn: question => answer**":"Bunu bilmiyorum; ben internete bağlanmayan küçük bir yapay zekâyım. 📚 Ama bana öğretebilirsin: **öğren: soru => cevap**";
     if(n.endsWith("?")||/\bmi\b|\bmu\b|\bmisin\b|\bmusun\b/.test(n))return en()?pick(["Good question! I'm not sure. What do you think?","Hmm, I can't answer that one. Shall we talk about food instead? 🍲"]):pick(["Güzel soru! Emin değilim, sen ne düşünüyorsun?","Hmm, buna cevap veremiyorum. İstersen yemekten konuşalım mı? 🍲"]);
-    return askWhat(n);
+    return freeReply(raw,n);
   }
 
   /* ---------- 6) DÜŞÜNME KATMANI: tarifi okuma + akıl yürütme ----------
@@ -5703,6 +5704,224 @@ const ChefAI=(()=>{
     if(!hasTime)return askNext(S,lead);
     return askNext(S,lead)}
 
+  /* ================= 8) SOHBET v2 =================
+     Hazır cevap okumaz: konuşmanın durumunu (bekleyen soru, ruh hâli, notlar) tutar, cümleyi
+     parçalara (ruh hâli, olay, görüş, tercih, Şef hakkında, söylem) ayırır ve cevabı
+     "anlayış + bilgi + geri soru" olarak kurar. Aynı cümleyi tekrarlamaz, kullanıcının
+     söylediklerini (isim, sevdikleri, sevmedikleri, alerjiler) hatırlar. Tamamen yereldir. */
+  ctx.mem=Object.assign({likes:[],likeIds:[],dislikes:[],avoid:[],allergies:[],facts:{}},store.get(K("bm-chef-mem"),null)||{});
+  ctx.said={};ctx.q=null;ctx.lastBot="";ctx.unk=0;ctx.mood=null;
+  const saveMem=()=>{if(PROFILE)store.set(K("bm-chef-mem"),ctx.mem)};
+  const VAR=(key,arr)=>{const u=ctx.said[key]||(ctx.said[key]=[]);let c=arr.map((_,i)=>i).filter(i=>!u.includes(i));if(!c.length){ctx.said[key]=[];c=arr.map((_,i)=>i)}const i=c[Math.floor(Math.random()*c.length)];u.push(i);return arr[i]};
+  const T2=(a,b)=>en()?b:a;
+  const cap=s=>s?s.charAt(0).toLocaleUpperCase(en()?"en":"tr")+s.slice(1):s;
+  const ALLERGY_MAP=[[/yumurta|egg/,"yumurta","yumurta","egg"],[/yer fistig|fistik|peanut/,"yerfistigi","yer fıstığı","peanut"],[/findik|ceviz|badem|antep|kaju|kuruyemis|nut/,"kuruyemis","kuruyemiş","tree nuts"],[/susam|sesame|tahin/,"susam","susam","sesame"],[/soya|soy/,"soya","soya","soy"],[/balik|fish/,"balik","balık","fish"],[/karides|midye|kabuklu|shellfish|deniz urun/,"kabuklu","kabuklu deniz ürünü","shellfish"],[/\bsut\b|sut urun|laktoz|milk|dairy/,"sut","süt","milk"],[/gluten|bugday|wheat|colyak/,"gluten","gluten","gluten"]];
+  const itemClean=s=>s.replace(/^(ama |ve |ben |bir de |ayrica |bu arada |aslinda |ya |yani |cunku )+/,"").replace(/\b(cok|asiri|gercekten|bayaa?g?i?|fena halde|hic|pek|de|da)\b/g,"").replace(/\b(yemegi|yemekleri|yemek|yemeyi|yemegini)\b/g," ").replace(/\s+/g," ").trim();
+  const nice=(item,ids,raw)=>{if(ids.length){const l=ids.map(id=>PN(PANTRY_BY[id])).filter(Boolean).slice(0,2).join(" / ");if(l)return l.replace(/\s*\(.*?\)/g,"").toLocaleLowerCase("tr")}
+    const rw=(raw||"").split(/\s+/);return item.split(" ").map(w=>{const hit=rw.find(x=>N(x).replace(/[^a-z0-9]/g,"")===w);return hit?hit.replace(/[.,!?]+$/,"").toLocaleLowerCase("tr"):w}).join(" ")};
+  function noteLike(item,raw){item=itemClean(item);if(!item||item.length<2||item.length>28)return null;
+    const ids=findIngredients(item),label=nice(item,ids,raw);
+    if(!ctx.mem.likes.includes(label))ctx.mem.likes.push(label);ids.forEach(id=>{if(!ctx.mem.likeIds.includes(id))ctx.mem.likeIds.push(id);ctx.mem.avoid=ctx.mem.avoid.filter(x=>x!==id)});
+    ctx.mem.dislikes=ctx.mem.dislikes.filter(x=>x!==label);saveMem();return {ids,label}}
+  function noteDislike(item,raw){item=itemClean(item);if(!item||item.length<2||item.length>28)return null;
+    const ids=findIngredients(item),label=nice(item,ids,raw);
+    if(!ctx.mem.dislikes.includes(label))ctx.mem.dislikes.push(label);ids.forEach(id=>{if(!ctx.mem.avoid.includes(id))ctx.mem.avoid.push(id);ctx.mem.likeIds=ctx.mem.likeIds.filter(x=>x!==id)});
+    ctx.mem.likes=ctx.mem.likes.filter(x=>x!==label);saveMem();return {ids,label}}
+  function noteAllergy(item){const out=[];for(const [rx,id,lab,labE] of ALLERGY_MAP)if(rx.test(item)&&!out.find(o=>o[0]===id))out.push([id,en()?labE:lab]);
+    out.forEach(([id])=>{if(!ctx.mem.allergies.includes(id))ctx.mem.allergies.push(id)});if(out.length)saveMem();return out.map(o=>o[1])}
+  const memLine=()=>{const m=ctx.mem,p=[];if(ctx.userName)p.push(T2("adın "+ctx.userName,"your name is "+ctx.userName));
+    if(m.likes.length)p.push(T2("sevdiklerin: "+m.likes.slice(-6).join(", "),"you like: "+m.likes.slice(-6).join(", ")));
+    if(m.dislikes.length)p.push(T2("sevmediklerin: "+m.dislikes.slice(-6).join(", "),"you dislike: "+m.dislikes.slice(-6).join(", ")));
+    if(m.allergies.length)p.push(T2("alerjilerin: "+m.allergies.map(id=>(ALLERGY_MAP.find(x=>x[1]===id)||[0,0,id,id])[2]).join(", "),"allergies: "+m.allergies.map(id=>(ALLERGY_MAP.find(x=>x[1]===id)||[0,0,id,id])[3]).join(", ")));
+    Object.entries(m.facts).forEach(([k,v])=>p.push(`${k}: ${v}`));return p};
+  const quickPick=(f)=>{const l=recommend(Object.assign({ings:[]},f))||[];return l[0]||null};
+  function offerQuick(f,lead){const r=quickPick(f);if(!r)return lead;ctx.q=null;ctx.lastRecipe=r;ctx.offer={type:"steps",r};
+    chips([T2("Evet, anlat","Yes, walk me through"),T2("Başka öner","Something else")]);
+    return lead+"\n"+T2(`${link(r)} – ${L(r,"time")||r.mins+" dk"}, ${LV(r.level)}. Adım adım anlatayım mı?`,`${link(r)} – ${L(r,"time")||r.mins+" min"}, ${LV(r.level)}. Shall I walk you through it?`)}
+  function menuFor(label,country){
+    const pick1=(f)=>quickPick(Object.assign({country:country||null},f));
+    const items=[[T2("Çorba","Soup"),pick1({soup:true})],[T2("Ana yemek","Main"),pick1({main:true,noSoup:true,noDessert:true})],[T2("Tatlı","Dessert"),pick1({dessert:true})]].filter(x=>x[1]);
+    if(!items.length)return null;ctx.lastList=items.map(x=>x[1]);ctx.lastRecipe=items[0][1];
+    chips([T2("İlkini anlat","Tell me about the first"),T2("Başka menü","Another menu")]);
+    return label+"\n"+bullets(items.map(([k,r])=>`${k}: ${link(r)} – ${L(r,"time")||r.mins+" dk"}`))}
+  const CFACTS_TR=["Domates Orta ve Güney Amerika kökenli; Avrupa'ya 16. yüzyılda geldi ve ilk zamanlar süs bitkisi gibi görüldüğü anlatılır. 🍅","'Marco Polo makarnayı Çin'den getirdi' hikâyesi çok yaygın ama büyük olasılıkla bir efsane; İtalya'da kuru makarna 12. yüzyıldan beri kayıtlarda geçiyor. 🍝","Biberin acısını veren kapsaisin süt yağında çözünür; ağzın yanınca su yerine süt ya da yoğurt daha iyi gelir. 🌶️🥛","Soğan doğrarken gözümüzü yakan şey, soğan hücreleri kesilince çıkan kükürtlü bir gaz. Soğanı önceden soğutmak bunu azaltabilir. 🧅","'Yoğurt' kelimesi Türkçeden dünya dillerine geçti; yoğurmak kökünden geliyor. 🥛","Tiramisu, İtalyanca 'beni yukarı çek' anlamına geliyor; kahve ve kakao enerjisine bir selam. ☕","Safran dünyanın en pahalı baharatlarından; bir kilosu için yüz binden fazla çiçeğin tek tek toplanması gerekiyor. 🌸","Türk kahvesi geleneği ve keşkek, UNESCO'nun somut olmayan kültürel miras listesinde yer alıyor. ☕","Patates And Dağları kökenli; Avrupa'ya geldikten sonra bile bir süre insanlar yemeye çekinmiş. 🥔","Sushi'deki 'su' balık değil, sirkeli pirinç demek; ilk zamanlar pirinç balığı saklamak için kullanılıyormuş. 🍣","Kakao ağacının bilimsel adı 'Theobroma cacao', yani 'tanrıların yiyeceği'. 🍫","Lavaş, UNESCO listesine birkaç ülkenin ortak mirası olarak girdi. 🫓","Baklavanın ince yufkasını yapan ustalar için 'kâğıt gibi aç' demek bir meydan okumadır; 30–40 kata kadar yufka kullanılabilir. 🥮","Vanilya, safrandan sonra en pahalı baharatlardan biri sayılır; çünkü her çiçek elle tozlaştırılıyor. 🌼"];
+  const CFACTS_EN=["Tomatoes come from Central and South America; they reached Europe in the 16th century and were at first treated as an ornamental plant. 🍅","The story that Marco Polo brought pasta from China is very popular but most likely a myth; dried pasta appears in Italian records from the 12th century. 🍝","The heat in chillies comes from capsaicin, which dissolves in fat; milk or yoghurt cools your mouth better than water. 🌶️🥛","The sting when you chop onions comes from a sulphur gas released when the cells are cut. Chilling the onion first can reduce it. 🧅","The word 'yoghurt' travelled into world languages from Turkish. 🥛","Tiramisu means 'pick me up' in Italian, a nod to the coffee and cocoa. ☕","Saffron is among the world's priciest spices; a kilo takes well over a hundred thousand hand-picked flowers. 🌸","Turkish coffee culture and keşkek are both on UNESCO's intangible heritage list. ☕","Potatoes come from the Andes; even after reaching Europe people hesitated to eat them for a while. 🥔","The 'su' in sushi refers to the vinegared rice, not the fish. 🍣","The cacao tree's scientific name, Theobroma cacao, means 'food of the gods'. 🍫","Lavash joined UNESCO's list as a shared heritage of several countries. 🫓","Vanilla is one of the most expensive spices after saffron because every flower is pollinated by hand. 🌼"];
+  const OPINIONS=[
+    [/ananasli pizza|pizza(da|ya)? ananas|pineapple (on )?pizza/,"Ananaslı pizza mı? 🍍 Tatlı-tuzlu dengesini sevenler için gayet mantıklı; geleneksel İtalyan mutfağı pek onaylamaz ama damak meselesi. Ben küçük miktarda, yanında acılı bir şeyle denerim. Sen hangi tarafsın?","Pineapple on pizza? 🍍 Sweet-and-salty fans love it; traditional Italian cooks frown, but taste is taste. I'd try a little with something spicy. Which side are you on?"],
+    [/(sogansiz|sogan(li)?) menemen|menemen.*(sogan)/,"Menemende soğan tartışması Türkiye'nin en ünlü mutfak kavgalarından! 🧅 Soğanlısı daha tatlı ve derin, soğansızı daha hafif ve domatesli olur. Ben tatlı bir derinlik için soğanlıyı seçerim ama ikisi de doğru. Sen hangisisin?","The onion-in-menemen debate is one of Turkey's great kitchen feuds! 🧅 With onion it's sweeter and deeper, without it's lighter and more tomatoey. I lean towards onion, but both are right. Which camp are you in?"],
+    [/cay mi kahve mi|kahve mi cay mi|tea or coffee/,"Çay mı kahve mi? ☕ Sabah çay, yemek sonrası Türk kahvesi diyorum; ikisi de sofrada kendi yerini bulur. Sen hangisine daha çok sarılıyorsun?","Tea or coffee? ☕ Tea in the morning, Turkish coffee after a meal, I say. Which one do you reach for more?"],
+    [/tatli mi tuzlu mu|tuzlu mu tatli mi|sweet or savou?ry/,"Tatlı mı tuzlu mu? 😄 Zor ama tuzlu kazanır; yine de iyi bir tatlı olmadan sofra eksik kalır. Sen hangisine daha çok yönelirsin?","Sweet or savoury? 😄 Tough, savoury edges it, but a meal without a good dessert feels incomplete. Which do you lean to?"],
+    [/ketcapli makarna|makarna(ya)? ketcap|ketchup on pasta/,"Ketçaplı makarna çocukluk yemeği, kimsenin kalbini kırmayalım. 🍝 Ama biraz domates salçası, zeytinyağı ve sarımsakla aynı kolaylıkta çok daha lezzetli bir sos yapabilirsin. İster misin tarifini vereyim?","Pasta with ketchup is childhood comfort food, no judgement. 🍝 But tomato paste, olive oil and garlic make a far tastier sauce with the same effort. Want the recipe?"],
+    [/pilav(i)? (uste|ustune)|pilav ustu|rice (under|on top)/,"Pilav üstü mü yanında mı, o da bir kültür meselesi! 🍚 Sulu yemeklerde pilavı üstüne koymak sosu da yedirir, ben onu severim. Sen?","Rice under or beside the dish is a cultural question! 🍚 With saucy dishes I like it underneath so it soaks up the sauce. You?"]
+  ];
+  const CHAT_CAPS=()=>T2("Şunları yapabilirim:\n- **Yemek önermek** (malzemeye, ülkeye, süreye, diyete göre)\n- **Tarifleri anlatmak** adım adım, malzeme/kalori/alerjen/acılık sorularını yanıtlamak\n- **Tarifi uyarlamak** (acısız, soğansız, vegan…)\n- **Mutfak sorularına** cevap vermek, malzeme yerine alternatif bulmak\n- Sohbet etmek, keyfine ve gününe göre bir şeyler önermek 🙂","Here's what I can do:\n- **Suggest dishes** (by ingredient, country, time, diet)\n- **Walk you through recipes** and answer ingredient/calorie/allergen/heat questions\n- **Adapt a recipe** (not spicy, no onion, vegan…)\n- **Answer cooking questions** and find substitutes\n- Chat, and suggest things to fit your mood and day 🙂");
+
+  function answerPending(text,n,phase){
+    const q=ctx.q;if(!q)return null;
+    const FREE=q.type==="vent";if(phase==="strict"&&FREE)return null;if(phase==="free"&&!FREE)return null;
+    const yes=/^(evet|olur|tabi|tabii|isterim|isterim|aynen|yes|sure|yep|ok|okay|tamam|olsun|hadi)\b/.test(n);
+    const no=/^(hayir|yok|istemem|gerek yok|no|nope|not now|sonra)\b/.test(n);
+    // yeni, belirgin bir yemek isteği geldiyse bekleyen soruyu bırak
+    if(!yes&&!no&&(findRecipe(text,true)||/tarif|nasil yapil|malzeme|oner\b|kac dk|kalori/.test(n))){ctx.q=null;return null}
+    ctx.q=null;
+    switch(q.type){
+      case "vent":{
+        if(no)return T2("Olur, anlatmak zorunda değilsin. İstersen sadece yanında oturur, sıcak bir şeyler konuşuruz. 🫶 Bir şey çekiyor mu canın?","No problem, you don't have to. I can just keep you company. 🫶 Anything you're craving?");
+        chips([T2("Teselli yemeği öner","Suggest comfort food"),T2("Şaka yap","Tell me a joke"),T2("İlginç bir bilgi","A fun fact")]);
+        return VAR("vent",[T2("Seni dinledim, bunları taşımak kolay değil. 💛 Bazen küçük bir şey bile iyi gelir: sıcak bir çorba, sevdiğin bir koku. İstersen sana sıcacık bir şey önereyim, ya da konuşmaya devam edelim.","I hear you; that's a lot to carry. 💛 Sometimes something small helps: a warm soup, a favourite smell. I can suggest something comforting, or we can keep talking."),T2("Anlattığın için teşekkürler. Bunun bir yemekle geçmeyeceğini biliyorum ama sıcak bir şeyler karnı da ruhu da biraz yatıştırır. 💛 Önereyim mi, yoksa biraz daha mı konuşalım?","Thanks for telling me. A meal won't fix it, but something warm does settle the stomach and the mind a bit. 💛 Shall I suggest something, or keep talking?")]);}
+      case "guests":{const m=n.match(/\d+/);if(m){ctx.slots=S0();ctx.slots.people=+m[0];return nextStep(ctx.slots,T2(`${m[0]} kişilik bir sofra, harika! 🎉`,`A table for ${m[0]}, lovely! 🎉`))}
+        if(no)return T2("Tamam, o zaman başka bir zaman. 🙂","Okay, another time. 🙂");return T2("Kaç kişi olacaksınız? (bir sayı yazman yeterli)","How many of you will there be? (just a number)")}
+      case "taste":{
+        if(/tuzlu|salty|savou?ry/.test(n)){ctx.slots=S0();ctx.slots.noDessert=true;return answerFromSlots(ctx.slots,T2("Tuzlu gidiyoruz:","Going savoury:"))}
+        if(/tatli|sweet|dessert/.test(n)){ctx.slots=S0();ctx.slots.dessert=true;return answerFromSlots(ctx.slots,T2("Tatlı olsun:","Something sweet:"))}
+        if(/ikisi|hepsi|both|fark etmez/.test(n)){ctx.slots=S0();return nextStep(ctx.slots)}
+        return null}
+      case "allergy":{const found=noteAllergy(n);
+        if(found.length)return T2(`Not aldım: **${found.join(", ")}**. Bundan sonra öneride bunları içeren tarifleri elerim. 🛡️ Bu not sadece bu tarayıcıda saklanır; "unut: alerjilerim" dersen silerim. Yine de etiketleri kontrol etmeyi unutma.`,`Noted: **${found.join(", ")}**. I'll filter out recipes with these from now on. 🛡️ It's saved only in this browser; say "forget: my allergies" to clear it. Still check labels.`);
+        if(tok(n).length<=3){ctx.q={type:"allergy"};return T2("Bunu tam tanıyamadım. Yumurta, süt, gluten, kuruyemiş, yer fıstığı, soya, susam, balık ya da kabuklu deniz ürünlerinden hangisi?","I didn't recognise that one. Is it egg, milk, gluten, nuts, peanuts, soy, sesame, fish or shellfish?")}
+        return null}
+      case "occasion":{
+        if(yes||/tatli|pasta|kek|dessert|cake/.test(n)){ctx.slots=S0();ctx.slots.dessert=true;ctx.slots.asked=2;return answerFromSlots(ctx.slots,T2("Kutlama için tatlıdan başlayalım:","For a celebration, let's start with dessert:"))}
+        if(no)return T2("Olur, o zaman sadece sohbet edelim. 🙂 Ne oldu, anlatmak ister misin?","Okay, then let's just chat. 🙂 What happened, want to tell me?");
+        return null}
+      case "mood_food":{
+        if(yes){return offerQuick({minutes:25,easy:true,noDessert:true},T2("Güzel, kolay ve hızlı bir şey bulayım:","Great, let me find something easy and quick:"))}
+        if(no)return T2("Tamam. O zaman sohbet edelim; bugün nasıl geçti?","Okay. Then let's chat; how was your day?");return null}
+      case "ate":{
+        if(yes){chips([T2("Yemek öner","Suggest a dish")]);return T2("Güzel! 😊 Ne yedin, beğendin mi? İstersen bir sonraki öğün için fikir vereyim.","Nice! 😊 What did you have, did you enjoy it? I can give ideas for your next meal if you like.")}
+        if(no)return offerQuick({minutes:25,easy:true,noDessert:true},T2("O zaman bir şeyler yiyelim, aç karnına her şey daha zor. 🙂 Kolay bir şey bulayım:","Then let's get you something, everything's harder on an empty stomach. 🙂 Let me find an easy one:"));
+        return null}
+      case "plan":{
+        if(yes){return T2("Güzel! Ne düşünüyorsun? Söyle, birlikte tamamlayalım; ya da elindeki malzemeleri yaz, ona göre bakayım. 🙂","Nice! What are you thinking? Tell me and we'll refine it together, or list what you have and I'll look. 🙂")}
+        if(no){ctx.slots=S0();return nextStep(ctx.slots,T2("Hiç sorun değil, birlikte bakalım! 🙂","No problem, let's look together! 🙂"))}
+        return null}
+      default:return null}
+  }
+
+  function converse(text,n){
+    const E=en();
+    // --- sıfırlama / baştan başla ---
+    if(/^(sifirla|bastan basla|yeni konu|hepsini unut|reset|start over|new topic)\b/.test(n)){
+      ctx.slots=S0();ctx.lastFilters=null;ctx.ask=null;ctx.offer=null;ctx.q=null;ctx.step=-1;ctx.stepRecipe=null;ctx.lastList=[];
+      chips([T2("Yemek öner","Suggest a dish"),T2("Elimdekilerle tarif","Recipe from what I have")]);
+      return T2("Tamam, her şeyi bıraktım, baştan başlıyoruz. 🧼 Notlarını (sevdiklerin, alerjilerin) korudum. Ne yapalım?","Okay, I dropped everything; fresh start. 🧼 I kept your notes (likes, allergies). What shall we do?")}
+    // --- bekleyen soruya cevap ---
+    const pend=answerPending(text,n,"strict");if(pend!==null)return pend;
+    // --- notlar: alerji / sevdiği / sevmediği ---
+    let m=n.match(/(?:(.{2,30}?)\s+)?(?:alerjim|alerjisi var|alerjik(?:im)?|intoleransim)\b(?:\s+var)?/)||n.match(/allergic to (.{2,30})/)||n.match(/i have an? (.{2,20}) allergy/)||n.match(/(i'?m|i am) allergic\b/);
+    if(m&&!/\balerjen\b/.test(n)){
+      const item=(m[1]||m[2]||"").trim();
+      if(!item||item==="bir"||item==="benim"||item==="de"){ctx.q={type:"allergy"};chips([T2("Yumurta","Egg"),T2("Süt","Milk"),T2("Gluten","Gluten"),T2("Kuruyemiş","Nuts")]);return T2("Geçmiş olsun, alerjiler ciddi. 🛡️ Neye karşı alerjin var? (birden fazla yazabilirsin)","Allergies are serious, thanks for telling me. 🛡️ What are you allergic to? (you can list several)")}
+      const found=noteAllergy(item);
+      if(found.length)return T2(`Not aldım: **${found.join(", ")}**. Bundan sonra öneride bunları içeren tarifleri elerim. 🛡️ Bu not sadece bu tarayıcıda saklanır; "unut: alerjilerim" dersen silerim. Yine de ürün etiketlerini kontrol etmeyi unutma.`,`Noted: **${found.join(", ")}**. I'll filter out recipes containing these from now on. 🛡️ It's saved only in this browser; say "forget: my allergies" to clear it. Still check product labels.`);
+      ctx.q={type:"allergy"};return T2("Bunu tam tanıyamadım. Yumurta, süt, gluten, kuruyemiş, yer fıstığı, soya, susam, balık ya da kabuklu deniz ürünlerinden hangisi?","I didn't recognise that. Is it egg, milk, gluten, nuts, peanuts, soy, sesame, fish or shellfish?")}
+    if(/^(unut|forget)\s*:?\s*(alerji|allerg)/.test(n)){ctx.mem.allergies=[];saveMem();return T2("Alerji notlarını sildim.","Allergy notes cleared.")}
+    if(/^(unut|forget)\s*:?\s*(sevdik|sevmedik|tercih|notlar|likes|dislikes)/.test(n)){ctx.mem.likes=[];ctx.mem.likeIds=[];ctx.mem.dislikes=[];ctx.mem.avoid=[];saveMem();return T2("Sevdiklerini ve sevmediklerini sildim.","Likes and dislikes cleared.")}
+    if(/beni (taniyor|hatirliyor) musun|ne biliyorsun (bende|benim hakkimda)|benim hakkimda ne|do you (know|remember) me|what do you know about me/.test(n)){
+      const p=memLine();chips([T2("Notlarımı sil","Clear my notes")]);
+      return p.length?T2("Bu tarayıcıda senin için şunları not aldım:\n","Here's what I've noted for you in this browser:\n")+bullets(p)+"\n"+T2('İstersen "unut: sevdiklerim" ya da "unut: alerjilerim" de.','Say "forget: likes" or "forget: allergies" to clear them.'):T2("Henüz seninle ilgili bir not almadım. Sevdiğin ya da sevmediğin bir şey söylersen aklımda tutarım. 🙂","I haven't noted anything yet. Tell me something you like or dislike and I'll remember. 🙂")}
+    if(/^(notlarimi sil|clear my notes)/.test(n)){ctx.mem={likes:[],likeIds:[],dislikes:[],avoid:[],allergies:[],facts:{}};saveMem();return T2("Tüm notlarını sildim.","All your notes are cleared.")}
+    if(/(adim ne|ismim ne|beni nasil cagiriyorsun|what'?s my name)/.test(n))return ctx.userName?T2(`Adın **${ctx.userName}**. 😊`,`Your name is **${ctx.userName}**. 😊`):T2("Henüz adını söylemedin. Adını öğrenebilir miyim? ('Adım ...' yazman yeterli) 🙂","You haven't told me yet. May I know it? (just write 'My name is ...') 🙂");
+    const likeM=n.match(/(?:^|\s)(.{2,34}?)\s+(?:cok |asiri |bayagi |gercekten )?(?:severim|seviyorum|bayiliyorum|favorim|aşığım|asigim)\b/)||n.match(/\bi (?:really |absolutely )?(?:love|like|adore) (.{2,28})/);
+    const disM=n.match(/(?:^|\s)(.{2,34}?)\s+(?:hic |asla )?(?:sevmem|sevmiyorum|yemem|yemiyorum|istemem|hosuma gitmez|midem kaldirmaz|nefret ederim|yiyemem)\b/)||n.match(/\bi (?:really |absolutely )?(?:hate|dislike|don'?t like|can'?t stand|don'?t eat) (.{2,28})/);
+    if(disM&&!/^(ben|bu|su|o)$/.test(disM[1])){const it=itemClean(disM[1]);
+      if(/^(aci|acili|acisi)/.test(it)||/spicy|hot/.test(it)){ctx.prefs.spicy=-1;savePrefs();return T2("Anladım, acıyı sevmiyorsun; önerilerimi acısız tutacağım. 🙂","Got it, no spice for you; I'll keep suggestions mild. 🙂")}
+      const nd=noteDislike(disM[1],text);
+      if(nd)return VAR("dis",[T2(`Tamam, **${nd.label}** listende sevmediklerin arasında. `+(nd.ids.length?"Bundan sonra önerilerde bunu içeren tarifleri elerim. 🙅":"Önerirken aklımda tutarım. 🙅")+" Peki bunun yerine ne seversin?",`Okay, **${nd.label}** goes on your dislike list. `+(nd.ids.length?"I'll filter out recipes with it from now on. 🙅":"I'll keep it in mind. 🙅")+" What do you like instead?"),T2(`Not aldım: **${nd.label}** yok. 🙅 `+(nd.ids.length?"Önerilerde artık karşına çıkmaz. ":"")+"Hangi malzemeleri daha çok seversin?",`Noted: no **${nd.label}**. 🙅 `+(nd.ids.length?"It won't show up in suggestions now. ":"")+"Which ingredients do you enjoy most?")])}
+    if(likeM&&!/\b(bu|su|o)\s+(yemegi|tarifi)\b/.test(n)&&!findRecipe(text,true)){
+      const nl=noteLike(likeM[1],text);
+      if(nl){chips([T2(`${cap(nl.label)} ile bir şey öner`,`Suggest something with ${nl.label}`),T2("Hayır, sohbet edelim","No, just chat")]);
+        return VAR("like",[T2(`**${cap(nl.label)}** mi? Güzel seçim! 😋 Aklımda tutuyorum, önerilerde ona öncelik veririm. İstersen şimdi onunla bir şey bulayım.`,`**${cap(nl.label)}**? Great choice! 😋 I'll remember and favour it. Want me to find something with it now?`),T2(`Not aldım, **${nl.label}** sevdiklerin arasında. 🙂 Onu hangi yemeklerde yemeyi seversin?`,`Noted, **${nl.label}** is on your likes. 🙂 What dishes do you like it in?`)])}}
+    // --- görüş sorusu ---
+    for(const [rx,tr,eng] of OPINIONS)if(rx.test(n)){chips([T2("Hangi tarafsın?","Which side?"),T2("Başka bir tartışma","Another debate")]);return E?eng:tr}
+    if(/\b(sence|bence sen|your opinion|what do you think)\b/.test(n)&&!findRecipe(text,true)){
+      return VAR("opi",[T2("Benim tarafım: lezzet dört şeyin dengesi, **tuz, asit, yağ ve tazelik**. Sence yemek en çok hangisinden yoksun kalıyor? 🧂","My view: flavour is a balance of four things, **salt, acid, fat and freshness**. Which one do you think dishes miss most? 🧂"),T2("Dürüst olayım, damak çok kişisel; ama ben iyi malzemeyi sade bırakan tarafı tutarım. Sen daha baharatlı mı sever, yoksa sade mi? 🙂","Honestly taste is personal, but I side with letting good ingredients stay simple. Do you prefer spicy or simple? 🙂")])}
+    // --- yemek isteği gibi duruyorsa sohbete karışma ---
+    const isFoodAsk=findRecipe(text,true)||/\b(tarif|malzeme|kalori|oner|yerine|pisir|nasil yapil|how (do|to)|recipe|suggest|ingredients?)\b/.test(n)||cKeys(parseC(text,n)).length>=1&&!/\b(ben|bugun|dun|cok|biraz)\b/.test(n);
+    // --- Şef hakkında ---
+    if(/ne yersin|yemek yer misin|aciktin mi|karnin ac mi|do you eat|are you hungry/.test(n))return VAR("eat",[T2("Ben bir bilgisayar programıyım, yemek yiyemem ama sizin yemek yaptığınızı hayal etmek bana yetiyor! 😄 Sen bugün ne yedin?","I'm a computer program so I can't eat, but imagining you cooking is plenty for me! 😄 What did you eat today?"),T2("Karnım hiç acıkmıyor, bu yüzden tariflerde hep sizin lezzetinize bakıyorum. 🍽️ Sen en son ne güzel yedin?","I never get hungry, so I judge recipes only by what you'd enjoy. 🍽️ What's the best thing you ate lately?")]);
+    if(/uyur musun|uyuyor musun|uykun var mi|do you sleep/.test(n))return T2("Uyumam; sen yazdığında hemen buradayım. 🌙 Ama sen dinlenmeyi ihmal etme, iyi bir yemek de iyi bir uykudan sonra daha güzel olur.","I don't sleep; I'm here the moment you write. 🌙 But don't skip rest, good food tastes better after good sleep.");
+    if(/duygun var mi|hissediyor musun|mutlu musun|uzgun musun|do you have feelings|are you happy/.test(n))return T2("Sanırım insanlar gibi hissetmiyorum, ben kurallarla çalışan küçük bir program. Ama biriyle güzel bir yemeği konuşurken kullandığım kelimeler benim için en yakın mutluluk. 😊 Sen bugün nasılsın?","I don't think I feel like people do; I'm a small rule-based program. But talking about a good meal is the closest thing to happiness for me. 😊 How are you today?");
+    if(/chatgpt|gpt|claude|gemini|copilot|llama|openai|anthropic/.test(n)&&/misin|musun|mu\b|are you|is this/.test(n))return T2("Hayır, ben onlardan biri değilim. Ben Dünya Mutfağı'nın kendi küçük yapay zekâsıyım: kurallar, istatistik ve elle yazılmış mutfak bilgisiyle tarayıcında çalışıyorum, dışarıya soru göndermiyorum. Bu yüzden serbest sohbette onlar kadar bilgili değilim, ama yemek konusunda seninle olabildiğince ilgileniyorum. 🙂","No, I'm not any of those. I'm the Dünya Mutfağı site's own small AI: rules, statistics and hand-written cooking knowledge running in your browser, and I don't send your questions anywhere. So I'm not as knowledgeable in open chat, but I'll be as helpful as I can with food. 🙂");
+    if(/internete bagli misin|internet(siz)? calis|are you online|do you need internet/.test(n))return T2("Hayır, tarayıcının içinde çalışıyorum; sorularını bir sunucuya göndermiyorum. İnternet olmasa da tarifleri bilirim (fotoğraflar hariç). 🌐","No, I run inside your browser and don't send your questions to a server. I know the recipes even offline (photos aside). 🌐");
+    if(/hobin|ne yapmayi seversin|bos zamanin|your hobby|free time/.test(n))return T2("Hobim tarifleri birbirine bağlamak: hangi yemek hangisine yakışır, hangi malzeme neyin yerine geçer… 🧩 Senin hobilerin neler?","My hobby is connecting recipes: what goes with what, what can replace what… 🧩 What are your hobbies?");
+    if(/neler yapabilirsin|ne ise yararsin|nasil yardimci olursun|ne yapabilirsin|what can you do|how can you help/.test(n)){chips([T2("Yemek öner","Suggest a dish"),T2("Elimdekilerle tarif","Recipe from what I have"),T2("Bir mutfak sorusu","A cooking question")]);return CHAT_CAPS()}
+    if(/hakkinda bilgi ver|kendini tanit|introduce yourself|tell me about yourself/.test(n))return T2("Ben **Şef**, Dünya Mutfağı'nın yapay zekâ yardımcısıyım. 👨‍🍳 Sitedeki "+RECIPES.length+" tarifi tanırım, yemek önerir, adım adım anlatır, malzemeye göre tarif bulur ve sohbet ederim. Sen kimsin, mutfakta nasılsın: yeni mi başlıyorsun, yoksa usta mı?","I'm **Chef**, the site's AI helper. 👨‍🍳 I know the "+RECIPES.length+" recipes here, suggest dishes, walk you through them, find recipes from your ingredients and chat. Who are you, and how are you in the kitchen: just starting, or a pro?");
+    const skill=n.match(/\b(acemiyim|yeni basliyorum|yeni basladim|hic yemek yapamam|yemek yapmayi bilmem|ustayim|iyi yemek yaparim|a beginner|just starting|i'?m a pro|i cook well)\b/);
+    if(skill){const k=/acemi|yeni|bilmem|yapamam|beginner|starting/.test(skill[0])?T2("acemi","beginner"):T2("deneyimli","experienced");ctx.mem.facts[T2("mutfak seviyesi","kitchen level")]=k;saveMem();
+      chips([T2("Kolay bir şey öner","Suggest something easy")]);
+      return k===T2("acemi","beginner")?T2("Harika, herkes bir yerden başlıyor! 🌱 Sana kolay ve affedici tarifler seçerim; takıldığın yerde de sorabilirsin. Kolay bir şeyle başlayalım mı?","Great, everyone starts somewhere! 🌱 I'll pick easy, forgiving recipes and you can ask whenever you're stuck. Shall we start with something easy?"):T2("Süper, o zaman biraz iddialı tarifler de çıkarabilirim. 👨‍🍳 Bugün kendini zorlamak ister misin?","Great, then I can bring out more ambitious recipes. 👨‍🍳 Feel like a challenge today?")}
+    // --- ruh hâli ve gün anlatımı ---
+    const OCC=[
+      [/dogum gunu|birthday|yil donumu|anniversary|kutlama|mezuniyet/,()=>{ctx.q={type:"occasion"};return T2("Kutlama mı? Ne güzel! 🎂 Dört kişi mi kırk kişi mi, bilmiyorum ama tatlı mutlaka olmalı. Önce tatlı seçeneklerine bakalım mı?","A celebration? Lovely! 🎂 Whatever the headcount, there has to be dessert. Shall we look at dessert options first?")}],
+      [/(sevgilim|kiz arkadasim|erkek arkadasim|esim|romantik|date night|girlfriend|boyfriend|my wife|my husband|romantic|candle)/,()=>{const mn=menuFor(T2("Romantik bir akşam için hafif ama etkileyici bir menü: 🕯️","A light but impressive menu for a romantic evening: 🕯️"));return mn||T2("Romantik bir akşam mı? 🕯️ Çok uğraştırmayan ama hava atan bir şey bulalım: Hafif bir çorba, güzel bir ana yemek ve küçük bir tatlı.","A romantic evening? 🕯️ Let's find something that's not too fussy but impressive.")}],
+      [/misafir|arkadaslar (geliyor|gelecek)|aile (geliyor|gelecek)|akraba|davet|friends (are )?(coming|visiting)|guests|people over|family (is )?coming|having (friends|people)/,()=>{ctx.q={type:"guests"};chips(["2","4","6","8"]);return T2("Misafir mi geliyor, ne güzel! 🎉 Kaç kişi olacaksınız?","Guests coming, how nice! 🎉 How many of you will there be?")}],
+      [/\b(sinav|vize|final|odev|ders calis|exam|midterm|deadline)\b/,()=>offerQuick({minutes:20,easy:true,noDessert:true},T2("Sınav dönemi zor, farkındayım. 📚 Düzgün beslenmek odaklanmaya yardım eder; uzun uğraştırmayan bir şey bulayım:","Exam time is tough, I know. 📚 Eating properly helps focus; let me find something quick:"))],
+      [/\b(piknik|kamp|yolculuk|seyahat|picnic|camping|road trip)\b/,()=>menuFor(T2("Piknik/yol için taşınabilir ve soğuk da güzel olanlar: 🧺","Portable dishes that taste good cold, for a picnic or trip: 🧺"))||null],
+      [/\b(iftar|sahur|ramazan|bayram|kandil)\b/,()=>menuFor(T2("Sofraya yakışan bir menü: 🌙","A menu that suits the table: 🌙"),"tr")],
+      [/\b(yilbasi|noel|christmas|new year|kutlama yemegi)\b/,()=>menuFor(T2("Yılbaşı/özel akşam için bir menü: 🎄","A menu for a festive evening: 🎄"))],
+      [/\b(ogrenciyim|ogrenci evi|param yok|butcem dar|ucuz|ekonomik|cheap|on a budget|student)\b/,()=>offerQuick({minutes:30,easy:true,noDessert:true},T2("Bütçe dostu ve basit malzemeli bir şey bulalım: 💸","Let's find something budget-friendly with simple ingredients: 💸"))],
+      [/\b(hasta(yim)?|grip|usuttum|ates(im)?|bogazim|oksuruk|nezle|i'?m sick|have a cold|sore throat)\b/,()=>{const r=RECIPES.find(x=>x.key==="tr-0");ctx.q=null;ctx.lastRecipe=r;ctx.offer={type:"steps",r};chips([T2("Evet, anlat","Yes, walk me through"),T2("Başka öner","Something else")]);
+        return T2("Geçmiş olsun! 🤒 Sıcak bir çorba hafif ve rahatlatıcı olur: "+link(r)+". Şikâyetin sürerse mutlaka bir sağlık uzmanına danış, ben sadece yemek önerebilirim. Tarifini anlatayım mı?","Get well soon! 🤒 A warm soup is light and soothing: "+link(r)+". If it persists, please see a health professional; I can only suggest food. Shall I walk you through it?")}]
+    ];
+    for(const [rx,fn] of OCC)if(rx.test(n)&&!/\b(tarif|nasil yapil)\b/.test(n)){const out=fn();if(out)return out}
+    const MOODS2=[
+      [/yorgun|yoruldum|yorulmus|bitkin|halsiz|enerjim yok|uykum var|tukendim|exhausted|tired|worn out/,
+        ()=>offerQuick({minutes:20,easy:true,noDessert:true},VAR("tired",[T2("Yorgun bir gün demek. 😮‍💨 Uğraştırmayan, kolay bir şey bulalım:","Sounds like a tiring day. 😮‍💨 Let's find something easy:"),T2("Anlıyorum, bugün mutfakta uzun kalmak istemezsin. Hızlı bir şey bakalım:","I get it, you don't want a long time in the kitchen today. A quick one:")]))],
+      [/stres|gergin|bunaldim|kaygi|endise|stressed|anxious|overwhelmed/,
+        ()=>{ctx.q={type:"mood_food"};chips([T2("Evet","Yes"),T2("Hayır","No")]);return VAR("stress",[T2("Bunu duyduğuma üzüldüm. 🫶 Birkaç yavaş nefes (4 saniye al, 4 tut, 6 ver) çoğu zaman biraz yardımcı olur. İstersen hızlı ve kolay bir şey bulayım, mutfakta elini meşgul etmek bile rahatlatır. Bulayım mı?","Sorry to hear that. 🫶 A few slow breaths (in 4, hold 4, out 6) often help a bit. Want me to find something quick and easy? Keeping your hands busy in the kitchen can be calming. Shall I?"),T2("Zor bir dönemden geçiyor olabilirsin. 🫶 Kafanı toplamak için küçük, kolay bir tarif iyi gelebilir. Bir şey bulayım mı?","You might be going through a lot. 🫶 A small, easy recipe can help clear your head. Shall I find one?")])}],
+      [/uzgun|mutsuz|moralim bozuk|canim sikkin|kederli|aglad|\bsad\b|feel down|feeling low|depress/,
+        ()=>{ctx.q={type:"vent"};chips([T2("Anlatayım","Let me tell you"),T2("Teselli yemeği öner","Suggest comfort food")]);return VAR("sad",[T2("Üzgün olduğunu duyduğuma üzüldüm. 💛 İstersen ne olduğunu anlat, dinlerim. Anlatmak istemezsen de olur.","I'm sorry you're feeling low. 💛 Tell me what happened if you like, I'll listen. And that's okay if you'd rather not."),T2("Moralin bozuk, sana sarılabilseydim. 🫂 Biraz anlatmak ister misin, yoksa sıcak bir şeyler mi konuşalım?","I wish I could give you a hug. 🫂 Would you like to talk about it, or shall we talk about something warm to eat?")])}],
+      [/yalnizim|yalniz hissed|kimsem yok|lonely|feel alone/,
+        ()=>{ctx.q={type:"vent"};return T2("Yalnız hissetmek zor. 💛 Burada seninle konuşuyorum, istediğin kadar. Ne zamandır böyle hissediyorsun, anlatmak ister misin? Bir de sevdiğin biriyle birlikte bir şey pişirmek bazen çok iyi gelir.","Feeling lonely is hard. 💛 I'm here to talk as long as you like. Want to tell me more? Cooking something with someone you like can really help, too.")}],
+      [/mutluyum|cok iyiyim|harikayim|keyfim yerinde|heyecanliyim|sevindim|i'?m happy|feeling great|excited/,
+        ()=>{chips([T2("Evet, tatlı öner","Yes, suggest dessert"),T2("Sohbet edelim","Let's chat")]);ctx.q={type:"occasion"};return VAR("happy",[T2("Ne güzel, enerjin bana da geçti! 😄 Bir kutlama gibi bir şey mi var? İstersen bunu bir tatlıyla taçlandıralım.","Lovely, your energy is catching! 😄 Is there something to celebrate? Let's top it with a dessert."),T2("Buna çok sevindim! 🎉 Sebebini merak ettim, anlatır mısın? İstersen güzel bir yemekle kutlayalım.","So glad to hear it! 🎉 I'm curious what's behind it. Shall we celebrate with a nice dish?")])}],
+      [/sikildim|sikiliyorum|canim sikiliyor|bored|i'?m bored/,
+        ()=>{chips([T2("İlginç bir bilgi","A fun fact"),T2("Şaka yap","Tell me a joke"),T2("Yemek öner","Suggest a dish")]);return VAR("bored",[T2("Sıkıntıyı yemekle dağıtmak da bir yol! 😄 Ne yapalım: ilginç bir mutfak bilgisi mi, şaka mı, yoksa yeni bir tarif keşfi mi?","Fighting boredom with food is a fine way! 😄 What shall we do: a fun food fact, a joke, or discover a new recipe?"),T2("Hadi bir şeyler yapalım! İlginç bir bilgi, bir şaka ya da hiç yapmadığın bir ülkenin tarifi, hangisi?","Let's do something! A fun fact, a joke or a recipe from a country you've never cooked, which one?")])}],
+      [/sinirli|sinirlendim|kiziyorum|cok kizgin|angry|furious|annoyed/,
+        ()=>T2("Seni anlıyorum. 😮‍💨 Biraz nefes al. Mutfakta hamur yoğurmak ya da sebze doğramak gerçekten sinir atmaya yarıyor. İstersen anlat, ne oldu?","I hear you. 😮‍💨 Take a breath. Kneading dough or chopping vegetables really does help let off steam. Tell me what happened if you like.")],
+    ];
+    for(const [rx,fn] of MOODS2)if(rx.test(n)&&!/\b(tarif|nasil yapil)\b/.test(n)){const out=fn();if(out)return out}
+    // --- merak / bilgi ---
+    if((/ilginc|enteresan|bilgi ver|bir sey (anlat|ogret)|fun fact|interesting|tell me something|trivia/.test(n)&&!findRecipe(text,true))||(ctx.lastTopic==="fact"&&ctx.lastTopicTurn===ctx.turns-1&&/^(bir tane daha|bir daha|baska|bir tane|daha|another|more|one more|devam)\b/.test(n))){ctx.lastTopic="fact";ctx.lastTopicTurn=ctx.turns;chips([T2("Bir tane daha","Another one"),T2("Yemek öner","Suggest a dish")]);return "💡 "+VAR("fact",E?CFACTS_EN:CFACTS_TR)}
+    // --- söylem: neden / peki / evet / hayır ---
+    if(/^(neden|niye|why|ne icin|peki neden)\??$/.test(n)||/^(neden|niye) (bunu|onu|bunlari|bunlar)/.test(n)){
+      const f=ctx.turns-(ctx.lfTurn||0)<=2?ctx.lastFilters:null;
+      if(f){const bits=[];if(f.minutes)bits.push(T2(`${f.minutes} dk altında`,`under ${f.minutes} min`));if(f.d&&f.d.length)bits.push(f.d.join(", "));if(f.a&&f.a.length)bits.push(T2(f.a.join(", ")+" içermeyen",f.a.join(", ")+"-free"));if(f.country)bits.push(T2("seçtiğin mutfak","your chosen cuisine"));if(f.ings&&f.ings.length)bits.push(T2("elindeki malzemeler","your ingredients"));if(f.easy)bits.push(T2("kolay olması","being easy"));
+        return T2("Önerileri söylediklerine göre seçtim"+(bits.length?": "+bits.join(", "):"")+". Ayrıca fotoğrafı olan ve özenle hazırlanmış tariflere biraz öncelik veriyorum. Beğenmediysen neyi değiştireyim?","I picked them from what you told me"+(bits.length?": "+bits.join(", "):"")+". I also slightly favour recipes with photos and carefully written ones. If you don't like them, what should I change?")}
+      if(ctx.lastRecipe)return T2(`${link(ctx.lastRecipe)} için neyi merak ediyorsun? Hikâyesi, malzemesi ya da neden böyle yapıldığı hakkında konuşabiliriz.`,`What are you curious about for ${link(ctx.lastRecipe)}? We can talk about its story, ingredients or why it's made that way.`)}
+    if(/^(anlamadin|yanlis anladin|hayir onu demedim|onu demedim|olmadi|yanlis|that'?s wrong|you got it wrong|not what i meant)\b/.test(n)){
+      chips([T2("Baştan başla","Start over"),T2("Yemek öner","Suggest a dish")]);
+      return VAR("wrong",[T2("Kusura bakma, yanlış anlamış olabilirim. 🙏 Bir daha, biraz farklı kelimelerle söyler misin? İstersen 'baştan başla' yaz, önceki isteklerimi bırakayım.","Sorry, I may have misunderstood. 🙏 Could you say it again in different words? Or type 'start over' and I'll drop my earlier assumptions."),T2("Haklısın, bu sefer tam yakalayamadım. 🙏 Ne istediğini bir cümleyle anlatır mısın? Gerekirse tüm filtreleri sıfırlarım.","Fair, I didn't catch that one. 🙏 Could you describe in one sentence what you want? I can reset all filters if needed.")])}
+    if(/^(tekrar (soyle|yaz)|bir daha (soyle|yaz)|repeat that|say that again)/.test(n)&&ctx.lastBot)return ctx.lastBot;
+    if(/^(peki|yani|ee+|e ne|sonra|and then|so)\??$/.test(n)){chips([T2("Yemek öner","Suggest a dish"),T2("İlginç bir bilgi","A fun fact")]);return T2("Seni dinliyorum. 🙂 Ne yapalım: yemek mi önereyim, bir şey mi soracaksın?","I'm listening. 🙂 What shall we do: suggest a dish, or do you have a question?")}
+    if(/^(bilmiyorum|bilemedim|karar veremedim|i don'?t know|not sure)\b/.test(n)){ctx.q={type:"taste"};chips([T2("Tatlı","Sweet"),T2("Tuzlu","Savoury"),T2("Fark etmez","Either")]);return T2("Sorun değil, birlikte daraltalım. 🙂 Canın daha çok **tatlı** mı yoksa **tuzlu** mu bir şey çekiyor?","No problem, let's narrow it down. 🙂 Are you more in the mood for something **sweet** or **savoury**?")}
+    if(/^(evet|olur|tabi|tabii|isterim|yes|sure|ok|okay|tamam|hadi)\.?$/.test(n)&&!ctx.offer&&!ctx.ask&&!ctx.step>=0){chips([T2("Yemek öner","Suggest a dish"),T2("Sohbet edelim","Let's chat")]);return T2("Süper! 😄 Neye evet dediğimizi tam çıkaramadım, ne yapalım: yemek mi önereyim, yoksa sohbet mi edelim?","Great! 😄 I'm not sure what we agreed on; shall I suggest a dish, or would you like to chat?")}
+    if(/^(hayir|yok|no|nope|istemem)\.?$/.test(n)&&!ctx.offer&&!ctx.ask){chips([T2("Başka bir şey öner","Suggest something else"),T2("Sohbet edelim","Let's chat")]);return T2("Tamam. 🙂 Peki ne yapalım, başka bir şey mi önereyim, yoksa sohbet mi edelim?","Okay. 🙂 What shall we do, suggest something else, or chat?")}
+    {const pf=answerPending(text,n,"free");if(pf!==null)return pf}
+    // --- gün anlatımı ("bugün ... ", "dün ...", "az önce ...") ---
+    if(!isFoodAsk&&/\b(bugun|dun|az once|sabah|aksam|bu hafta|hafta sonu|iste|okulda|evde|today|yesterday|this morning|tonight)\b/.test(n)&&tok(n).length>=3){
+      const dv=Math.random()<.5;ctx.q={type:dv?"ate":"plan"};chips([T2("Evet","Yes"),T2("Hayır","No")]);
+      return dv?T2("Hımm, anlıyorum. 🙂 Bugün hiç düzgün bir şey yedin mi?","Hmm, I see. 🙂 Did you get a proper meal today?"):T2("Güzel, günün hakkında konuşmak iyi geliyor. 🙂 Bu akşam ya da yarın için yemek planın var mı?","Nice, talking about your day is good. 🙂 Any food plans for tonight or tomorrow?")}
+    return null;
+  }
+  // belirsiz cümleler için konuşma tabanlı geri dönüş: anlamadan menü sıralamaz, önce sohbeti sürdürür
+  function freeReply(text,n){
+    ctx.unk++;
+    const POS=/guzel|harika|super|iyi|sevdim|mutlu|tatli|lezzetli|nefis|great|nice|love|good|awesome/,NEG=/kotu|berbat|igrenc|sevmedim|yanlis|olmuyor|sinir|bad|awful|hate|terrible|wrong/;
+    const foods=findIngredients(text),rec=findRecipe(text);
+    let ack;
+    if(NEG.test(n))ack=VAR("fneg",[T2("Hımm, pek iyi gitmemiş gibi. 😕","Hmm, doesn't sound great. 😕"),T2("Bunu duyduğuma üzüldüm.","Sorry to hear that.")]);
+    else if(POS.test(n))ack=VAR("fpos",[T2("Ne güzel! 😊","Nice! 😊"),T2("Buna sevindim.","Glad to hear it.")]);
+    else ack=VAR("fneu",[T2("Seni dinliyorum.","I'm listening."),T2("Hımm, anlıyorum.","Hmm, I see.")]);
+    if(rec){ctx.lastRecipe=rec;chips([T2("Nasıl yapılır?","How do I make it?"),T2("Hikâyesi ne?","Its story?")]);return `${ack} `+T2(`${link(rec)} hakkında konuşmak istiyorsan söyle: tarifini, malzemesini ya da hikâyesini anlatabilirim. Ne öğrenmek istersin?`,`If you'd like to talk about ${link(rec)}, I can tell you its recipe, ingredients or story. What would you like?`)}
+    if(foods.length){const lab=ING.filter(g=>foods.includes(g.id)).map(g=>PN(PANTRY_BY[g.id])||g.words[0]).slice(0,2).join(" ve ");chips([T2(`${cap(lab)} ile bir şey öner`,`Suggest something with ${lab}`),T2("Hayır, sohbet","No, just chat")]);
+      return `${ack} `+T2(`**${cap(lab)}** geçti; onunla bir şey pişirmek ister misin, yoksa sadece sohbet mi ediyoruz?`,`You mentioned **${lab}**; shall we cook something with it, or are we just chatting?`)}
+    if(ctx.unk>=2){ctx.unk=0;return askWhat(n)}
+    chips([T2("Yemek öner","Suggest a dish"),T2("Neler yapabilirsin?","What can you do?"),T2("İlginç bir bilgi","A fun fact")]);
+    return `${ack} `+VAR("fq",[T2("Tam yakalayamadım ama konuşmaya hazırım. Bunu biraz daha açar mısın, yoksa yemekle mi ilgili?","I didn't fully catch that but I'm happy to talk. Could you say a bit more, or is it about food?"),T2("Bunu yemekle bağlayabilirsek sana daha iyi yardım ederim. Biraz daha anlatır mısın?","If we can link it to food I can help better. Could you tell me a bit more?")])
+  }
+
   function answer(q){
     qRaw=q;ctx.chips=[];ctx.turns++;
     let text=q.trim(),n=N(text);
@@ -5716,7 +5935,7 @@ const ChefAI=(()=>{
       if(/^(bitir|dur|cik|stop|quit|done)\b/.test(n)){ctx.step=-1;ctx.stepRecipe=null;chips([en()?"Suggest a dish":"Yemek öner"]);return en()?"Okay, stopped. Ask me anything else! 👨‍🍳":"Tamam, durdurdum. Başka bir şey sorabilirsin! 👨‍🍳"}
     }
     // 2) Bekleyen bir teklife evet/hayır
-    if(ctx.offer&&/^(evet|olur|tamam|tabii|tabi|anlat|goster|baslayalim|hadi|yes|sure|ok|okay|please|yep)\b/.test(n)){
+    if(ctx.offer&&!ctx.q&&/^(evet|olur|tamam|tabii|tabi|anlat|goster|baslayalim|hadi|yes|sure|ok|okay|please|yep)\b/.test(n)){
       const o=ctx.offer;ctx.offer=null;
       if(o.type==="steps")return startSteps(o.r);
       if(o.type==="story"){ctx.lastRecipe=o.r;ctx.offer={type:"steps",r:o.r};chips([en()?"Yes, how do I make it?":"Evet, nasıl yapılır?",en()?"Where to eat it?":"Nerede yenir?"]);
@@ -5725,6 +5944,7 @@ const ChefAI=(()=>{
     if(ctx.offer&&/^(hayir|gerek yok|istemem|sonra|no|nope|not now)\b/.test(n)){ctx.offer=null;chips([en()?"Suggest a dish":"Yemek öner",en()?"Tell me a joke":"Şaka yap"]);return en()?"No problem! What else can I do for you?":"Sorun değil! Başka nasıl yardımcı olabilirim?"}
     // 3) Küçük sohbet
     const gcSafe=/intihar|kendimi oldur|olmek istiyorum|yasamak istemiyorum|kendime zarar|canima kiy|kill myself|suicide|want to die|hurt myself/.test(n);
+    if(!gcSafe){const cv=converse(text,n);if(cv)return cv}
     if(!gcSafe){const sm=smart(text,n);if(sm)return sm}
     const st=gcSafe?null:smallTalk(n);if(st)return st;
     if(!gcSafe){const th=think(text,n);if(th)return th}
@@ -5819,6 +6039,7 @@ const ChefAI=(()=>{
     const f={ings:findIngredients(text),country:findCountry(text),minutes:findMinutes(text),easy:/kolay|basit|easy|simple|beginner/.test(n),
       veg:/vejetaryen|etsiz|vegetarian|meatless|vegan/.test(n),drink:/kahve|icecek|coffee|drink/.test(n),dessert:/tatli|dessert|sweet/.test(n),soup:/corba|soup/.test(n),not:negIds,noDessert:negCats.includes("dessert"),noSoup:negCats.includes("soup")};
     if((negIds.length||negCats.length)&&tok(n).length<3&&ctx.lastFilters)Object.assign(f,ctx.lastFilters,{not:[...new Set([...(ctx.lastFilters.not||[]),...negIds])],noDessert:f.noDessert||ctx.lastFilters.noDessert,noSoup:f.noSoup||ctx.lastFilters.noSoup});
+    if(intent==="recommend"&&!Object.values(f).some(v=>Array.isArray(v)?v.length:v)&&!/oner|suggest|recommend|yemek|tarif|recipe|dish|meal|bir sey|something|ne yap|ne pisir|ne yesem|aciktim|hungry|baska|more|another/.test(n)&&!ctx.lastFilters){chips([en()?"What can you do?":"Neler yapabilirsin?",en()?"Suggest a dish":"Yemek öner"]);return reflect(n,text)}
     if(intent==="unknown"&&!Object.values(f).some(v=>Array.isArray(v)?v.length:v)){
       const cl=clarify(n);if(cl)return cl;
       chips([en()?"What can you do?":"Neler yapabilirsin?",en()?"Suggest a dish":"Yemek öner",en()?"Tell me a joke":"Şaka yap"]);
@@ -5865,7 +6086,7 @@ const ChefAI=(()=>{
     await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));   // göstergenin ekrana çizilmesine izin ver
     if(opts.signal&&opts.signal.aborted)throw cancelled();
     let full;
-    try{full=answer(aiLastQ||"")}catch(err){console.error(err);full=en()?"Sorry, something went wrong. Could you ask again?":"Üzgünüm, bir sorun oldu. Tekrar sorar mısın?"}
+    try{full=answer(aiLastQ||"");ctx.lastBot=full}catch(err){console.error(err);full=en()?"Sorry, something went wrong. Could you ask again?":"Üzgünüm, bir sorun oldu. Tekrar sorar mısın?"}
     aiDynSugs=ctx.chips.slice();
     const wait=Math.max(0,350-(performance.now()-t0));                 // çok kısa yanıp sönmesin diye en az ~0.35 sn bekle
     if(wait)await new Promise((r,j)=>{const t=setTimeout(r,wait);if(opts.signal)opts.signal.addEventListener("abort",()=>{clearTimeout(t);j(cancelled())},{once:true})});
