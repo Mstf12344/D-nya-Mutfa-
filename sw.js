@@ -1,7 +1,7 @@
 /* Dünya Mutfağı – service worker (çevrimdışı kullanım) */
-const VER = "dm-v25";
+const VER = "dm-v26";
 const SHELL = `${VER}-shell`, RUNTIME = `${VER}-runtime`, IMG = `${VER}-img`;
-const PRECACHE = ["/", "/index.html", "/veri/veri.js", "/manifest.webmanifest",
+const PRECACHE = ["/", "/index.html", "/veri/veri.js", "/veri/sef-bilgi.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 const IMG_MAX = 400;
 const PHOTOS = ["/foto/cn-0.jpg", "/foto/cn-1.jpg", "/foto/es-0.jpg", "/foto/es-1.jpg", "/foto/fr-0.jpg", "/foto/fr-1.jpg", "/foto/in-0.jpg", "/foto/in-1.jpg", "/foto/it-0.jpg", "/foto/it-1.jpg", "/foto/it-2.jpg", "/foto/jp-0.jpg", "/foto/jp-1.jpg", "/foto/kr-0.jpg", "/foto/kr-1.jpg", "/foto/mx-0.jpg", "/foto/mx-1.jpg", "/foto/th-0.jpg", "/foto/th-1.jpg", "/foto/tr-0.jpg", "/foto/tr-1.jpg", "/foto/tr-10.jpg", "/foto/tr-11.jpg", "/foto/tr-12.jpg", "/foto/tr-2.jpg", "/foto/tr-3.jpg", "/foto/tr-4.jpg", "/foto/tr-5.jpg", "/foto/tr-6.jpg", "/foto/tr-7.jpg", "/foto/tr-8.jpg", "/foto/tr-9.jpg"];
