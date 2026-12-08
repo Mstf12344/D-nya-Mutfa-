@@ -3014,13 +3014,13 @@ const WB_EXTRA=[{"i": 9000001, "n": "Lahmacun (Turkish Thin Meat Flatbread)", "a
 mdbMerge(WB_DATA.concat(WB_EXTRA));
 /* Wikibooks kaynak ve lisans notu (CC BY-SA 4.0 gereği her tarifte gösterilir) */
 function wbCredit(r){
-  if(!r.wb){const ph=r.photo;if(!ph)return"";const en=LANG==="en";
-    return `<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(ph.a||"")} · <a href="${esc(ph.p)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(ph.l||"")}${en?" · Illustrative photo of the dish, not of this exact recipe.":" · Yemeği temsil eden fotoğraftır, bu tarifle birebir yapılmamıştır."}</div>`}const en=LANG==="en",im=r.wb.img;
+  if(!r.wb){const ph=r.photo;if(!ph||!ph.p)return"";const en=LANG==="en";
+    return `<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(ph.a||"")} · <a href="${esc(ph.p)}" target="_blank" rel="noopener">${/flickr/.test(ph.p||"")?"Flickr":"Wikimedia Commons"}</a> · ${esc(ph.l||"")}${en?" · Illustrative photo of the dish, not of this exact recipe.":" · Yemeği temsil eden fotoğraftır, bu tarifle birebir yapılmamıştır."}</div>`}const en=LANG==="en",im=r.wb.img;
   if(r.own)return im&&im.l?`<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(im.a)} · <a href="${esc(im.u)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(im.l)}</div>`:"";
   return `<div class="wb-credit"><b>📖 ${en?"Source":"Kaynak"}:</b> <a href="${r.wb.url}" target="_blank" rel="noopener">Wikibooks Cookbook – ${esc(r.title)}</a>
     · ${en?"Licence":"Lisans"}: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${en?"en":"tr"}" target="_blank" rel="noopener">CC BY-SA 4.0</a>
     · ${en?"Adapted for this site’s layout.":"Sitenin düzenine uyarlanmıştır."}
-    ${r.wb.drawn?`<br><b>🎨 ${en?"Image":"Görsel"}:</b> ${en?"Illustration drawn by Dünya Mutfağı (Wikibooks has no photo of this dish); not a photo of the actual recipe.":"Wikibooks’ta bu yemeğin fotoğrafı olmadığı için Dünya Mutfağı’nın kendi çizimidir; tarifin gerçek fotoğrafı değildir."}`:""}${im?`<br><b>📷 ${im.r?(en?"Representative photo (a similar dish, not this exact recipe)":"Temsilî fotoğraf (benzer bir yemek, bu tarifin kendisi değil)"):(en?"Photo":"Fotoğraf")}:</b> ${esc(im.a||"Wikimedia Commons")}${im.l?` · ${esc(im.l)}`:""}${im.u?` · <a href="${im.u}" target="_blank" rel="noopener">Wikimedia Commons</a>`:""}`:""}</div>`;
+    ${r.wb.drawn?`<br><b>🎨 ${en?"Image":"Görsel"}:</b> ${en?"Illustration drawn by Dünya Mutfağı (Wikibooks has no photo of this dish); not a photo of the actual recipe.":"Wikibooks’ta bu yemeğin fotoğrafı olmadığı için Dünya Mutfağı’nın kendi çizimidir; tarifin gerçek fotoğrafı değildir."}`:""}${im?`<br><b>📷 ${im.r?(en?"Representative photo (a similar dish, not this exact recipe)":"Temsilî fotoğraf (benzer bir yemek, bu tarifin kendisi değil)"):(en?"Photo":"Fotoğraf")}:</b> ${esc(im.a||"Wikimedia Commons")}${im.l?` · ${esc(im.l)}`:""}${im.u?` · <a href="${im.u}" target="_blank" rel="noopener">${/flickr/.test(im.u)?"Flickr":"Wikimedia Commons"}</a>`:""}`:""}</div>`;
 }
 
 /* ---------- Diyet etkileri ve alerjenler ----------
@@ -3165,6 +3165,8 @@ const DIET={
 };
 for(const t in TR_EXTRA_KEYS){const m=(window.TR_EXTRA_META||{})[t];if(m){const d={a:m.a||[],d:m.d||[],p:m.p,w:m.w,s:m.s};if(m.m)d.m=m.m;DIET[TR_EXTRA_KEYS[t]]=d}}
 RECIPES.forEach(r=>{const d=DIET[r.key];if(d)r.diet=d});
+/* Wikibooks'ta fotoğrafı olmayan tariflere temsilî fotoğraf (veri/turk-tarifleri.js → WB_PHOTO_FIX) */
+if(window.WB_PHOTO_FIX)RECIPES.forEach(r=>{const f=r.src==="wb"&&window.WB_PHOTO_FIX[r.title];if(f&&r.wb){r.img=f.u;r.wb.img={a:f.a,l:f.l,u:f.p,r:true};r.wb.drawn=false;r._art=null;r.wbFixed=true}});
 const DT=(o)=>LANG==="en"?o[2]:o[1];
 const dietI=(arr)=>arr[LANG==="en"?1:0];
 function dietBadges(r){
@@ -3207,7 +3209,7 @@ document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IM
   im.alt="";im.style.visibility="hidden"},true);
 const WB_BAD_IMG=new Set([129664, 129762]); /* görseli çizim/şema olan tarifler: yerine sitenin kendi çizimi */
 function thumbUrl(r){
-  if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId))return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
+  if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId)&&!r.wbFixed)return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
   return r.img||photoUrl(r.key)||(r.course&&r.src!=="wb"?(r._art||(r._art=wbArt({title:r.title,wbCourse:r.course,country:r.country}))):null)}
 function artHTML(r){const u=thumbUrl(r);return u?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy" decoding="async">`:r.emoji}
 let PROFILE=(()=>{
