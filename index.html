@@ -7006,7 +7006,7 @@ function refresh(){try{renderGrid()}catch(e){}try{if(typeof renderPantryResults=
 function paintBar(){const d=$("dietBar");if(!d)return;
   if(!sel.size){d.innerHTML=`<button type="button" id="dbBtn">${esc(T("off"))}</button>`}
   else{const names=[...sel].map(id=>BY[id].e+" "+nm(BY[id]));d.innerHTML=`<button type="button" class="on" id="dbBtn">🥗 ${esc(names.slice(0,2).join(" · "))}${names.length>2?" +"+(names.length-2):""}</button><small>${esc(T("hidden")(RECIPES.length-matchCount()))}</small>`}
-  $("dbBtn").onclick=openDiet}
+  $("dbBtn").onclick=openDiet;if(window.paintEvBtn)window.paintEvBtn()}
 function paintDiet(){
   $("dietTitle").textContent="🥗 "+T("title");
   const chip=o=>`<button type="button" data-id="${o.id}" aria-pressed="${sel.has(o.id)}">${o.e} ${esc(nm(o))}</button>`;
@@ -7205,6 +7205,70 @@ if(ml){const b=document.createElement("button");b.className="ms-row";b.id="msTm"
 const lab=()=>{const b=$("msTm");if(b)b.querySelector("b").textContent=L2("Zamanlayıcılar","Timers")};
 const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments);lab();chip();if(!$("tmSheet").hidden)paint();return r};
 lab();tick();chip();if(ringing().length)paintAlarm();
+})();
+</script>
+<style id="evCss">
+#evBtn{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}
+#evSheet{max-height:92vh;overflow:auto}
+.ev-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:16px;padding:12px 14px;margin:0 0 10px;font-family:inherit;cursor:pointer}
+.ev-card .e{font-size:34px;flex:none}.ev-card b{display:block;font-size:16px}.ev-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.ev-now{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;background:#B7351C;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.ev-back{border:0;background:none;color:var(--ink);font-weight:700;font-family:inherit;font-size:14px;cursor:pointer;padding:0;margin:0 0 6px}
+.ev-h{margin:14px 0 6px;font:700 12px var(--mono,monospace);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ev-dish{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:8px;margin:0 0 8px;font-family:inherit;cursor:pointer}
+.ev-dish .ph{width:62px;height:62px;border-radius:10px;background:var(--bg);flex:none;overflow:hidden;display:grid;place-items:center;font-size:28px}.ev-dish .ph img{width:100%;height:100%;object-fit:cover}
+.ev-dish b{display:block;font-size:15px}.ev-dish small{color:var(--muted);font-size:12.5px}.ev-dish .w{color:#c0392b;font-weight:700}
+.ev-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.ev-act button{flex:1 1 140px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:12px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}.ev-act button.p{background:var(--ink);color:var(--bg)}
+</style>
+<div class="pm-scrim" id="evScrim" hidden></div>
+<section class="pm msheet" id="evSheet" role="dialog" aria-modal="true" aria-labelledby="evTitle" hidden>
+  <button class="icon-btn pm-close" id="evClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="evTitle">🎉</h2><div id="evBody"></div>
+</section>
+<script>
+(function(){
+const en=()=>LANG==="en",L2=(a,b)=>en()?b:a;
+/* c: [ders, anahtar] */
+const MENUS=[
+ {id:"kis",e:"❄️",tr:"Kış akşamı sofrası",en:"Winter evening table",dtr:"Sıcacık çorba, doyurucu ana yemek ve sütlü tatlı",den:"Warming soup, hearty main and a milky dessert",c:[["soup","tr-0"],["main","tr-9"],["main","tr-5"],["dessert","tr-12"]],now:m=>m===11||m<=1},
+ {id:"yilbasi",e:"🎄",tr:"Yılbaşı sofrası",en:"New Year's table",dtr:"Soğan çorbası, paella ve tiramisu ile şık bir gece",den:"Onion soup, paella and tiramisu for a festive night",c:[["starter","wb-25256"],["soup","fr-1"],["main","es-0"],["salad","wb-424559"],["dessert","it-1"],["dessert","wb-34618"]],now:(m,d)=>(m===11&&d>=18)||(m===0&&d<=3)},
+ {id:"iftar",e:"🌙",tr:"Ramazan iftar sofrası",en:"Ramadan iftar table",dtr:"Çorba, börek, zeytinyağlı, ana yemek ve tatlı",den:"Soup, börek, olive-oil dish, main and dessert",c:[["soup","tr-6"],["starter","wb-129664"],["starter","tr-11"],["main","tr-1"],["dessert","tr-7"],["drink","wb-99896"]]},
+ {id:"bayram",e:"🕌",tr:"Bayram kahvaltısı",en:"Holiday breakfast",dtr:"Menemen, börek, gözleme ve Türk kahvesi",den:"Menemen, börek, gözleme and Turkish coffee",c:[["main","tr-10"],["main","wb-129664"],["main","wb-99627"],["dessert","wb-96976"],["drink","tr-8"]]},
+ {id:"kurban",e:"🐑",tr:"Kurban Bayramı sofrası",en:"Eid al-Adha table",dtr:"Keşkek, kuzu, kebap ve baklava",den:"Keşkek, lamb, kebabs and baklava",c:[["soup","tr-0"],["main","tr-9"],["main","wb-4992"],["main","wb-202504"],["dessert","tr-7"],["dessert","wb-96976"]]},
+ {id:"misafir",e:"🫖",tr:"Türk misafir sofrası",en:"Turkish guest table",dtr:"Misafire her şey tamam: mantı, Hünkâr Beğendi, baklava ve kahve",den:"Everything for guests: mantı, Hünkâr Beğendi, baklava and coffee",c:[["soup","tr-6"],["starter","tr-11"],["main","tr-4"],["main","tr-5"],["dessert","tr-7"],["drink","tr-8"]]},
+ {id:"dogumgunu",e:"🎂",tr:"Doğum günü partisi",en:"Birthday party",dtr:"Gevrek atıştırmalıklar, makarna ve pasta",den:"Crunchy snacks, pasta and a cake",c:[["starter","mx-0"],["starter","wb-110290"],["main","it-0"],["main","wb-209720"],["dessert","wb-34618"]]},
+ {id:"romantik",e:"💕",tr:"Romantik akşam yemeği",en:"Romantic dinner",dtr:"Gambas, caprese, makarna ve tiramisu",den:"Gambas, caprese, pasta and tiramisu",c:[["starter","wb-102050"],["salad","wb-424559"],["main","wb-124621"],["dessert","it-1"]]},
+ {id:"piknik",e:"🧺",tr:"Piknik sepeti",en:"Picnic basket",dtr:"Taşıması kolay, soğuk da güzel yemekler",den:"Easy to carry and good cold",c:[["starter","wb-25256"],["starter","mx-0"],["main","wb-457175"],["salad","wb-43383"],["main","wb-202504"]]}];
+const CRS={starter:["Başlangıç","Starter"],soup:["Çorba","Soup"],salad:["Salata","Salad"],main:["Ana yemek","Main"],dessert:["Tatlı","Dessert"],drink:["İçecek","Drink"]};
+const byKey=k=>RECIPES.find(r=>r.key===k);
+const dishes=m=>m.c.map(([c,k])=>[c,byKey(k)]).filter(x=>x[1]);
+const nowTag=m=>{const d=new Date();return m.now&&m.now(d.getMonth(),d.getDate())};
+let cur=null;
+function paint(){
+  $("evTitle").textContent="🎉 "+L2("Özel gün menüleri","Occasion menus");
+  const b=$("evBody");
+  if(!cur){const list=MENUS.slice().sort((a,b)=>(nowTag(b)?1:0)-(nowTag(a)?1:0));
+    b.innerHTML=`<p style="color:var(--muted);margin:0 0 12px">${L2("Hazır menülerden birini seç; tarifleri aç ya da malzemeleri tek dokunuşla alışveriş listene ekle.","Pick a ready-made menu; open recipes or add all ingredients to your shopping list in one tap.")}</p>`+list.map(m=>{const ds=dishes(m),t=ds.reduce((a,x)=>a+(x[1].mins||0),0);
+      return `<button type="button" class="ev-card" data-m="${m.id}"><span class="e">${m.e}</span><span><b>${esc(en()?m.en:m.tr)}${nowTag(m)?`<span class="ev-now">${L2("ŞİMDİ","NOW")}</span>`:""}</b><small>${esc(en()?m.den:m.dtr)}</small><small>${ds.length} ${L2("yemek","dishes")} · ~${Math.round(t/60*10)/10} ${L2("saat toplam pişirme","h total cooking")}</small></span></button>`}).join("");
+    b.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{cur=MENUS.find(m=>m.id===x.dataset.m);paint();$("evSheet").scrollTop=0})}
+  else{const ds=dishes(cur),warn=window.dietOk&&window.dietCount&&window.dietCount();
+    b.innerHTML=`<button type="button" class="ev-back" id="evBack">← ${L2("Tüm menüler","All menus")}</button><h3 style="margin:4px 0 2px;font-size:22px">${cur.e} ${esc(en()?cur.en:cur.tr)}</h3><p style="color:var(--muted);margin:0">${esc(en()?cur.den:cur.dtr)}</p>`+
+    ds.map(([c,r])=>{const bad=warn&&!dietOk(r),u=thumbUrl(r);return `<div class="ev-h">${esc(CRS[c][en()?1:0])}</div><button type="button" class="ev-dish" data-k="${esc(r.key)}"><span class="ph">${u?`<img src="${u}" alt="" loading="lazy">`:esc(r.emoji||"🍽️")}</span><span><b>${esc(L(r,"title"))}</b><small>${esc(L(r,"time"))} · ${esc(CNm(r))}</small>${bad?`<br><small class="w">⚠️ ${L2("Diyet/alerji filtrene uymuyor","Doesn't match your diet/allergy filter")}</small>`:""}</span></button>`}).join("")+
+    `<div class="ev-act"><button type="button" class="p" id="evShop">🛒 ${L2("Tüm malzemeleri listeye ekle","Add all ingredients to list")}</button></div>`;
+    $("evBack").onclick=()=>{cur=null;paint()};
+    b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{closeEv();openSheet(x.dataset.k)});
+    $("evShop").onclick=()=>{if(!window.shopAddRecipes)return;if(typeof PROFILE!=="undefined"&&!PROFILE){try{askAccount("shop")}catch(e){}return}const n=window.shopAddRecipes(ds.map(x=>x[1].key));toast("🛒 "+L2(`${n} malzeme eklendi`,`${n} ingredients added`));closeEv();window.openShop&&window.openShop()}}}
+function CNm(r){try{return FL(r.country)+" "+CN(r.country)}catch(e){return""}}
+function openEv(){const ms=$("msSheet");if(ms&&!ms.hidden&&typeof closeMs==="function")closeMs();cur=null;paint();$("evSheet").hidden=false;$("evScrim").hidden=false}
+function closeEv(){$("evSheet").hidden=true;$("evScrim").hidden=true}
+$("evClose").onclick=closeEv;$("evScrim").onclick=closeEv;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("evSheet").hidden)closeEv()});
+window.paintEvBtn=function(){const d=$("dietBar");if(!d||d.querySelector("#evBtn"))return;const b=document.createElement("button");b.type="button";b.id="evBtn";b.textContent="🎉 "+L2("Özel gün menüleri","Occasion menus");b.onclick=openEv;d.appendChild(b)};
+const ml=document.querySelector("#msSheet .ms-list");
+if(ml){const b=document.createElement("button");b.className="ms-row";b.id="msEv";b.innerHTML='<span>🎉</span><b></b><em>›</em>';b.onclick=openEv;ml.insertBefore(b,ml.firstChild)}
+const lab=()=>{const b=$("msEv");if(b)b.querySelector("b").textContent=L2("Özel gün menüleri","Occasion menus")};
+const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments);lab();const x=$("evBtn");if(x)x.textContent="🎉 "+L2("Özel gün menüleri","Occasion menus");if(!$("evSheet").hidden)paint();return r};
+lab();window.paintEvBtn();
 })();
 </script>
 <style id="appCss">
