@@ -5511,6 +5511,28 @@ const ChefAI=(()=>{
     const r=named||(pron?ctx.lastRecipe:null);if(!r)return null;
     const E=en(),T=(a,b)=>E?b:a;
     const done=(msg,chipsArr)=>{ctx.lastRecipe=r;ctx.offer={type:"steps",r};chips(chipsArr||[T("Nasıl yapılır?","How do I make it?"),T("Benzer tarifler","Similar dishes")]);return msg};
+    // püf noktası / ipucu / lezzetli
+    if(/puf nokta|ipucu|ipuclari|tuyo|dikkat et|lezzetli|daha guzel|puf|hata|tip\b|tips\b|secret|how to make it (better|tastier)|watch out/.test(n)){
+      const tip=L(r,"tip");
+      if(tip)return done(`${link(r)} ${T("için ipucu","tip")}:\n${tip}`,[T("Pişirmeye başla","Start cooking"),T("Hikâyesi ne?","Its story?")]);
+    }
+    // tarifte şu malzeme var mı / ne kadar / konur mu
+    if(/konur mu|konmali|konulur|var mi|eklenir|koysam|katsam|atilir|kullanilir|kac (tane|adet|yumurta|diş|dis|su bardagi|kasik)|ne kadar (konur|kullan|lazim)|how (many|much)|can i (add|put|use)|does it (have|include|need)|is there/.test(n)){
+      const ids=findIngredients(text),gs=ING.filter(g=>ids.includes(g.id));
+      if(gs.length){
+        const il=(L(r,"ing")||[]);
+        const hits=il.filter(l=>gs.some(g=>g.words.some(w=>N(l).includes(w))));
+        const nm0=gs.map(g=>PN(PANTRY_BY[g.id])||g.words[0]).join(", ");
+        if(hits.length)return done(`${link(r)}: **${T("Evet, tarifte var:","Yes, it's in the recipe:")}**\n${bullets(hits.slice(0,4))}`);
+        return done(`${link(r)}: **${nm0}** ${T("tarifte yazmıyor.","isn't in the written recipe.")} ${T("Eklemek istersen küçük miktarla başlayıp tadına bakmanı öneririm; hangi adımda ve ne kadar ekleyeceğini de anlatabilirim.","If you'd like to add it, start with a small amount and taste; I can tell you at which step and how much.")}`,[T("Nasıl yapılır?","How do I make it?"),T("Alternatif malzeme?","Substitutes?")]);
+      }
+    }
+    // hangi öğüne uygun
+    if(/kahvalti|aksam yemegi|ogle|ana yemek|ara sicak|tatli mi|corba mi|breakfast|dinner|lunch|main course|dessert/.test(n)&&/uygun|mi\b|mu\b|mı\b|olur mu|is it|suitable|good for/.test(n)){
+      const cs=catsOf(r),kc=r.kcal;
+      const kind=DESSERT.has(r.key)?T("bir tatlı","a dessert"):isSoup(r)?T("bir çorba","a soup"):cs.includes("egg")?T("kahvaltılık/yumurtalı bir yemek","a breakfast-style egg dish"):T("bir ana/yan yemek","a main or side dish");
+      return done(`${link(r)} ${T("benim defterimde","in my book is")} **${kind}**${r.wbCourse?` (${esc(String(r.wbCourse))})`:""}. ${T(`Süresi ${r.time||r.mins+" dk"}, zorluğu ${r.level}; öğüne uyup uymadığına buna göre karar verebilirsin.`,`It takes ${r.time||r.mins+" min"} and is rated ${r.level}; judge by that whether it fits your meal.`)}`);
+    }
     // içine ne konur / neyden yapılır
     if(/icine ne|icinde ne|neyden yapilir|neler konur|ne konur|what('s| is) in|what goes in|made of|made from|ingredients? of/.test(n)){
       const ing=L(r,"ing")||[];
@@ -5633,6 +5655,7 @@ const ChefAI=(()=>{
   function answer(q){
     qRaw=q;ctx.chips=[];ctx.turns++;
     let text=q.trim(),n=N(text);
+    {const g=text.replace(/^\s*(merhaba|merhabalar|selam|selamlar|slm|hey|gunaydin|günaydın|iyi aksamlar|iyi akşamlar|hello|hi|hey there|sef|şef|chef)[\s,!.]+/i,"");if(g&&g!==text&&N(g).length>=3){text=g.trim();n=N(text)}}
     // 1) Adım adım modundaysak gezinme komutları
     if(ctx.stepRecipe&&ctx.step>=0){
       const steps=L(ctx.stepRecipe,"steps");
