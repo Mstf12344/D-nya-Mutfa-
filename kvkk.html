@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}th,td{bord
 <script defer src="/_vercel/insights/script.js"></script>
 </head><body data-tr="KVKK Aydınlatma Metni" data-en="KVKK Notice"><main>
 <div class="bar"><a class="top" href="/">← Dünya Mutfağı</a><div class="lang"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button></div></div>
-<div data-t="tr"><h1>Kişisel Verilerin Korunması Kanunu (KVKK) Aydınlatma Metni</h1><small>Son güncelleme: 6 Aralık 2026</small>
+<div data-t="tr"><h1>Kişisel Verilerin Korunması Kanunu (KVKK) Aydınlatma Metni</h1><small>Son güncelleme: 8 Aralık 2026</small>
 <div class="k">
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“KVKK”) 10. maddesi uyarınca, Dünya Mutfağı (dunya-mutfagi.vercel.app) kullanıcılarını kişisel verilerinin işlenmesi hakkında bilgilendirmek amacıyla hazırlanmıştır.</p>
 <h2>1. Veri sorumlusu</h2>
@@ -27,16 +27,17 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}th,td{bord
 <tr><td>Kullanıcı adıyla açılan hesap</td><td>Kullanıcı adı, parolanın özeti (hash; parolanın kendisi saklanmaz), seçtiğin simge, favoriler, notlar, işaretlenen malzemeler, site ayarları</td><td>Yalnızca kendi tarayıcında (localStorage). Sunucuya gönderilmez.</td></tr>
 <tr><td>E-posta ile açılan hesap</td><td>E-posta adresi, görünen ad, parola (yalnızca doğrulama için, şifrelenmiş olarak), favoriler, notlar, işaretlenen malzemeler, site ayarları</td><td>Supabase (sunucu konumu: Frankfurt, Almanya)</td></tr>
 <tr><td>Google ile açılan hesap</td><td>Google’ın paylaştığı ad, e-posta adresi ve profil kimliği; favoriler, notlar, işaretlenen malzemeler, site ayarları</td><td>Supabase (Frankfurt, Almanya)</td></tr>
-<tr><td>Tüm ziyaretçiler</td><td>Ziyaret edilen sayfa, ülke, cihaz türü ve tarayıcı gibi anonim istatistikler (çerez kullanılmaz, kimliğiniz belirlenmez)</td><td>Vercel Web Analytics</td></tr></table>
-<p>“Diyet ve alerji filtresi” tercihlerin (ör. glütensiz, fıstıksız) yalnızca bu cihazdaki tarayıcında saklanır; sunucuya gönderilmez ve hesabına eklenmez. Site, sağlık verisi gibi özel nitelikli kişisel veri talep etmez.</p>
+<tr><td>Tüm ziyaretçiler</td><td>Ziyaret edilen sayfa, ülke, cihaz türü ve tarayıcı gibi anonim istatistikler (çerez kullanılmaz, kimliğiniz belirlenmez)</td><td>Vercel Web Analytics</td></tr>
+<tr><td>Tüm ziyaretçiler (sitede hata oluşursa)</td><td>Hata mesajı, hatanın oluştuğu sayfa ve dosya, tarayıcı türü/sürümü ve sitenin sürümü. Ad, e-posta, IP adresi veya hesap bilgisi kaydedilmez.</td><td>Supabase (Frankfurt, Almanya); 90 gün sonra otomatik silinir</td></tr></table>
+<p>“Diyet ve alerji filtresi” tercihlerin (ör. glütensiz, fıstıksız) ile Şef sohbet asistanına söylediğin notlar (adın, sevdiğin ve sevmediğin yiyecekler, alerjilerin) yalnızca bu cihazdaki tarayıcında saklanır; sunucuya gönderilmez ve hesabına eklenmez. Şef'e yazdıkların da cihazından dışarı gönderilmez; Şef tamamen tarayıcında çalışır. Bu notları Şef'e “unut: alerjilerim”, “notlarımı sil” ya da “sıfırla” yazarak veya tarayıcı verilerini temizleyerek silebilirsin. Site, sağlık verisi gibi özel nitelikli kişisel veriyi sunucusunda işlemez.</p>
 <h2>3. İşleme amaçları</h2>
-<ul><li>Hesabını oluşturmak ve oturum açmanı sağlamak,</li><li>Favorilerini, notlarını ve ayarlarını kaydedip cihazlar arasında eşitlemek,</li><li>Sitenin güvenliğini sağlamak ve kötüye kullanımı önlemek,</li><li>Hesap açtığında tek seferlik bir hoş geldin e-postası göndermek,</li><li>Siteyi iyileştirmek için anonim ziyaret istatistiği tutmak.</li></ul>
+<ul><li>Hesabını oluşturmak ve oturum açmanı sağlamak,</li><li>Favorilerini, notlarını ve ayarlarını kaydedip cihazlar arasında eşitlemek,</li><li>Sitenin güvenliğini sağlamak ve kötüye kullanımı önlemek,</li><li>Hesap açtığında tek seferlik bir hoş geldin e-postası göndermek,</li><li>Siteyi iyileştirmek için anonim ziyaret istatistiği tutmak,</li><li>Sitedeki teknik hataları tespit edip düzeltmek.</li></ul>
 <p>Verilerin reklam amacıyla kullanılmaz, satılmaz ve profil çıkarmak için işlenmez.</p>
 <h2>4. Hukuki sebepler</h2>
 <ul><li>KVKK m.5/2-c: Hesap sözleşmesinin kurulması ve ifası için gerekli olması,</li><li>KVKK m.5/2-f: Sitenin güvenliği ve işleyişi için veri sorumlusunun meşru menfaati,</li><li>Açık rıza: Bulut hesabı (e-posta/Google) açarken verilerinin yurt dışındaki sunucularda işlenmesi için verdiğin açık rıza (bkz. <a href="/acik-riza.html">Açık Rıza Metni</a>).</li></ul>
 <h2>5. Verilerin aktarılması</h2>
 <table><tr><th>Alıcı</th><th>Amaç</th><th>Not</th></tr>
-<tr><td>Supabase Inc. (altyapı sağlayıcı; sunucu Frankfurt, Almanya)</td><td>Bulut hesabı ve profil verisinin saklanması</td><td>Yurt dışına aktarım; yalnızca e-posta/Google hesabı açtıysan</td></tr>
+<tr><td>Supabase Inc. (altyapı sağlayıcı; sunucu Frankfurt, Almanya)</td><td>Bulut hesabı ve profil verisinin saklanması; anonim hata kayıtları</td><td>Yurt dışına aktarım; hesap verisi yalnızca e-posta/Google hesabı açtıysan</td></tr>
 <tr><td>Google LLC</td><td>“Google ile giriş” yaptığında kimlik doğrulama</td><td>Yurt dışı; yalnızca bu yöntemi seçersen</td></tr>
 <tr><td>Vercel Inc.</td><td>Sitenin barındırılması ve anonim ziyaret istatistiği</td><td>Yurt dışı</td></tr></table>
 <p>Veriler bunun dışında üçüncü kişilerle paylaşılmaz; yasal bir zorunluluk doğarsa yetkili kamu kurumlarıyla paylaşılabilir.</p>
@@ -48,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}th,td{bord
 <p>Haklarını kullanmak için profil menüsündeki “Profili sil” seçeneğini kullanabilir ya da <a href="mailto:mustafackm0808@gmail.com">mustafackm0808@gmail.com</a> adresine e-posta ile başvurabilirsin. Başvurular, niteliğine göre en geç 30 gün içinde yanıtlanır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurumu’na şikâyet hakkın saklıdır.</p>
 <h2>8. Rızanı geri alma</h2>
 <p>Açık rızanı dilediğin zaman geri alabilirsin: profilini sildiğinde bulut verilerin de silinir. Rızanı geri alman, geri almadan önceki işlemlerin hukuka uygunluğunu etkilemez.</p>
-</div></div><div data-t="en" hidden><h1>Personal Data Protection (KVKK) Notice</h1><small>Last updated: 6 December 2026</small>
+</div></div><div data-t="en" hidden><h1>Personal Data Protection (KVKK) Notice</h1><small>Last updated: 8 December 2026</small>
 <div class="k">
 <p>This notice is provided under Article 10 of Turkish Law No. 6698 on the Protection of Personal Data (“KVKK”) to inform World Kitchen (dunya-mutfagi.vercel.app) users about how their personal data is processed.</p>
 <h2>1. Data controller</h2><p>The data controller is <b>Mustafa Çakmak</b>, who builds and runs the site as a student project. Contact: <a href="mailto:mustafackm0808@gmail.com">mustafackm0808@gmail.com</a> (please never include your password in the e-mail).</p>
@@ -57,13 +58,14 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}th,td{bord
 <tr><td>Username account</td><td>Username, a hash of the password (the password itself is never stored), chosen avatar, favourites, notes, ticked ingredients, settings</td><td>Only in your own browser (localStorage); not sent to any server</td></tr>
 <tr><td>E-mail account</td><td>E-mail, display name, password (for verification only, stored hashed), favourites, notes, ticked ingredients, settings</td><td>Supabase (Frankfurt, Germany)</td></tr>
 <tr><td>Google account</td><td>Name, e-mail and profile ID shared by Google; favourites, notes, ticked ingredients, settings</td><td>Supabase (Frankfurt, Germany)</td></tr>
-<tr><td>All visitors</td><td>Anonymous statistics such as page, country, device type and browser (no cookies, you are not identified)</td><td>Vercel Web Analytics</td></tr></table>
-<p>Your “diet and allergy filter” choices are kept only in your browser on this device; they are not sent to a server or added to your account. The site does not ask for special-category data such as health data.</p>
-<h2>3. Purposes</h2><ul><li>Creating your account and signing you in,</li><li>Saving and syncing favourites, notes and settings,</li><li>Keeping the site secure and preventing misuse,</li><li>Sending one welcome e-mail when you create an account,</li><li>Anonymous visit statistics to improve the site.</li></ul><p>Your data is not used for advertising, not sold and not used for profiling.</p>
+<tr><td>All visitors</td><td>Anonymous statistics such as page, country, device type and browser (no cookies, you are not identified)</td><td>Vercel Web Analytics</td></tr>
+<tr><td>All visitors (if an error occurs)</td><td>Error message, the page and file where it happened, browser type/version and site version. No name, e-mail, IP address or account data is stored.</td><td>Supabase (Frankfurt, Germany); deleted automatically after 90 days</td></tr></table>
+<p>Your “diet and allergy filter” choices and the notes you tell the Chef chat assistant (your name, foods you like and dislike, your allergies) are kept only in your browser on this device; they are not sent to a server or added to your account. What you type to the Chef is not sent off your device either; the Chef runs entirely in your browser. You can delete these notes by typing “forget: allergies”, “clear my notes” or “reset” to the Chef, or by clearing your browser data. The site does not process special-category data such as health data on its servers.</p>
+<h2>3. Purposes</h2><ul><li>Creating your account and signing you in,</li><li>Saving and syncing favourites, notes and settings,</li><li>Keeping the site secure and preventing misuse,</li><li>Sending one welcome e-mail when you create an account,</li><li>Anonymous visit statistics to improve the site,</li><li>Detecting and fixing technical errors on the site.</li></ul><p>Your data is not used for advertising, not sold and not used for profiling.</p>
 <h2>4. Legal bases</h2><ul><li>KVKK Art. 5/2-c: necessary to establish and perform the account contract,</li><li>KVKK Art. 5/2-f: legitimate interest in site security and operation,</li><li>Explicit consent: for processing on servers abroad when you create a cloud account (see the <a href="/acik-riza.html?lang=en">Explicit Consent Text</a>).</li></ul>
 <h2>5. Transfers</h2>
 <table><tr><th>Recipient</th><th>Purpose</th><th>Note</th></tr>
-<tr><td>Supabase Inc. (server in Frankfurt, Germany)</td><td>Storing cloud account and profile data</td><td>Transfer abroad; only if you create an e-mail/Google account</td></tr>
+<tr><td>Supabase Inc. (server in Frankfurt, Germany)</td><td>Storing cloud account and profile data; anonymous error logs</td><td>Transfer abroad; account data only if you create an e-mail/Google account</td></tr>
 <tr><td>Google LLC</td><td>Authentication when you use “Continue with Google”</td><td>Abroad; only if you choose it</td></tr>
 <tr><td>Vercel Inc.</td><td>Hosting and anonymous visit statistics</td><td>Abroad</td></tr></table>
 <p>Data is not shared with anyone else, except with competent public authorities if a legal obligation arises.</p>

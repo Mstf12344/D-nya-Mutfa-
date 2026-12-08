@@ -11,6 +11,7 @@
 <meta name="description" content="World Kitchen is a free recipe atlas: around 2,000 recipes from more than 100 countries, with cooking mode, timers, a food wheel and a 'what can I cook' ingredient finder.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%233B070B%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFF3F1%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229.3%22%20stroke-width%3D%221.4%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%226.4%22/%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2216%22%20rx%3D%222.8%22%20ry%3D%226.4%22/%3E%3Cpath%20d%3D%22M9.6%2016h12.8M10.6%2012.8h10.8M10.6%2019.2h10.8%22/%3E%3Cpath%20d%3D%22M2.4%205.5v4.2M4.2%205.5v4.2M6%205.5v4.2M2.4%209.7c0%201.6.8%202.5%201.8%202.5S6%2011.3%206%209.7M4.2%2012.2V26.5%22/%3E%3Cpath%20d%3D%22M28.6%2026.5V5.5c-1.9%201.1-2.8%203.9-2.8%206.9%200%201.5.9%202.4%202.8%202.6%22/%3E%3C/g%3E%3C/svg%3E">
 <script>(function(){try{var st=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone||/[?&]app=1/.test(location.search);if(st){document.documentElement.classList.add("app");if(/[?&]app=1/.test(location.search))sessionStorage.setItem("force-app","1")}else if(sessionStorage.getItem("force-app"))document.documentElement.classList.add("app")}catch(e){}})()</script>
+<link rel="canonical" href="https://dunya-mutfagi.vercel.app/">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dünya Mutfağı">
@@ -1571,6 +1572,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   </section>
 </main>
 
+<noscript><p><a href="/tarif/">Tüm tarifler / All recipes</a></p></noscript>
 <footer><div class="wrap">Video buttons open a YouTube search for that recipe. Your favourites and ticked ingredients are saved in this browser. In the stories, legend is kept apart from documented fact; legends are marked as "it is said". · <a href="/gizlilik.html" style="color:inherit">Privacy Policy</a> · <a href="/kosullar.html" style="color:inherit">Terms of Use</a></div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -2383,6 +2385,8 @@ const NEEDS={
 /* ---- i18n ---- */
 const EN_ADJ={tr:"Turkish",it:"Italian",jp:"Japanese",mx:"Mexican",in:"Indian",fr:"French",cn:"Chinese",es:"Spanish",th:"Thai",kr:"Korean"};
 let LANG="en";try{const _l=JSON.parse(localStorage.getItem("bm-lang")||"null");if(_l==="tr")LANG="tr"}catch(e){}
+/* tarif sayfalarından gelen ?dil=tr|en bağlantısı (kayıtlı dil tercihini değiştirmez) */
+try{const _d=new URLSearchParams(location.search).get("dil");if(_d==="tr"||_d==="en")LANG=_d}catch(e){}
 const T={
  tr:{docTitle:"Dünya Mutfağı — Tarifler ve Hikâyeleri",logo:"Dünya Mutfağı",searchLabel:"Tarif veya malzeme ara",searchPh:"Tarif veya malzeme ara: avokado, tavuk…",
   favTitle:"Favorilerim",favAria:"Sadece favorileri göster",sizeTitle:"Yazı ve görsel boyutu",themeTitle:"Tema seç",langTitle:"Switch to English",langLbl:"EN",
@@ -2609,6 +2613,7 @@ if(window.TR_EXTRA){const trc=DATA.find(c=>c.id==="tr");
   window.TR_EXTRA.forEach(r=>{if(trc.recipes.some(x=>x.title===r.title))return;trc.recipes.push(r);const key="tr-"+(trc.recipes.length-1);TR_EXTRA_KEYS[r.title]=key;
     const en=(window.TR_EXTRA_EN||{})[r.title];if(en)EN_RECIPES[r.title]=en;
     const m=(window.TR_EXTRA_META||{})[r.title];if(m&&m.n)NEEDS[key]=m.n;
+    const kc=(window.TR_EXTRA_KCAL||{})[r.title];if(kc)KCAL[key]=kc;
     const ph=(window.TR_EXTRA_PHOTOS||{})[r.title];if(ph&&ph.u){r.img=ph.u;r.photo=ph;TR_EXTRA_IMG[key]=ph.u}})}
 const RECIPES=[];
 DATA.forEach(c=>c.recipes.forEach((r,i)=>RECIPES.push({...r,key:c.id+"-"+i,country:c,order:RECIPES.length,en:EN_RECIPES[r.title]})));
@@ -3884,7 +3889,22 @@ function auSignIn(name,remember,toastMsg){
    saklanır; aynı e-postayla hangi cihazdan girilirse girilsin aynı veriler gelir. */
 const SUPA_URL="https://zaaqcndfftcoavqponua.supabase.co";
 const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphYXFjbmRmZnRjb2F2cXBvbnVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI4Mjg3OTUsImV4cCI6MjEwODQwNDc5NX0.1hNMHm_L3v7gEAYsNCVoDBwbBamrdBaq6QxA21FJFzQ"; // herkese açık "anon" anahtarı; tabloya erişimi RLS kuralları sınırlar
-const SUPA_GOOGLE=true;    // giriş ekranında "Google ile giriş yap" düğmesi
+
+/* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
+(function(){
+  if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
+  const SURUM="dm-v34";let n=0;const seen=new Set();
+  const cut=(s,k)=>String(s==null?"":s).slice(0,k);
+  function send(msg,src,line){
+    msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
+    const key=msg+"|"+src+"|"+line;if(n>=5||seen.has(key))return;seen.add(key);n++;
+    try{fetch(SUPA_URL+"/rest/v1/hata_kayitlari",{method:"POST",keepalive:true,
+      headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({mesaj:msg,kaynak:cut((src||"").replace(location.origin,""),300),satir:Number(line)||null,sayfa:cut(location.pathname,300),tarayici:cut(navigator.userAgent,300),surum:SURUM})}).catch(()=>{})}catch(e){}
+  }
+  addEventListener("error",e=>{if(e&&e.target&&e.target!==window)return;send(e.message,e.filename,e.lineno)});
+  addEventListener("unhandledrejection",e=>{const r=e&&e.reason;send("Promise: "+(r&&(r.message||r)),r&&r.stack&&String(r.stack).split("\n")[1],0)});
+})();const SUPA_GOOGLE=true;    // giriş ekranında "Google ile giriş yap" düğmesi
 const SUPA_LS="sb-zaaqcndfftcoavqponua-auth-token";
 var sb=null,sbUser=null,sbPushT=null,eMode="login";
 async function sbInit(){
@@ -6693,6 +6713,9 @@ new MutationObserver(refresh).observe(document.documentElement,{attributes:true,
 document.documentElement.setAttribute("data-theme",store.get("bm-theme2","dark"));applySkin(store.get("bm-skin","atlas"));
 
 applyStatic();renderHero();renderChips();renderLegends();renderPantry();renderGrid();updateFavBadge();updateUserBtn();
+/* /?tarif=<anahtar> : arama motorlarından ve tarif sayfalarından gelen bağlantı doğrudan tarifi açar */
+const DEEP_KEY=(()=>{try{const k=new URLSearchParams(location.search).get("tarif");return k&&RECIPES.some(r=>r.key===k)?k:null}catch(e){return null}})();
+if(DEEP_KEY){try{sessionStorage.setItem("bm-guest","1")}catch(e){}addEventListener("load",()=>setTimeout(()=>{try{openSheet(DEEP_KEY)}catch(e){}},300))}
 (()=>{let guest=false;try{guest=sessionStorage.getItem("bm-guest")==="1"}catch(e){}if(!PROFILE&&!guest)openAuth();})();
 
 
@@ -7967,7 +7990,7 @@ const _g=g.onclick;g.onclick=function(ev){const c=getC();if(!(c.local&&c.cloud))
 /* yasal bağlantılar */
 function paintLegal(){const t=document.getElementById("auLegal"),links=`${a("/kvkk.html",L("KVKK Aydınlatma","KVKK Notice"))}·${a("/acik-riza.html",L("Açık Rıza","Explicit Consent"))}·${a("/gizlilik.html",L("Gizlilik","Privacy"))}·${a("/kosullar.html",L("Koşullar","Terms"))}`;
   if(t)t.innerHTML=links;
-  const w=document.querySelector("footer .wrap");if(w){let f=document.getElementById("legalRow");if(!f||!w.contains(f)){f=document.createElement("div");f.id="legalRow";f.className="legal-row";w.appendChild(f)}f.innerHTML=links}}
+  const w=document.querySelector("footer .wrap");if(w){let f=document.getElementById("legalRow");if(!f||!w.contains(f)){f=document.createElement("div");f.id="legalRow";f.className="legal-row";w.appendChild(f)}f.innerHTML=a("/tarif/",L("Tüm tarifler listesi","All recipes list"))+"·"+links}}
 const foot=$("auFoot");if(foot){const p=document.createElement("p");p.id="auLegal";p.className="au-legal";foot.insertAdjacentElement("afterend",p)}
 ["auStatic","sbStatic","auSetView"].forEach(n=>{try{const f=window[n];if(typeof f==="function"){window[n]=function(){const r=f.apply(this,arguments);try{refresh()}catch(e){}return r}}}catch(e){}});
 const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments);try{refresh()}catch(e){}return r};

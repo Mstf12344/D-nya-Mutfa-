@@ -39,3 +39,12 @@ Tarifler `index.html` içindeki `WB_DATA` alanına gömülüdür; site internett
 
 ### Lisans
 Tarif metinleri [Wikibooks Cookbook](https://en.wikibooks.org/wiki/Cookbook) yazarlarına aittir ve [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.tr) lisansıyla paylaşılır; sitede her tarifin "Hikâyesi" sekmesinde kaynak sayfasına bağlantı verilir. Fotoğraflar Wikimedia Commons'tandır ve her birinin yazarı ile lisansı tarifin yanında gösterilir. Sitenin kodu ve kendi 92 tarifi bu lisansın dışındadır; bu tariflerden 57 tanesinin fotoğrafı Wikimedia Commons'tandır ve yazarı ile lisansı tarifin "Hikâyesi" sekmesinde gösterilir.
+
+## Arama motorları (SEO)
+- `tarif/` klasörü her tarif için ayrı bir sayfa içerir (Google tarif kartı için schema.org `Recipe` verisiyle); `tarif/index.html` tüm tarifleri ülkelere göre listeler.
+- `sitemap.xml` ve `robots.txt` arama motorlarına bu sayfaları gösterir.
+- Sayfalar `tools/seo/uret.py` ile üretilir: siteyi yerelde açıp (`python3 -m http.server 8777`) betiği çalıştır. Yeni tarif eklendiğinde ya da alan adı değiştiğinde (betikteki `SITE`) yeniden çalıştırılmalıdır.
+- `/?tarif=<anahtar>&dil=tr` bağlantısı tarifi uygulamada doğrudan açar.
+
+## Hata kaydı
+Sitede oluşan JavaScript hataları anonim olarak Supabase'deki `hata_kayitlari` tablosuna yazılır (bkz. `supabase/migrations/003_hata_kayitlari.sql`). Ziyaretçiler tabloyu okuyamaz; kayıtlar 90 gün sonra silinir. Kayıtları Supabase panelindeki Table Editor'den görebilirsin.

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /veritabani/
+Disallow: /supabase/
+
+Sitemap: https://dunya-mutfagi.vercel.app/sitemap.xml
