@@ -7093,6 +7093,90 @@ const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments);try{refre
 refresh();
 })();
 </script>
+<style id="tmCss">
+#tmChip{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+#tmChip[hidden]{display:none}#tmChip.ring{background:#c0392b;color:#fff;border-color:#c0392b;animation:tmr .6s infinite alternate}
+@keyframes tmr{to{transform:scale(1.07)}}
+@media (max-width:760px){#tmChip{bottom:calc(78px + env(safe-area-inset-bottom))}}
+html.app #tmChip{bottom:calc(78px + env(safe-area-inset-bottom))}
+#tmSheet{max-height:92vh;overflow:auto;z-index:9100}#tmScrim{z-index:9090}
+.tm-add{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tm-add button{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}
+.tm-cus{display:grid;grid-template-columns:84px 1fr auto;gap:8px;margin:10px 0 16px}.tm-cus input{border:1.5px solid var(--ink);border-radius:10px;padding:10px;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink);min-width:0}.tm-cus button{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:0 16px;font-weight:800;font-family:inherit;cursor:pointer}
+.tm-i{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--surface)}
+.tm-i.done{border-color:#c0392b;background:rgba(192,57,43,.08)}
+.tm-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tm-lbl{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-clock{font:800 30px var(--display,Georgia,serif);font-variant-numeric:tabular-nums}.tm-i.done .tm-clock{color:#c0392b}
+.tm-bar{height:5px;border-radius:5px;background:var(--line,#ddd);margin:8px 0;overflow:hidden}.tm-bar i{display:block;height:100%;background:var(--ink)}
+.tm-act{display:flex;gap:6px}.tm-act button{flex:1;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 4px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
+.tm-empty{text-align:center;color:var(--muted);padding:14px 0}
+#tmAdd{margin-left:6px}
+</style>
+<div class="pm-scrim" id="tmScrim" hidden></div>
+<section class="pm msheet" id="tmSheet" role="dialog" aria-modal="true" aria-labelledby="tmTitle" hidden>
+  <button class="icon-btn pm-close" id="tmClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="tmTitle">⏱</h2><div id="tmBody"></div>
+</section>
+<button type="button" id="tmChip" hidden></button>
+<script>
+(function(){
+const en=()=>LANG==="en",KEY="bm-timers";
+const L2=(a,b)=>en()?b:a;
+let T=[];try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(v))T=v.filter(x=>x&&x.id&&x.dur>0)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+const now=()=>Date.now();
+const left=t=>t.paused?t.left:Math.max(0,Math.ceil((t.end-now())/1000));
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0");return (h?h+":":"")+p(m)+":"+p(x)};
+let uid=Date.now();
+function addTimer(mins,label){mins=Math.round(mins*60)/60;if(!(mins>0))return;const d=Math.round(mins*60);T.push({id:++uid,label:label||"",dur:d,end:now()+d*1000,paused:false,left:d,done:false});save();tick();paint();chip()}
+window.addTimer=addTimer;
+function ring(t){t.done=true;t.rang=now();save();try{beep()}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  try{toast("⏱ "+(t.label||fmt(t.dur))+" – "+L2("süre doldu!","time's up!"))}catch(e){}}
+function tick(){let ch=false;T.forEach(t=>{if(!t.done&&!t.paused&&left(t)<=0){ring(t);ch=true}});return ch}
+let h=null;
+function loop(){if(h)return;h=setInterval(()=>{tick();chip();if(!$("tmSheet").hidden)paintLive();if(!T.length){clearInterval(h);h=null}},1000)}
+function chip(){const c=$("tmChip");if(!T.length){c.hidden=true;c.classList.remove("ring");return}
+  c.hidden=false;const dn=T.filter(t=>t.done).length,run=T.filter(t=>!t.done);
+  c.classList.toggle("ring",dn>0);
+  if(dn)c.textContent="⏱ "+L2("Süre doldu!","Time's up!")+(dn>1?" ×"+dn:"");
+  else{const m=run.reduce((a,b)=>left(a)<=left(b)?a:b);c.textContent="⏱ "+fmt(left(m))+(run.length>1?" +"+(run.length-1):"")}
+  loop()}
+$("tmChip").onclick=openTm;
+function paintLive(){T.forEach(t=>{const c=document.querySelector(`[data-clock="${t.id}"]`);if(c)c.textContent=t.done?L2("Bitti!","Done!"):fmt(left(t));
+  const b=document.querySelector(`[data-bar="${t.id}"]`);if(b)b.style.width=(t.done?100:(100-left(t)/t.dur*100))+"%"})}
+function paint(){
+  $("tmTitle").textContent="⏱ "+L2("Zamanlayıcılar","Timers");
+  const q=[1,5,10,15,20,30,45,60];
+  $("tmBody").innerHTML=`<div class="tm-add">${q.map(m=>`<button type="button" data-m="${m}">+ ${m} ${L2("dk","min")}</button>`).join("")}</div>
+  <div class="tm-cus"><input id="tmMin" type="number" inputmode="decimal" min="0.1" step="any" placeholder="${L2("dk","min")}"><input id="tmLbl" maxlength="40" placeholder="${L2("Ne için? (ör. makarna)","What for? (e.g. pasta)")}"><button type="button" id="tmGo">${L2("Ekle","Add")}</button></div>
+  <div id="tmList">${T.length?T.map(t=>`<div class="tm-i${t.done?" done":""}"><div class="tm-top"><span class="tm-lbl">${esc(t.label||L2("Zamanlayıcı","Timer"))}</span><span class="tm-clock" data-clock="${t.id}"></span></div><div class="tm-bar"><i data-bar="${t.id}"></i></div>
+   <div class="tm-act">${t.done?`<button data-a="again" data-id="${t.id}">${L2("Tekrar","Restart")}</button>`:`<button data-a="pp" data-id="${t.id}">${t.paused?L2("Devam","Resume"):L2("Durakla","Pause")}</button><button data-a="plus" data-id="${t.id}">+1 ${L2("dk","min")}</button>`}<button data-a="del" data-id="${t.id}">${t.done?L2("Kapat","Dismiss"):L2("Sil","Delete")}</button></div></div>`).join(""):`<p class="tm-empty">${L2("Çalışan zamanlayıcı yok. Yukarıdan bir süre seç.","No timers yet. Pick a time above.")}</p>`}</div>`;
+  $("tmBody").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>addTimer(+b.dataset.m));
+  $("tmGo").onclick=()=>{const m=parseFloat($("tmMin").value.replace(",","."));if(!(m>0)){$("tmMin").focus();return}addTimer(m,$("tmLbl").value.trim())};
+  $("tmBody").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const t=T.find(x=>x.id==b.dataset.id);if(!t)return;const a=b.dataset.a;
+    if(a==="del")T=T.filter(x=>x!==t);
+    else if(a==="pp"){if(t.paused){t.end=now()+t.left*1000;t.paused=false}else{t.left=left(t);t.paused=true}}
+    else if(a==="plus"){if(t.paused){t.left+=60}else t.end+=60000;t.dur+=60}
+    else if(a==="again"){t.done=false;t.paused=false;t.end=now()+t.dur*1000;t.left=t.dur}
+    save();paint();chip()});
+  paintLive()}
+function openTm(){const ms=$("msSheet");if(ms&&!ms.hidden&&typeof closeMs==="function")closeMs();T.filter(t=>t.done).length;paint();$("tmSheet").hidden=false;$("tmScrim").hidden=false}
+function closeTm(){$("tmSheet").hidden=true;$("tmScrim").hidden=true}
+$("tmClose").onclick=closeTm;$("tmScrim").onclick=closeTm;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("tmSheet").hidden)closeTm()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();chip();if(!$("tmSheet").hidden)paintLive()}});
+/* pişirme modundan ekle */
+const _rc=renderCook;renderCook=function(){_rc.apply(this,arguments);try{
+  const tr=document.querySelector("#cookMain .timer");if(!tr)return;const r=RECIPES.find(x=>x.key===state.open);const mins=stepMinutes(L(r,"steps")[state.step]);if(!mins)return;
+  const b=document.createElement("button");b.type="button";b.className="link-btn";b.id="tmAdd";b.textContent="⏱ "+L2("Ayrı zamanlayıcı ekle","Add as separate timer");
+  b.onclick=()=>{addTimer(mins,L(r,"title")+" · "+L2("Adım","Step")+" "+(state.step+1));try{toast("⏱ "+L2("Eklendi – başka adıma geçsen de çalışır","Added – keeps running if you change step"))}catch(e){}};tr.appendChild(b)}catch(e){console.error(e)}};
+/* menü */
+const ml=document.querySelector("#msSheet .ms-list");
+if(ml){const b=document.createElement("button");b.className="ms-row";b.id="msTm";b.innerHTML='<span>⏱</span><b></b><em>›</em>';b.onclick=openTm;ml.insertBefore(b,ml.firstChild)}
+const lab=()=>{const b=$("msTm");if(b)b.querySelector("b").textContent=L2("Zamanlayıcılar","Timers")};
+const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments);lab();chip();if(!$("tmSheet").hidden)paint();return r};
+lab();tick();chip();
+})();
+</script>
 <style id="appCss">
 html.app{overscroll-behavior:none;-webkit-touch-callout:none}
 html.app body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;padding-top:0}
