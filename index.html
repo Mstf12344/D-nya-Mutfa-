@@ -1828,6 +1828,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
 
 
 <script src="/veri/veri.js"></script>
+<script src="/veri/turk-tarifleri.js"></script>
 <script src="/veri/sef-bilgi.js" defer></script>
 <script>
 const DATA = [
@@ -2602,6 +2603,13 @@ const KCAL={
  "th-0":[650,"1 porsiyon","1 serving"],"th-1":[150,"1 kase","1 bowl"],
  "kr-0":[600,"1 kase","1 bowl"],"kr-1":[450,"1 kase","1 bowl"]
 };
+/* ek Türk tarifleri (veri/turk-tarifleri.js) – mevcut anahtarlar (tr-0…tr-12) değişmez, yenileri sona eklenir */
+const TR_EXTRA_KEYS={},TR_EXTRA_IMG={};
+if(window.TR_EXTRA){const trc=DATA.find(c=>c.id==="tr");
+  window.TR_EXTRA.forEach(r=>{if(trc.recipes.some(x=>x.title===r.title))return;trc.recipes.push(r);const key="tr-"+(trc.recipes.length-1);TR_EXTRA_KEYS[r.title]=key;
+    const en=(window.TR_EXTRA_EN||{})[r.title];if(en)EN_RECIPES[r.title]=en;
+    const m=(window.TR_EXTRA_META||{})[r.title];if(m&&m.n)NEEDS[key]=m.n;
+    const ph=(window.TR_EXTRA_PHOTOS||{})[r.title];if(ph&&ph.u){r.img=ph.u;r.photo=ph;TR_EXTRA_IMG[key]=ph.u}})}
 const RECIPES=[];
 DATA.forEach(c=>c.recipes.forEach((r,i)=>RECIPES.push({...r,key:c.id+"-"+i,country:c,order:RECIPES.length,en:EN_RECIPES[r.title]})));
 RECIPES.forEach(r=>{const k=KCAL[r.key];if(k){r.kcal=k[0];r.kcalUnit=k[1];r.kcalUnitEn=k[2]}});
@@ -3006,7 +3014,8 @@ const WB_EXTRA=[{"i": 9000001, "n": "Lahmacun (Turkish Thin Meat Flatbread)", "a
 mdbMerge(WB_DATA.concat(WB_EXTRA));
 /* Wikibooks kaynak ve lisans notu (CC BY-SA 4.0 gereği her tarifte gösterilir) */
 function wbCredit(r){
-  if(!r.wb)return"";const en=LANG==="en",im=r.wb.img;
+  if(!r.wb){const ph=r.photo;if(!ph)return"";const en=LANG==="en";
+    return `<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(ph.a||"")} · <a href="${esc(ph.p)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(ph.l||"")}${en?" · Illustrative photo of the dish, not of this exact recipe.":" · Yemeği temsil eden fotoğraftır, bu tarifle birebir yapılmamıştır."}</div>`}const en=LANG==="en",im=r.wb.img;
   if(r.own)return im&&im.l?`<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(im.a)} · <a href="${esc(im.u)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(im.l)}</div>`:"";
   return `<div class="wb-credit"><b>📖 ${en?"Source":"Kaynak"}:</b> <a href="${r.wb.url}" target="_blank" rel="noopener">Wikibooks Cookbook – ${esc(r.title)}</a>
     · ${en?"Licence":"Lisans"}: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${en?"en":"tr"}" target="_blank" rel="noopener">CC BY-SA 4.0</a>
@@ -3154,6 +3163,7 @@ const DIET={
    w:["Pirinç keki yüksek karbonhidratlıdır. Soya sosu buğday içerir.","Rice cakes are high in carbs. Soy sauce contains wheat."],
    s:["Glutensiz tamari kullan; pirinç kekini azaltıp sebze ekle.","Use gluten-free tamari; use fewer rice cakes and add vegetables."]}
 };
+for(const t in TR_EXTRA_KEYS){const m=(window.TR_EXTRA_META||{})[t];if(m){const d={a:m.a||[],d:m.d||[],p:m.p,w:m.w,s:m.s};if(m.m)d.m=m.m;DIET[TR_EXTRA_KEYS[t]]=d}}
 RECIPES.forEach(r=>{const d=DIET[r.key];if(d)r.diet=d});
 const DT=(o)=>LANG==="en"?o[2]:o[1];
 const dietI=(arr)=>arr[LANG==="en"?1:0];
@@ -3188,7 +3198,7 @@ function dietHTML(r){
 let state={country:"all",q:"",level:"",sort:"default",onlyFav:false,legendOnly:false,open:null,tab:"ing",step:0};
 let PHOTOS={}, assetsApi=null, dbApi=null;
 const EMBED={"tr-2": "/foto/tr-2.jpg", "tr-1": "/foto/tr-1.jpg", "tr-0": "/foto/tr-0.jpg", "in-0": "/foto/in-0.jpg", "in-1": "/foto/in-1.jpg", "it-2": "/foto/it-2.jpg", "it-0": "/foto/it-0.jpg", "it-1": "/foto/it-1.jpg", "jp-0": "/foto/jp-0.jpg", "jp-1": "/foto/jp-1.jpg", "mx-0": "/foto/mx-0.jpg", "mx-1": "/foto/mx-1.jpg", "fr-1": "/foto/fr-1.jpg", "fr-0": "/foto/fr-0.jpg", "kr-0": "/foto/kr-0.jpg", "kr-1": "/foto/kr-1.jpg", "es-0": "/foto/es-0.jpg", "es-1": "/foto/es-1.jpg", "cn-1": "/foto/cn-1.jpg", "cn-0": "/foto/cn-0.jpg", "th-1": "/foto/th-1.jpg", "th-0": "/foto/th-0.jpg", "tr-4": "/foto/tr-4.jpg", "tr-6": "/foto/tr-6.jpg", "tr-10": "/foto/tr-10.jpg", "tr-12": "/foto/tr-12.jpg", "tr-9": "/foto/tr-9.jpg", "tr-7": "/foto/tr-7.jpg", "tr-3": "/foto/tr-3.jpg", "tr-5": "/foto/tr-5.jpg", "tr-11": "/foto/tr-11.jpg", "tr-8": "/foto/tr-8.jpg"};
-const photoUrl=key=>PHOTOS[key]?"/_blob/"+PHOTOS[key]:(EMBED[key]||null);
+const photoUrl=key=>PHOTOS[key]?"/_blob/"+PHOTOS[key]:(EMBED[key]||TR_EXTRA_IMG[key]||null);
 const ICON_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.fb)return;im.dataset.fb="1";
   try{const host=im.closest("[data-key]"),k=host&&host.dataset.key;let r=k&&RECIPES.find(x=>x.key===k);
@@ -3198,7 +3208,7 @@ document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IM
 const WB_BAD_IMG=new Set([129664, 129762]); /* görseli çizim/şema olan tarifler: yerine sitenin kendi çizimi */
 function thumbUrl(r){
   if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId))return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
-  return r.img||photoUrl(r.key)}
+  return r.img||photoUrl(r.key)||(r.course&&r.src!=="wb"?(r._art||(r._art=wbArt({title:r.title,wbCourse:r.course,country:r.country}))):null)}
 function artHTML(r){const u=thumbUrl(r);return u?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy" decoding="async">`:r.emoji}
 let PROFILE=(()=>{
   const ok=n=>{try{const u=JSON.parse(localStorage.getItem("bm-auth-users")||"{}");return !!(n&&u[String(n).trim().replace(/\s+/g," ").toLocaleLowerCase("tr")]&&store.get("bm-profiles",{})[n])}catch(e){return false}};
@@ -4182,7 +4192,7 @@ Object.assign(GT.en,{ppLevelPts:(p,n,next)=>next?`${p} points · ${n} to ${next}
  badges:{ilk:["👀","First Recipe","View a recipe"],kasif:["🔎","Explorer","View 20 different recipes"],fav5:["❤️","Collector","Add 5 favourites"],gezgin:["🧭","Traveller","View recipes from 5 countries"],
   dunya:["🌍","World Tour","Explore all 10 countries"],ocak:["🔥","At the Stove","Use cooking mode 3 times"],hikaye:["📜","Story Hunter","Read 5 dish stories"],tatli:["🍯","Sweet Tooth","View 3 dessert recipes"]}});
 const AVATARS=["👨‍🍳","👩‍🍳","🍲","🍕","🍣","🌮","🥘","🍜","🧁","🥗","🍔","🥐","🍩","🌶️","🧄","🍋"];
-const DESSERT_KEYS=["tr-2","tr-7","tr-12","it-1","fr-0"];
+const DESSERT_KEYS=["tr-2","tr-7","tr-12","it-1","fr-0",...RECIPES.filter(r=>r.course==="Dessert").map(r=>r.key)];
 const getStats=()=>PROFILE?store.get(K("bm-stats"),{v:{},c:{},s:0,last:[]}):{v:{},c:{},s:0,last:[]};
 const putStats=s=>{if(PROFILE)store.set(K("bm-stats"),s)};
 function trackView(key){if(!PROFILE)return;const s=getStats();s.ev=[...(s.ev||[]),{t:Date.now(),a:"v",k:key}].slice(-300);s.v[key]=(s.v[key]||0)+1;s.last=[key,...(s.last||[]).filter(k=>k!==key)].slice(0,8);putStats(s)}
@@ -4682,7 +4692,7 @@ const ChefAI=(()=>{
 
   /* ---------- 3) Öneri motoru: TF-IDF + kosinüs benzerliği ---------- */
   const MEAT=new Set(["tavuk","kiyma","dana_eti","pastirma","karides","balik_sosu","dashi","et_suyu","kuzu","domuz","sucuk","hindi","balik","deniz_urunu","istiridye_sosu"]);
-  const DESSERT=new Set(["tr-2","tr-7","tr-12","it-1","fr-0"]);
+  const DESSERT=new Set(["tr-2","tr-7","tr-12","it-1","fr-0",...RECIPES.filter(r=>r.course==="Dessert").map(r=>r.key)]);
   const DRINK=new Set(["tr-8"]);
   const isVeg=r=>!(NEEDS[r.key]||[]).flat().some(x=>MEAT.has(x));
   const isSoup=r=>/corba|soup|tom yum|gazpacho|tteokguk|dal/.test(N(r.title+" "+(r.en&&r.en.title||"")));
@@ -5755,7 +5765,7 @@ const ChefAI=(()=>{
     [/ketcapli makarna|makarna(ya)? ketcap|ketchup on pasta/,"Ketçaplı makarna çocukluk yemeği, kimsenin kalbini kırmayalım. 🍝 Ama biraz domates salçası, zeytinyağı ve sarımsakla aynı kolaylıkta çok daha lezzetli bir sos yapabilirsin. İster misin tarifini vereyim?","Pasta with ketchup is childhood comfort food, no judgement. 🍝 But tomato paste, olive oil and garlic make a far tastier sauce with the same effort. Want the recipe?"],
     [/pilav(i)? (uste|ustune)|pilav ustu|rice (under|on top)/,"Pilav üstü mü yanında mı, o da bir kültür meselesi! 🍚 Sulu yemeklerde pilavı üstüne koymak sosu da yedirir, ben onu severim. Sen?","Rice under or beside the dish is a cultural question! 🍚 With saucy dishes I like it underneath so it soaks up the sauce. You?"]
   ];
-  const CHAT_CAPS=()=>T2("Şunları yapabilirim:\n- **Yemek önermek** (malzemeye, ülkeye, süreye, diyete göre) ve **1977 tarifi adım adım anlatmak**\n- **Mutfak sorularına cevap vermek**: pişirme sıcaklıkları, \"neden çöktü/kabarmadı/lapa oldu\" gibi sorunlar, saklama, gıda güvenliği, baharat-malzeme rehberi\n- **Dünya mutfakları ve Türk mutfağı** hakkında konuşmak\n- **Ölçü ve sıcaklık dönüştürmek** (\"2 su bardağı un kaç gram\", \"180 C kaç F\"), basit işlem yapmak\n- **Mutfak terimlerini açıklamak** (\"blanşe nedir?\"), ipucu vermek\n- **Bilgi yarışması, bilmece, fıkra, hikâye, şiir, atasözü** 🎲\n- Tercihlerini (alerji, sevmediklerin) hatırlamak ve sohbet etmek 🙂\nBir şey söyle, ben de eşlik edeyim!","Here's what I can do:\n- **Suggest dishes** and **walk you through 1977 recipes**\n- **Answer cooking questions**: temperatures, fixing problems, storage, food safety, ingredients\n- **Talk about world cuisines**\n- **Convert units and temperatures** (\"2 cups flour in grams\", \"350 F to C\")\n- **Explain kitchen terms**, tips, jokes\n- Remember your preferences (allergies, dislikes) and chat 🙂");
+  const CHAT_CAPS=()=>T2("Şunları yapabilirim:\n- **Yemek önermek** (malzemeye, ülkeye, süreye, diyete göre) ve **"+RECIPES.length+" tarifi adım adım anlatmak**\n- **Mutfak sorularına cevap vermek**: pişirme sıcaklıkları, \"neden çöktü/kabarmadı/lapa oldu\" gibi sorunlar, saklama, gıda güvenliği, baharat-malzeme rehberi\n- **Dünya mutfakları ve Türk mutfağı** hakkında konuşmak\n- **Ölçü ve sıcaklık dönüştürmek** (\"2 su bardağı un kaç gram\", \"180 C kaç F\"), basit işlem yapmak\n- **Mutfak terimlerini açıklamak** (\"blanşe nedir?\"), ipucu vermek\n- **Bilgi yarışması, bilmece, fıkra, hikâye, şiir, atasözü** 🎲\n- Tercihlerini (alerji, sevmediklerin) hatırlamak ve sohbet etmek 🙂\nBir şey söyle, ben de eşlik edeyim!","Here's what I can do:\n- **Suggest dishes** and **walk you through "+RECIPES.length+" recipes**\n- **Answer cooking questions**: temperatures, fixing problems, storage, food safety, ingredients\n- **Talk about world cuisines**\n- **Convert units and temperatures** (\"2 cups flour in grams\", \"350 F to C\")\n- **Explain kitchen terms**, tips, jokes\n- Remember your preferences (allergies, dislikes) and chat 🙂");
 
   function answerPending(text,n,phase){
     const q=ctx.q;if(!q)return null;
