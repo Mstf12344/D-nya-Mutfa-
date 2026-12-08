@@ -3168,7 +3168,7 @@ const DIET={
 for(const t in TR_EXTRA_KEYS){const m=(window.TR_EXTRA_META||{})[t];if(m){const d={a:m.a||[],d:m.d||[],p:m.p,w:m.w,s:m.s};if(m.m)d.m=m.m;DIET[TR_EXTRA_KEYS[t]]=d}}
 RECIPES.forEach(r=>{const d=DIET[r.key];if(d)r.diet=d});
 /* Wikibooks'ta fotoğrafı olmayan tariflere temsilî fotoğraf (veri/turk-tarifleri.js → WB_PHOTO_FIX) */
-if(window.WB_PHOTO_FIX)RECIPES.forEach(r=>{const f=r.src==="wb"&&window.WB_PHOTO_FIX[r.title];if(f&&r.wb){r.img=f.u;r.wb.img={a:f.a,l:f.l,u:f.p,r:true};r.wb.drawn=false;r._art=null;r.wbFixed=true}});
+if(window.WB_PHOTO_FIX||window.WB_PHOTO_FIX_ID)RECIPES.forEach(r=>{const f=r.src==="wb"&&((window.WB_PHOTO_FIX||{})[r.title]||(window.WB_PHOTO_FIX_ID||{})[r.wbId]);if(f&&r.wb){r.img=f.u;r.wb.img={a:f.a,l:f.l,u:f.p,r:true};r.wb.drawn=false;r._art=null;r.wbFixed=true}});
 const DT=(o)=>LANG==="en"?o[2]:o[1];
 const dietI=(arr)=>arr[LANG==="en"?1:0];
 function dietBadges(r){
