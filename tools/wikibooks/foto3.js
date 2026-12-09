@@ -8,7 +8,7 @@
 const fs=require("fs"),path=require("path");
 const ROOT=path.join(__dirname,"..","..");
 const OUT=path.join(__dirname,"fotolar.json");
-const UA="DunyaMutfagiStudentProject/1.0 (https://github.com/Mstf12344/Mustafa-Cakmak-254309252)";
+const UA="DunyaMutfagi/1.0 (https://github.com/Mstf12344/Mustafa-Cakmak-254309252)";
 const WP="https://en.wikipedia.org/w/api.php",CM="https://commons.wikimedia.org/w/api.php";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function q(api,params){

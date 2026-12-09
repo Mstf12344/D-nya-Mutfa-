@@ -4,7 +4,7 @@
 const fs=require("fs"),path=require("path");
 const API="https://en.wikibooks.org/w/api.php";
 const OUT=path.join(__dirname,"out");fs.mkdirSync(OUT,{recursive:true});
-const UA="DunyaMutfagiStudentProject/1.0 (https://github.com/Mstf12344/Mustafa-Cakmak-254309252)";
+const UA="DunyaMutfagi/1.0 (https://github.com/Mstf12344/Mustafa-Cakmak-254309252)";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function q(params){
   const body=new URLSearchParams({format:"json",formatversion:"2",maxlag:"5",...params});

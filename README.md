@@ -1,6 +1,6 @@
 # Dünya Mutfağı
 
-Mustafa Çakmak (254309252) – Mesleki Çözümleme I dönem projesi.
+Mustafa Çakmak – Mesleki Çözümleme I dönem projesi olarak başladı, artık bağımsız bir site.
 
 10 ülkenin mutfağından hikâyeli tarifler sunan bir tarif sitesi. Site tek bir HTML dosyasından oluşur (`index.html`); kurulum veya derleme gerektirmez.
 

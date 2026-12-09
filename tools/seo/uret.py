@@ -204,7 +204,7 @@ def page(rec, slug):
 {f'<h2>Hikâyesi</h2><p>{e(story)}</p>' if story else ''}
 {src}
 </main>
-<footer><a href="/">{L("Dünya Mutfağı", "World Kitchen")}</a> · <a href="/tarif/">{L("Tüm tarifler", "All recipes")}</a> · <a href="/kvkk.html">KVKK</a> · <a href="/gizlilik.html">{L("Gizlilik", "Privacy")}</a> · <a href="/kosullar.html">{L("Koşullar", "Terms")}</a><br>{L("Mustafa Çakmak'ın öğrenci projesi.", "A student project by Mustafa Çakmak.")}</footer>
+<footer><a href="/">{L("Dünya Mutfağı", "World Kitchen")}</a> · <a href="/tarif/">{L("Tüm tarifler", "All recipes")}</a> · <a href="/kvkk.html">KVKK</a> · <a href="/gizlilik.html">{L("Gizlilik", "Privacy")}</a> · <a href="/kosullar.html">{L("Koşullar", "Terms")}</a><br>{L("© 2026 Dünya Mutfağı · Mustafa Çakmak", "© 2026 World Kitchen · Mustafa Çakmak")}</footer>
 </body>
 </html>
 """
