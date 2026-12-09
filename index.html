@@ -790,6 +790,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 .hb-left{display:grid;gap:14px;justify-items:start}
 .wh-cta{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:11px 20px 11px 14px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:800;font-size:15px;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .15s}
 .wh-cta span:first-child{font-size:22px;display:inline-block;animation:whIcon 6s linear infinite}
+.anim-off .hd-track,.anim-off.wh-cta span:first-child,.is-scrolling .hd-track,.is-scrolling.wh-cta span:first-child{animation-play-state:paused!important}
 .wh-cta:hover{transform:translateY(-2px)}
 @keyframes whIcon{to{transform:rotate(360deg)}}
 .wh-steps{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;font-weight:800;flex-wrap:wrap}
@@ -1830,6 +1831,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
 
 
 <script src="/veri/veri.js"></script>
+<script src="/veri/wb-ozet.js"></script>
 <script src="/veri/turk-tarifleri.js"></script>
 <script src="/veri/sef-bilgi.js" defer></script>
 <script>
@@ -2983,11 +2985,22 @@ function wbArt(r){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${base}" stop-opacity=".72"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/>${dots}<g>${(art[type]||art.plate)()}</g></svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
+/* Açılışı hızlandırmak için: veri/wb-ozet.js'teki önceden hesaplanmış özet varsa ağır metin taramasını atla.
+   Yalnız diyet sekmesindeki açıklama cümleleri (p/w/s) gerektiğinde, ilk açılışta hesaplanır. */
+const mdbFmt=(m,en)=>m<60?`≈ ${m} ${en?"min":"dk"}`:`≈ ${Math.floor(m/60)} ${en?"h":"sa"}${m%60?` ${m%60} ${en?"min":"dk"}`:""}`;
+function mdbQuick(o,ad,steps){
+  const z=!window.__WB_OZET_OFF&&window.WB_OZET&&window.WB_OZET[o.i];
+  if(!z)return mdbEnrich(ad,steps);
+  const sp=x=>x?x.split(" "):[];let full=null;const F=()=>full||(full=mdbEnrich(ad,steps));
+  const diet={a:sp(z[0]),m:sp(z[1]),d:sp(z[2]),auto:true};
+  ["p","w","s"].forEach(k=>Object.defineProperty(diet,k,{enumerable:true,configurable:true,get(){const v=F().diet[k];Object.defineProperty(diet,k,{value:v,writable:true,enumerable:true,configurable:true});return v},set(v){Object.defineProperty(diet,k,{value:v,writable:true,enumerable:true,configurable:true})}}));
+  return {diet,mins:z[3],time:mdbFmt(z[3],false),timeEn:mdbFmt(z[3],true),level:z[4]?"Orta":"Kolay"};
+}
 function mdbToRecipe(o){
   const c=mdbCountry(o.a),key="wb-"+o.i;
   const ing=o.L.filter(x=>!x.startsWith("§ ")),steps=o.s.filter(x=>!x.startsWith("§ "));
   const ad={g:[...ing,...(o.k||[])].map(x=>[x]),s:steps.join("\n"),c:o.c||""};
-  const E=mdbEnrich(ad,steps);
+  const E=mdbQuick(o,ad,steps);
   if(o.v>=1&&!E.diet.d.includes("veg"))E.diet.d.unshift("veg");
   if(o.v===2&&!E.diet.d.includes("vegan"))E.diet.d.splice(E.diet.d.indexOf("veg")+1,0,"vegan");
   const wm=wbMins(o.tm),mins=wm||E.mins;
@@ -3218,7 +3231,15 @@ const WB_BAD_IMG=new Set([129664, 129762]); /* görseli çizim/şema olan tarifl
 function thumbUrl(r){
   if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId)&&!r.wbFixed)return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
   return r.img||photoUrl(r.key)||(r.course&&r.src!=="wb"?(r._art||(r._art=wbArt({title:r.title,wbCourse:r.course,country:r.country}))):null)}
-function artHTML(r){const u=thumbUrl(r);return u?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy" decoding="async">`:r.emoji}
+/* Kartlarda küçük boyutlu fotoğraf: telefonda 960 px'lik görseli 108 px'lik kutuya sığdırmak kaydırmayı yavaşlatıyordu */
+const CARD_W=(()=>{try{return matchMedia("(max-width:640px)").matches?330:500}catch(e){return 500}})();
+function cardImg(u){if(!u||u.startsWith("data:"))return u;
+  if(/\/thumb\/.+\/960px-/.test(u))return u.replace("/960px-","/"+CARD_W+"px-");
+  if(/staticflickr\.com\/.+_b\.jpg$/.test(u))return u.replace(/_b\.jpg$/,CARD_W<400?"_n.jpg":"_z.jpg");
+  return u}
+const IMG_FB=` onerror="if(this.dataset.b){this.src=this.dataset.b;this.dataset.b=''}"`;
+function smallImgHTML(u,alt){const s=cardImg(u);return `<img src="${s}" alt="${alt}" loading="lazy" decoding="async"${s!==u?` data-b="${u}"${IMG_FB}`:""}>`}
+function artHTML(r,big){const u=thumbUrl(r);return u?(big?`<img src="${u}" alt="${esc(L(r,"title"))}" loading="lazy" decoding="async">`:smallImgHTML(u,esc(L(r,"title")))):r.emoji}
 let PROFILE=(()=>{
   const ok=n=>{try{const u=JSON.parse(localStorage.getItem("bm-auth-users")||"{}");return !!(n&&u[String(n).trim().replace(/\s+/g," ").toLocaleLowerCase("tr")]&&store.get("bm-profiles",{})[n])}catch(e){return false}};
   try{const s=sessionStorage.getItem("bm-session");if(s){const n=JSON.parse(s);if(ok(n))return n}}catch(e){}
@@ -3395,7 +3416,7 @@ function renderSheet(){
   const done=ck.length, total=r.ing.length;
   const yt=r.ytUrl||"https://www.youtube.com/results?search_query="+encodeURIComponent(L(r,"yt"));
   $("sheetBody").innerHTML=`
-    <div class="cover">${artHTML(r)}
+    <div class="cover">${artHTML(r,true)}
     </div>
     <div class="d-inner">
       <div class="d-country">${FL(r.country)} ${esc(t("cuisine",r.country))}${r.legend?" · "+t("histBadge"):""}</div>
@@ -3893,7 +3914,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v35";let n=0;const seen=new Set();
+  const SURUM="dm-v36";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4721,11 +4742,28 @@ const ChefAI=(()=>{
   const isVeg=r=>!(NEEDS[r.key]||[]).flat().some(x=>MEAT.has(x));
   const isSoup=r=>/corba|soup|tom yum|gazpacho|tteokguk|dal/.test(N(r.title+" "+(r.en&&r.en.title||"")));
   let _vecs=null;
+  /* Benzer tarif vektörleri: telefonda tek seferde ~0,5 sn sürdüğü için sayfa boştayken parça parça hazırlanır (warmVecs) */
+  const docOf=r=>[...feats(r.title+" "+r.desc+" "+(r.en?r.en.title+" "+r.en.desc:"")),...(NEEDS[r.key]||[]).flat().map(x=>"@"+x),"@c_"+r.country.id];
+  const vecOf=(d,df,N)=>{const tf={};d.forEach(f=>tf[f]=(tf[f]||0)+1);const v={};let n=0;for(const f in tf){v[f]=tf[f]*Math.log(N/df[f]);n+=v[f]*v[f]}n=Math.sqrt(n)||1;for(const f in v)v[f]/=n;return v};
+  let _wb=null;
   const V=()=>{if(_vecs&&_vecs.length===RECIPES.length)return _vecs;
-  const docs=RECIPES.map(r=>[...feats(r.title+" "+r.desc+" "+(r.en?r.en.title+" "+r.en.desc:"")),...(NEEDS[r.key]||[]).flat().map(x=>"@"+x),"@c_"+r.country.id]);
-  const df={};docs.forEach(d=>new Set(d).forEach(f=>df[f]=(df[f]||0)+1));
-  const vecs=docs.map(d=>{const tf={};d.forEach(f=>tf[f]=(tf[f]||0)+1);const v={};let n=0;for(const f in tf){v[f]=tf[f]*Math.log(RECIPES.length/df[f]);n+=v[f]*v[f]}n=Math.sqrt(n)||1;for(const f in v)v[f]/=n;return v});
-  return _vecs=vecs};
+  const N=RECIPES.length,w=_wb&&_wb.N===N?_wb:{N,docs:[],df:null,vecs:[]};_wb=null;
+  for(let i=w.docs.length;i<N;i++)w.docs.push(docOf(RECIPES[i]));
+  if(!w.df){w.df={};w.docs.forEach(d=>new Set(d).forEach(f=>w.df[f]=(w.df[f]||0)+1))}
+  for(let i=w.vecs.length;i<N;i++)w.vecs.push(vecOf(w.docs[i],w.df,N));
+  return _vecs=w.vecs};
+  function warmVecs(){
+    if(_vecs&&_vecs.length===RECIPES.length)return;
+    const ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60));
+    const N=RECIPES.length;if(!_wb||_wb.N!==N)_wb={N,docs:[],df:null,vecs:[]};const w=_wb;
+    ric(function step(dl){if(_wb!==w)return;
+      while(dl.timeRemaining()>3){
+        if(w.docs.length<N){w.docs.push(docOf(RECIPES[w.docs.length]));continue}
+        if(!w.df){const df={};w.docs.forEach(d=>new Set(d).forEach(f=>df[f]=(df[f]||0)+1));w.df=df;continue}
+        if(w.vecs.length<N){w.vecs.push(vecOf(w.docs[w.vecs.length],w.df,N));continue}
+        _vecs=w.vecs;_wb=null;return}
+      ric(step,{timeout:2000})},{timeout:2000})}
+  addEventListener("load",()=>setTimeout(warmVecs,2500));
   const cos=(a,b)=>{let s=0;for(const f in a)if(b[f])s+=a[f]*b[f];return s};
   const idx=k=>RECIPES.findIndex(r=>r.key===k);
   function similarTo(keys,exclude=new Set(),n=3){
@@ -7106,6 +7144,12 @@ function reveal(){
 }
 
 /* ---------- İlerleme çizgisi, koordinat, nişangâh, ray ---------- */
+/* Süs animasyonları: ekran dışındayken ve dokunmatik ekranda kaydırma sürerken dur */
+function calm(){
+  var hosts=["heroDishes","wheelCta"].map(function(id){return $(id)}).filter(Boolean),tm=0;
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){x.target.classList.toggle("anim-off",!x.isIntersecting)})});hosts.forEach(function(h){io.observe(h)})}
+  if(matchMedia("(pointer:coarse)").matches)addEventListener("scroll",function(){if(!tm)hosts.forEach(function(h){h.classList.add("is-scrolling")});clearTimeout(tm);tm=setTimeout(function(){tm=0;hosts.forEach(function(h){h.classList.remove("is-scrolling")})},250)},{passive:true});
+}
 function details(){
   var bar=D.createElement("div");bar.className="prog";bar.setAttribute("aria-hidden","true");D.body.appendChild(bar);
   var tick=0;function prog(){var h=D.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";tick=0}
@@ -7116,7 +7160,9 @@ function rail(){
   items.forEach(function(it){var a=D.createElement("a");a.href="#";a.innerHTML="<span>"+T(it[0])+"</span>";a.onclick=function(e){e.preventDefault();var el=D.querySelector(it[1]);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:RM?"auto":"smooth"})};a.dataset.sel=it[1];nav.appendChild(a)});
   D.body.appendChild(nav);
   function spy(){var cur=0;items.forEach(function(it,i){var el=D.querySelector(it[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=i});nav.querySelectorAll("a").forEach(function(a,i){a.classList.toggle("on",i===cur)})}
-  addEventListener("scroll",spy,{passive:true});spy();
+  /* ray yalnız geniş ekranda görünür; telefonda her kaydırmada ölçüm yapıp sayfayı yavaşlatmasın */
+  var wide=matchMedia("(min-width:1260px)"),sp=0;
+  addEventListener("scroll",function(){if(!sp&&wide.matches)sp=requestAnimationFrame(function(){sp=0;spy()})},{passive:true});if(wide.matches)spy();
 }
 
 /* ---------- Komut paleti (21st/Astryx tarzı) ---------- */
@@ -7191,6 +7237,7 @@ function init(){
   try{reveal()}catch(e){}
   try{details()}catch(e){}
   try{rail()}catch(e){}
+  try{calm()}catch(e){}
   sweep();
   var pend=0;new MutationObserver(function(){if(pend)return;pend=requestAnimationFrame(function(){pend=0;icons();sweep()})}).observe(D.body,{childList:true,subtree:true,characterData:true});
 }
@@ -7431,7 +7478,7 @@ const pkey=()=>K("bm-plan");
 const loadP=()=>{const v=store.get(pkey(),null);return Array.isArray(v)&&v.length===7?v:[[],[],[],[],[],[],[]]};
 const saveP=p=>store.set(pkey(),p);
 const cand=()=>RECIPES.filter(r=>(!window.dietOk||dietOk(r))&&thumbUrl(r)&&!(r.wb&&r.wb.drawn));
-const th=r=>{const u=thumbUrl(r);return u?`<img src="${u}" alt="" loading="lazy" decoding="async">`:(r.emoji||"🍽️")};
+const th=r=>{const u=thumbUrl(r);return u?smallImgHTML(u,""):(r.emoji||"🍽️")};
 
 /* günün tarifi */
 function dayPick(){let c=cand().filter(r=>r.src!=="wb");if(c.length<7)c=cand();if(!c.length)return null;const d=new Date();let h=d.getFullYear()*372+d.getMonth()*31+d.getDate();h=(h*2654435761)>>>0;return c[h%c.length]}
@@ -7674,7 +7721,7 @@ function paintMood(){
   const res=$("moodRes");if(!mood){res.remove();return}
   const p=picks();
   if(!p.length){res.outerHTML=`<p style="color:var(--muted)">${esc(T("none"))}</p>`;return}
-  res.innerHTML=p.map(r=>`<button type="button" class="m" data-k="${esc(r.key)}"><span class="im"><img src="${thumbUrl(r)}" alt="" loading="lazy" decoding="async"></span><span class="tx">${esc(L(r,"title"))}<small>${esc(CN(r.country))} · ${esc(L(r,"time"))}</small></span></button>`).join("");
+  res.innerHTML=p.map(r=>`<button type="button" class="m" data-k="${esc(r.key)}"><span class="im">${smallImgHTML(thumbUrl(r),"")}</span><span class="tx">${esc(L(r,"title"))}<small>${esc(CN(r.country))} · ${esc(L(r,"time"))}</small></span></button>`).join("");
   res.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>openSheet(b.dataset.k));
   const m=document.createElement("button");m.type="button";m.className="mood-more";m.textContent=T("more");m.onclick=()=>{seed++;paintMood()};el.appendChild(m)}
 

@@ -48,3 +48,10 @@ Tarif metinleri [Wikibooks Cookbook](https://en.wikibooks.org/wiki/Cookbook) yaz
 
 ## Hata kaydı
 Sitede oluşan JavaScript hataları anonim olarak Supabase'deki `hata_kayitlari` tablosuna yazılır (bkz. `supabase/migrations/003_hata_kayitlari.sql`). Ziyaretçiler tabloyu okuyamaz; kayıtlar 90 gün sonra silinir. Kayıtları Supabase panelindeki Table Editor'den görebilirsin.
+
+## Telefon performansı
+
+- `veri/wb-ozet.js`: Wikibooks tariflerinin alerjen/diyet/süre/zorluk özeti önceden hesaplanır; açılışta 2000 tarifin metnini taramaya gerek kalmaz. `veri/veri.js` ya da `WB_EXTRA` değişince yeniden üret: `python3 tools/perf/wb_ozet.py` (depo kökünde `python3 -m http.server 8777` açıkken). Özette olmayan tarifler eskisi gibi tarayıcıda hesaplanır.
+- Kartlarda küçük görseller kullanılır (telefonda 330 px, bilgisayarda 500 px); tarif sayfasının kapağı büyük kalır.
+- Benzer tarif önerileri için gereken hesap, sayfa boştayken parça parça yapılır.
+- Süs animasyonları ekran dışındayken ve telefonda kaydırırken durur; geniş ekrandaki yan menü telefonda kaydırma sırasında ölçüm yapmaz.
