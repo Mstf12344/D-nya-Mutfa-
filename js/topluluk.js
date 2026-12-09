@@ -9,7 +9,7 @@ const API=SUPA_URL+"/rest/v1/",H={apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_K
 const BUCKET="tarif-fotolari",PUB=SUPA_URL+"/storage/v1/object/public/"+BUCKET+"/";
 const EN=()=>LANG==="en",T=(tr,en)=>EN()?en:tr,$$=id=>document.getElementById(id);
 const PUAN=new Map(),YORUM=new Map();
-let yonetici=null,yonUid=null,bekleyenSay=0;
+let yonetici=null,yonUid=null;
 
 /* ---------- yardımcılar ---------- */
 async function get(path){const r=await fetch(API+path,{headers:H});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
@@ -201,7 +201,7 @@ function yorumCiz(r,veri,o,ben,duzenle){
     YORUM.delete(r.key);puanlariYukle();sheet(r);
   };
 }
-function rozet(d){return `<span class="tp-rozet ${d}">${d==="onayli"?T("Yayında","Published"):d==="red"?T("Yayınlanmadı","Not published"):T("Onay bekliyor","Awaiting approval")}</span>`}
+function rozet(d){return `<span class="tp-rozet ${d}">${d==="onayli"?T("Yayında","Live"):d==="red"?T("Kaldırıldı","Removed"):T("Onay bekliyor","Awaiting approval")}</span>`}
 
 /* ---------- pencere ---------- */
 function pencere(baslik,ic){
@@ -227,7 +227,7 @@ async function tarifFormu(){
   const o=await oturum();if(!o){girisIste("tarif");return}
   const ulkeler=DATA.filter(c=>/^[a-z]{2}$|^x-[a-z-]{1,20}$/.test(c.id)).map(c=>[c.id,CN(c)]).sort((a,b)=>a[1].localeCompare(b[1],LANG));
   const m=pencere(T("📝 Tarifini paylaş","📝 Share your recipe"),`
-  <p class="tp-not" style="margin-top:0">${T("Tarifin incelendikten sonra sitede adınla yayınlanır. Yıldızlı alanlar zorunlu.","Your recipe is published under your name after review. Starred fields are required.")}</p>
+  <p class="tp-not" style="margin-top:0">${T("Tarifin gönderdiğin anda sitede adınla yayınlanır. Yıldızlı alanlar zorunlu.","Your recipe goes live under your name as soon as you send it. Starred fields are required.")}</p>
   <form class="tp-form" id="tpTarifForm" novalidate>
     <label for="tfBaslik">${T("Tarifin adı","Recipe name")} *</label><input type="text" id="tfBaslik" maxlength="80" required placeholder="${esc(T("ör. Anneannemin Karnıyarığı","e.g. Grandma's Stuffed Aubergines"))}">
     <label for="tfAciklama">${T("Kısa açıklama","Short description")} <em>${T("(isteğe bağlı)","(optional)")}</em></label><textarea id="tfAciklama" maxlength="300" style="min-height:70px" placeholder="${esc(T("Bu tarifin hikâyesi ya da neden sevdiğin…","The story behind it, or why you love it…"))}"></textarea>
@@ -284,8 +284,9 @@ async function tarifFormu(){
     }catch(err){
       btn.disabled=false;btn.textContent=T("Gönder","Submit");
       h.textContent=/sınır/i.test(err&&err.message||"")?err.message:T("Gönderilemedi. Bağlantını kontrol edip tekrar dene.","Could not send. Check your connection and try again.");return}
-    toast(T("Tarifin gönderildi! İncelendikten sonra yayınlanacak.","Recipe sent! It will be published after review."));bolumYenile();
-    gonderdiklerim();
+    uyeEkle([{id,ad:o2.ad.slice(0,40),baslik,aciklama:v("tfAciklama").slice(0,300),ulke:$$("tfUlke").value,tur:$$("tfTur").value||null,sure_dk:sure,porsiyon:pors,zorluk:$$("tfZorluk").value,malzemeler:malz,adimlar:adim,ipucu:v("tfIpucu").slice(0,300),foto:yol,olusturma:new Date().toISOString()}]);
+    toast(T("Tarifin yayında! 🎉","Your recipe is live! 🎉"));bolumYenile();kapat();
+    setTimeout(()=>{try{openSheet("uy-"+id)}catch(e){}},250);
   };
 }
 /* Fotoğrafı tarayıcıda küçült: büyük (en fazla 1600 px) ve kart için küçük (480 px) JPEG */
@@ -331,80 +332,35 @@ async function gonderdiklerim(){
   });
 }
 
-/* ---------- yönetim paneli ---------- */
-let ySekme="tarif";
-async function yonetim(sekme){
-  if(sekme)ySekme=sekme;
+/* ---------- yönetim paneli: içerik onaysız yayınlanır, yönetici uygunsuzu kaldırır ---------- */
+async function yonetim(){
   const o=await oturum();if(!o||!(await yoneticiMi(o))){toast(T("Bu bölüm yalnız yönetici içindir","This area is for admins only"));return}
-  const m=pencere(T("🛡️ Yönetim","🛡️ Moderation"),`<div class="tp-sekme" role="group">
-    <button type="button" data-s="tarif" aria-pressed="${ySekme==="tarif"}">${T("Bekleyen tarifler","Pending recipes")} <span id="ysT"></span></button>
-    <button type="button" data-s="yayin" aria-pressed="${ySekme==="yayin"}">${T("Yayındakiler ve yorumlar","Published & reviews")}</button></div><div id="ysIc"><p class="tp-bos">${T("Yükleniyor…","Loading…")}</p></div>`);
-  m.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>yonetim(b.dataset.s));
+  const m=pencere(T("🛡️ Yönetim","🛡️ Moderation"),`<p class="tp-not" style="margin-top:0">${T("Üye tarifleri ve yorumlar onay beklemeden yayınlanır. Uygunsuz olanı buradan kaldır; kaldırılan içerik üyeye “Kaldırıldı” olarak görünür ve geri açılamaz.","Member recipes and reviews go live without approval. Remove inappropriate ones here; removed items show as “Removed” to the member and can't be reopened.")}</p><div id="ysIc"><p class="tp-bos">${T("Yükleniyor…","Loading…")}</p></div>`);
   const c=o.c;
-  if(ySekme==="yorum")ySekme="yayin";
-  const bt=await c.from("uye_tarifleri").select("id",{count:"exact",head:true}).eq("durum","bekliyor");
+  const [t,y]=await Promise.all([c.from("uye_tarifleri").select("*").eq("durum","onayli").order("olusturma",{ascending:false}).limit(40),
+    c.from("yorumlar").select("id,tarif,ad,puan,metin,olusturma").eq("durum","onayli").order("olusturma",{ascending:false}).limit(60)]);
   if(m.hidden)return;
-  $$("ysT").textContent=`(${bt.count||0})`;bekleyenSay=bt.count||0;
-  const ic=$$("ysIc");
-  if(ySekme==="tarif"){
-    const {data,error}=await c.from("uye_tarifleri").select("*").eq("durum","bekliyor").order("olusturma").limit(30);
-    if(error){ic.innerHTML=`<p class="tp-bos">${T("Yüklenemedi","Could not load")}</p>`;return}
-    ic.innerHTML=data.length?data.map(x=>{const ul=DATA.find(z=>z.id===x.ulke);return `<article class="tp-kart" data-id="${esc(x.id)}">
+  const tl=t.data||[],yl=y.data||[],ic=$$("ysIc");
+  ic.innerHTML=`<h3 class="pp-h">${T("Son üye tarifleri","Latest member recipes")} (${tl.length})</h3>`+(tl.length?tl.map(x=>{const ul=DATA.find(z=>z.id===x.ulke);return `<details class="tp-kart" data-t="${esc(x.id)}" data-foto="${esc(x.foto)}">
+      <summary class="tp-mini" style="border:0;cursor:pointer"><img src="${esc(PUB+kucuk(x.foto))}" alt="" loading="lazy"><div><b>${esc(x.baslik)}</b><small>👤 ${esc(x.ad)} · ${esc(tarih(x.olusturma))}</small></div></summary>
       <img src="${esc(PUB+x.foto)}" alt="" loading="lazy">
-      <h3>${esc(x.baslik)}</h3><div class="tp-meta">👤 ${esc(x.ad)} · ${esc(tarih(x.olusturma))} · ${esc(ul?CN(ul):x.ulke)} · ${x.sure_dk} ${T("dk","min")} · ${x.porsiyon} ${T("kişilik","servings")} · ${esc(x.zorluk)}${x.tur?" · "+esc(x.tur):""}</div>
+      <div class="tp-meta">${esc(ul?CN(ul):x.ulke)} · ${x.sure_dk} ${T("dk","min")} · ${x.porsiyon} ${T("kişilik","servings")} · ${esc(x.zorluk)}</div>
       ${x.aciklama?`<p>${esc(x.aciklama)}</p>`:""}
       <b>${T("Malzemeler","Ingredients")}</b><ul>${x.malzemeler.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
       <b>${T("Yapılışı","Method")}</b><ol>${x.adimlar.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>
       ${x.ipucu?`<p>💡 ${esc(x.ipucu)}</p>`:""}
-      <div class="tp-sat"><button class="btn primary" type="button" data-onay>${T("✅ Yayınla","✅ Publish")}</button><button class="btn" type="button" data-red>${T("❌ Reddet","❌ Reject")}</button></div>
-      <div data-redkutu hidden style="margin-top:10px"><input type="text" maxlength="300" placeholder="${esc(T("Neden? (üyeye gösterilir, isteğe bağlı)","Reason (shown to the member, optional)"))}" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);font:inherit">
-        <div class="tp-sat"><button class="btn" type="button" data-redok>${T("Reddet ve fotoğrafı sil","Reject and delete photo")}</button></div></div></article>`}).join("")
-      :`<p class="tp-bos">${T("Bekleyen tarif yok. 🎉","No pending recipes. 🎉")}</p>`;
-    ic.querySelectorAll(".tp-kart").forEach(k=>{
-      const id=k.dataset.id,x=data.find(z=>z.id===id);
-      k.querySelector("[data-onay]").onclick=async e=>{e.target.disabled=true;
-        const {error}=await c.from("uye_tarifleri").update({durum:"onayli"}).eq("id",id);
-        if(error){toast(T("Olmadı: ","Failed: ")+error.message);e.target.disabled=false;return}
-        uyeEkle([{...x,durum:"onayli"}]);toast(T("Tarif yayında","Recipe published"));yonetim()};
-      k.querySelector("[data-red]").onclick=()=>{k.querySelector("[data-redkutu]").hidden=false};
-      k.querySelector("[data-redok]").onclick=async e=>{e.target.disabled=true;
-        const neden=k.querySelector("[data-redkutu] input").value.trim().slice(0,300)||null;
-        const {error}=await c.from("uye_tarifleri").update({durum:"red",red_nedeni:neden}).eq("id",id);
-        if(error){toast(T("Olmadı: ","Failed: ")+error.message);e.target.disabled=false;return}
-        c.storage.from(BUCKET).remove([x.foto,kucuk(x.foto)]).catch(()=>{});toast(T("Tarif reddedildi","Recipe rejected"));yonetim()};
-    });
-  }else if(ySekme==="yorum"){
-    const {data,error}=await c.from("yorumlar").select("*").eq("durum","bekliyor").order("olusturma").limit(60);
-    if(error){ic.innerHTML=`<p class="tp-bos">${T("Yüklenemedi","Could not load")}</p>`;return}
-    ic.innerHTML=data.length?`<ul class="tp-liste">${data.map(x=>{const r=RECIPES.find(z=>z.key===x.tarif);return `<li data-id="${esc(x.id)}"><div class="tp-ust"><b>${esc(x.ad)}</b>${yildizlar(x.puan)}<small>${esc(tarih(x.olusturma))}</small></div>
-      <small>🍽️ ${r?`<button class="link-btn" type="button" data-ac="${esc(x.tarif)}" style="padding:0">${esc(L(r,"title"))}</button>`:esc(x.tarif)}</small>
-      ${x.metin?`<p>${esc(x.metin)}</p>`:`<p class="tp-not">${T("(yalnız puan)","(rating only)")}</p>`}
-      <div class="tp-sat"><button class="btn primary" type="button" data-onay>${T("✅ Yayınla","✅ Publish")}</button><button class="btn" type="button" data-red>${T("❌ Reddet","❌ Reject")}</button></div></li>`}).join("")}</ul>`
-      :`<p class="tp-bos">${T("Bekleyen yorum yok. 🎉","No pending reviews. 🎉")}</p>`;
-    ic.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{kapat();openSheet(b.dataset.ac)});
-    ic.querySelectorAll("li[data-id]").forEach(li=>{const id=li.dataset.id,x=data.find(z=>z.id===id);
-      const set=async(durum,e)=>{e.target.disabled=true;const {error}=await c.from("yorumlar").update({durum}).eq("id",id);
-        if(error){toast(T("Olmadı: ","Failed: ")+error.message);e.target.disabled=false;return}
-        YORUM.delete(x.tarif);if(durum==="onayli")puanlariYukle();toast(durum==="onayli"?T("Yorum yayında","Review published"):T("Yorum reddedildi","Review rejected"));yonetim()};
-      li.querySelector("[data-onay]").onclick=e=>set("onayli",e);li.querySelector("[data-red]").onclick=e=>set("red",e)});
-  }else{
-    const [t,y]=await Promise.all([c.from("uye_tarifleri").select("id,baslik,ad,foto,olusturma").eq("durum","onayli").order("olusturma",{ascending:false}).limit(40),
-      c.from("yorumlar").select("id,tarif,ad,puan,metin,olusturma").eq("durum","onayli").order("olusturma",{ascending:false}).limit(60)]);
-    const tl=t.data||[],yl=y.data||[];
-    ic.innerHTML=`<h3 class="pp-h">${T("Üye tarifleri","Member recipes")} (${tl.length})</h3>`+(tl.length?tl.map(x=>`<div class="tp-mini" data-t="${esc(x.id)}" data-foto="${esc(x.foto)}"><img src="${esc(PUB+kucuk(x.foto))}" alt="" loading="lazy"><div><b>${esc(x.baslik)}</b><small>👤 ${esc(x.ad)} · ${esc(tarih(x.olusturma))}</small></div><button class="link-btn tp-tehlike" type="button" data-kaldir>${T("Kaldır","Remove")}</button></div>`).join(""):`<p class="tp-bos">—</p>`)
-      +`<h3 class="pp-h">${T("Son yorumlar","Latest reviews")} (${yl.length})</h3><p class="tp-not" style="margin-top:-4px">${T("Yorumlar onaysız yayınlanır; uygunsuz olanı buradan kaldırabilirsin.","Reviews go live without approval; remove inappropriate ones here.")}</p>`+(yl.length?yl.map(x=>{const r=RECIPES.find(z=>z.key===x.tarif);return `<div class="tp-mini" data-y="${esc(x.id)}" data-tarif="${esc(x.tarif)}"><div><b>${esc(x.ad)} · ${esc(r?L(r,"title"):x.tarif)}</b>${yildizlar(x.puan)}${x.metin?`<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.metin)}</small>`:""}</div><button class="link-btn tp-tehlike" type="button" data-kaldir>${T("Kaldır","Remove")}</button></div>`}).join(""):`<p class="tp-bos">—</p>`);
-    ic.querySelectorAll("[data-kaldir]").forEach(b=>b.onclick=async()=>{
-      if(b.dataset.emin!=="1"){b.dataset.emin="1";b.textContent=T("Emin misin?","Sure?");return}
-      b.disabled=true;const row=b.closest(".tp-mini");
-      if(row.dataset.t){const {error}=await c.from("uye_tarifleri").delete().eq("id",row.dataset.t);if(error){toast(error.message);b.disabled=false;return}
-        c.storage.from(BUCKET).remove([row.dataset.foto,kucuk(row.dataset.foto)]).catch(()=>{});uyeCikar(row.dataset.t)}
-      else{const {error}=await c.from("yorumlar").update({durum:"red"}).eq("id",row.dataset.y);if(error){toast(error.message);b.disabled=false;return}YORUM.delete(row.dataset.tarif);puanlariYukle()}
-      toast(T("Kaldırıldı","Removed"));yonetim()});
-  }
-}
-async function bekleyenSayisi(o){
-  try{const a=await o.c.from("uye_tarifleri").select("id",{count:"exact",head:true}).eq("durum","bekliyor");bekleyenSay=a.count||0}catch(e){}
-  return bekleyenSay;
+      <input type="text" data-neden maxlength="300" placeholder="${esc(T("Kaldırma nedeni (üyeye gösterilir, isteğe bağlı)","Reason for removal (shown to the member, optional)"))}" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);font:inherit;margin-top:8px">
+      <div class="tp-sat"><button class="btn" type="button" data-ac="uy-${esc(x.id)}">${T("Sitede aç","Open")}</button><button class="btn" type="button" data-kaldir>🗑️ ${T("Kaldır","Remove")}</button></div></details>`}).join(""):`<p class="tp-bos">—</p>`)
+    +`<h3 class="pp-h">${T("Son yorumlar","Latest reviews")} (${yl.length})</h3>`+(yl.length?yl.map(x=>{const r=RECIPES.find(z=>z.key===x.tarif);return `<div class="tp-mini" data-y="${esc(x.id)}" data-tarif="${esc(x.tarif)}"><div><b>${esc(x.ad)} · ${esc(r?L(r,"title"):x.tarif)}</b>${yildizlar(x.puan)}${x.metin?`<small style="display:block;white-space:normal;overflow-wrap:anywhere">${esc(x.metin)}</small>`:""}</div><button class="link-btn tp-tehlike" type="button" data-kaldir>${T("Kaldır","Remove")}</button></div>`}).join(""):`<p class="tp-bos">—</p>`);
+  ic.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{kapat();openSheet(b.dataset.ac)});
+  ic.querySelectorAll("[data-kaldir]").forEach(b=>b.onclick=async()=>{
+    if(b.dataset.emin!=="1"){b.dataset.emin="1";b.textContent=T("Emin misin? Tekrar dokun","Sure? Tap again");return}
+    b.disabled=true;const row=b.closest("[data-t],[data-y]");
+    if(row.dataset.t){const nd=row.querySelector("[data-neden]"),neden=((nd&&nd.value)||"").trim().slice(0,300)||null;
+      const {error}=await c.from("uye_tarifleri").update({durum:"red",red_nedeni:neden}).eq("id",row.dataset.t);if(error){toast(error.message);b.disabled=false;return}
+      c.storage.from(BUCKET).remove([row.dataset.foto,kucuk(row.dataset.foto)]).catch(()=>{});uyeCikar(row.dataset.t)}
+    else{const {error}=await c.from("yorumlar").update({durum:"red"}).eq("id",row.dataset.y);if(error){toast(error.message);b.disabled=false;return}YORUM.delete(row.dataset.tarif);puanlariYukle()}
+    toast(T("Kaldırıldı","Removed"));yonetim()});
 }
 
 /* ---------- profil düğmeleri ve tarif çağrısı ---------- */
@@ -417,7 +373,7 @@ async function profil(){
     $$("tpPTarif").onclick=tarifFormu;$$("tpPGonder").onclick=gonderdiklerim;const y=$$("tpPYon");if(y)y.onclick=()=>yonetim()};
   ciz(false,0);
   const o=await oturum();if(sira!==profSira||!o)return;
-  if(await yoneticiMi(o)){const n=await bekleyenSayisi(o);if(sira===profSira)ciz(true,n)}
+  if(await yoneticiMi(o)&&sira===profSira)ciz(true,0)
 }
 /* ---------- ana sayfadaki "Üye tarifleri" bölümü ---------- */
 function kartcik(r,alt){
@@ -432,22 +388,23 @@ async function bolum(){
   const uye=RECIPES.filter(r=>r.src==="uye").sort((a,b)=>String(b.uyeTarih).localeCompare(String(a.uyeTarih))).slice(0,12);
   const enIyi=[...PUAN.entries()].map(([k,p])=>({r:RECIPES.find(x=>x.key===k),p})).filter(x=>x.r)
     .sort((a,b)=>(b.p.o*b.p.n+4*3.5)/(b.p.n+3.5)-(a.p.o*a.p.n+4*3.5)/(a.p.n+3.5)||b.p.n-a.p.n).slice(0,10);
-  let h=`<div class="p-head"><h2 id="tpBolumBaslik">👩‍🍳 ${T("Üye tarifleri","Member recipes")}</h2><p>${T("Sevdiğin bir tarifi fotoğrafıyla paylaş; incelendikten sonra adınla yayınlansın, herkes deneyip puanlasın.","Share a recipe you love with a photo; after review it's published under your name for everyone to try and rate.")}</p></div>
+  let h=`<div class="p-head"><h2 id="tpBolumBaslik">👩‍🍳 ${T("Üye tarifleri","Member recipes")}</h2><p>${T("Sevdiğin bir tarifi fotoğrafıyla paylaş; hemen adınla yayınlansın, herkes deneyip puanlasın.","Share a recipe you love with a photo; it goes live under your name right away for everyone to try and rate.")}</p></div>
   <ol class="tp-adim">
     <li><span>📝</span><b>${T("Gönder","Send")}</b><small>${T("Tarifini ve yemeğin fotoğrafını ekle.","Add your recipe and a photo of the dish.")}</small></li>
-    <li><span>🔎</span><b>${T("İncelenir","Review")}</b><small>${T("Site yöneticisi tarifine göz atar.","The site admin checks your recipe.")}</small></li>
-    <li><span>🎉</span><b>${T("Yayınlanır","Published")}</b><small>${T("Adınla yayına girer, herkes puan verebilir.","It goes live under your name and anyone can rate it.")}</small></li>
+    <li><span>🎉</span><b>${T("Yayınlanır","Goes live")}</b><small>${T("Gönderdiğin anda adınla sitede görünür.","It appears on the site under your name instantly.")}</small></li>
+    <li><span>⭐</span><b>${T("Puanlanır","Gets rated")}</b><small>${T("Deneyenler puan verir, yorum yazar.","People who try it rate and review it.")}</small></li>
   </ol>
   <div class="tp-sat tp-bolum-sat"><button class="btn primary" type="button" id="tpBolumGonder">📝 ${T("Tarif gönder","Share a recipe")}</button>
     <details class="tp-kural"><summary>${T("Kurallar","Rules")}</summary><ul>
       <li>${T("Tarif ve fotoğraf sana ait olmalı; internetten alınan fotoğraf kabul edilmez.","The recipe and photo must be yours; photos taken from the internet are not accepted.")}</li>
       <li>${T("Fotoğraf gerçekten o yemeği göstermeli.","The photo must actually show the dish.")}</li>
       <li>${T("Reklam, hakaret, kişisel bilgi ya da yanıltıcı sağlık bilgisi yayınlanmaz.","Ads, insults, personal data or misleading health claims are not published.")}</li>
-      <li>${T("Günde en fazla 5 tarif gönderebilirsin; tarifini istediğin zaman silebilirsin.","You can send up to 5 recipes a day and delete yours at any time.")}</li></ul>
+      <li>${T("Günde en fazla 5 tarif gönderebilirsin; tarifini istediğin zaman silebilirsin.","You can send up to 5 recipes a day and delete yours at any time.")}</li>
+      <li>${T("Kurallara uymayan tarifler site yöneticisi tarafından kaldırılır.","Recipes that break the rules are removed by the site admin.")}</li></ul>
       <a href="/kosullar.html${EN()?"?lang=en":""}" target="_blank" rel="noopener">${T("Kullanım Koşulları","Terms of Use")}</a></details></div>
   <div id="tpBenim"></div>
   <h3 class="tp-alt">🆕 ${T("Son paylaşılan tarifler","Latest member recipes")}</h3>
-  ${uye.length?`<div class="tp-iz">${uye.map(r=>kartcik(r,"👤 "+r.uyeAd)).join("")}</div>`:`<p class="tp-bos">${T("Henüz üye tarifi yok. İlk tarifi sen gönder, burada ilk sen görün!","No member recipes yet. Send the first one and be featured here!")}</p>`}
+  ${uye.length?`<div class="tp-iz">${uye.map(r=>kartcik(r,"👤 "+r.uyeAd)).join("")}</div>`:`<p class="tp-bos">${T("Henüz üye tarifi yok. İlk tarifi sen ekle, burada ilk sen görün!","No member recipes yet. Add the first one and be featured here!")}</p>`}
   <h3 class="tp-alt">⭐ ${T("En çok puan alanlar","Top rated")}</h3>
   ${enIyi.length?`<div class="tp-iz">${enIyi.map(x=>kartcik(x.r,FLtxt(x.r))).join("")}</div>`:`<p class="tp-bos">${T("Henüz puan verilmedi. Denediğin tariflere puan ver, en sevilenler burada görünsün.","No ratings yet. Rate recipes you've tried and the favourites will show up here.")}</p>`}`;
   el.innerHTML=h;
@@ -465,16 +422,8 @@ async function bolum(){
 }
 function FLtxt(r){try{return CN(r.country)}catch(e){return""}}
 let bolumT=0;function bolumYenile(){clearTimeout(bolumT);bolumT=setTimeout(()=>{try{bolum()}catch(e){}},80)}
-/* yöneticiye oturum başında bir kez hatırlatma */
-async function yoneticiHatirlat(){
-  try{if(sessionStorage.getItem("tp-hatir"))return}catch(e){}
-  const o=await oturum();if(!o||!(await yoneticiMi(o)))return;
-  const n=await bekleyenSayisi(o);try{sessionStorage.setItem("tp-hatir","1")}catch(e){}
-  if(n)toast(T(`🛡️ ${n} tarif onay bekliyor (Profil → Yönetim)`,`🛡️ ${n} recipe(s) awaiting approval (Profile → Moderation)`));
-}
-
 window.Topluluk={sheet,yildiz,uyeEtiket,kredi,profil,bolum,tarifFormu,gonderdiklerim,yonetim,_PUAN:PUAN};
-function basla(){bolum();puanlariYukle();uyeTarifleriYukle();setTimeout(yoneticiHatirlat,4000)}
+function basla(){bolum();puanlariYukle();uyeTarifleriYukle()}
 if(document.readyState==="complete")setTimeout(basla,300);else addEventListener("load",()=>setTimeout(basla,300));
 const eskiDil=window.setLang;
 if(typeof eskiDil==="function"&&!eskiDil._tp){const yeni=function(){const r=eskiDil.apply(this,arguments);bolumYenile();return r};yeni._tp=1;window.setLang=yeni}

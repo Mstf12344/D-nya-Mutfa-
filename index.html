@@ -465,7 +465,7 @@ select{height:38px;border-radius:999px;border:1px solid var(--line);background:v
   .card .art{height:190px}
   footer{padding-bottom:18px}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100% - 32px);text-align:center}
-  .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+  .mnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
     padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--glass);
     backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line)}
   .mnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);
@@ -1531,6 +1531,8 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
 
   <section class="mood" id="moodBox" hidden></section>
 
+  <section class="pantry tp-bolum" id="tpBolum" aria-labelledby="tpBolumBaslik"></section>
+
   <section class="pantry" id="pantry">
     <div class="p-head"><h2 id="pTitle">🧺 What's in my kitchen?</h2><p id="pDesc"></p></div>
     <div class="p-tools">
@@ -1544,8 +1546,6 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     <p class="p-note" id="pNote"></p>
     <div class="p-results" id="pResults" aria-live="polite"></div>
   </section>
-
-  <section class="pantry tp-bolum" id="tpBolum" aria-labelledby="tpBolumBaslik"></section>
 
   <div class="filters">
     <div class="chips" id="chips" role="group" aria-label="Country filter"></div>
@@ -1634,6 +1634,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
 <nav class="mnav" id="mnav" aria-label="Bottom menu">
   <button data-go="home" aria-current="page"><span class="mi">🏠</span><span class="ml" id="mnHome">Explore</span></button>
   <button data-go="search"><span class="mi">🔍</span><span class="ml" id="mnSearch">Search</span></button>
+  <button data-go="tarif"><span class="mi">📝</span><span class="ml" id="mnTarif">Add recipe</span></button>
   <button data-go="fav"><span class="mi">❤️</span><span class="ml" id="mnFav">Favourites</span><span class="mbadge" id="mnFavN" hidden>0</span></button>
   <button data-go="settings"><span class="mi">⚙️</span><span class="ml" id="mnSet">Settings</span></button>
   <button data-go="profile"><span class="mi mav" id="mnAv">M</span><span class="ml" id="mnProf">Profile</span></button>
@@ -3921,7 +3922,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v40";let n=0;const seen=new Set();
+  const SURUM="dm-v41";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6666,7 +6667,7 @@ const mt=k=>MT[LANG][k];
 function mnavSet(go){document.querySelectorAll("#mnav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===go?"page":"false"))}
 function mnavUpdate(){
   if(!$("mnav"))return;
-  $("mnHome").textContent=mt("home");$("mnSearch").textContent=mt("search");$("mnFav").textContent=mt("fav");$("mnSet").textContent=mt("set");$("mnProf").textContent=mt("prof");
+  $("mnHome").textContent=mt("home");$("mnSearch").textContent=mt("search");$("mnTarif").textContent=LANG==="en"?"Add recipe":"Tarif ekle";$("mnFav").textContent=mt("fav");$("mnSet").textContent=mt("set");$("mnProf").textContent=mt("prof");
   const n=(typeof PROFILE!=="undefined"&&PROFILE)||(typeof gt==="function"?gt("guestName"):"M");
   $("mnAv").textContent=n[0].toLocaleUpperCase("tr");
   $("mnFavN").textContent=favs.size;$("mnFavN").hidden=!favs.size;
@@ -6685,6 +6686,7 @@ document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>{
   else if(go==="search"){mnavSet("search");$("q").scrollIntoView({block:"center"});setTimeout(()=>$("q").focus(),200)}
   else if(go==="fav"){if(!state.onlyFav)$("favToggle").click();$("count").scrollIntoView({behavior:"smooth",block:"start"});mnavSet("fav")}
   else if(go==="settings")openMs();
+  else if(go==="tarif"){if(window.Topluluk)Topluluk.tarifFormu();else{const b=$("tpBolum");if(b)b.scrollIntoView({behavior:"smooth"})}}
   else if(go==="profile"){$("userBtn").click()}
 });
 $("msClose").onclick=closeMs;$("msScrim").onclick=closeMs;
@@ -7186,6 +7188,7 @@ function palette(){
   function acts(){return [
     {n:T("pantry"),i:"jar",f:function(){click("pantryBtn")}},
     {n:T("wheel"),i:"compass",f:function(){click("wheelBtn")}},
+    {n:LANG==="en"?"Add a recipe":"Tarif ekle",i:"dish",f:function(){if(window.Topluluk)Topluluk.tarifFormu()}},
     {n:T("fav"),i:"heart",f:function(){click("favToggle")}},
     {n:T("voice"),i:"voice",f:function(){click("vsBtn")}},
     {n:T("theme"),i:"theme",f:function(){try{applySkin(curSkin()[0]==="atlas"?"night":"atlas");if(typeof renderSkins==="function")renderSkins()}catch(e){}}},
@@ -7265,7 +7268,14 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){set
   const tr=()=>{try{return LANG==="tr"}catch(e){return document.documentElement.lang==="tr"}};
   const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   if("serviceWorker" in navigator&&location.protocol!=="file:"){
-    addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+    addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(reg=>{
+      document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})});
+    }).catch(()=>{}));
+    /* yeni sürüm yüklenince sayfayı bir kez yenile (form doldururken değil) */
+    if(navigator.serviceWorker.controller){let yenilendi=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(yenilendi)return;const a=document.activeElement,yaziyor=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||document.querySelector("#tpModal:not([hidden])");
+      if(yaziyor){try{toast(LANG==="en"?"A new version is ready, it will load next time":"Yeni sürüm hazır, bir sonraki açılışta yüklenecek")}catch(e){}return}
+      yenilendi=true;location.reload()})}
   }
   /* çevrimdışı şeridi */
   let off=null;
