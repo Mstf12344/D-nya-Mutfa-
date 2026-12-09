@@ -1559,6 +1559,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
+  <div id="tpCta"></div>
 
   <section class="mdb" id="mdb" aria-labelledby="mdbTitle">
     <div class="mdb-head">
@@ -1675,6 +1676,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
       <button type="button" role="tab" data-ptab="set" aria-selected="false"></button>
     </div>
     <div class="pp-pane" data-pane="gen">
+      <div id="pmTopluluk"></div>
       <div class="pm-stats pp-stats" id="pmStats"></div>
       <h3 class="pp-h" id="pmActH"></h3><div class="pp-act" id="pmAct"></div>
       <h3 class="pp-h" id="pmFlagsH"></h3><div class="pp-flags" id="pmFlags"></div>
@@ -3034,6 +3036,7 @@ const WB_HIDE=new Set([236968]); /* Yuvarlak (Greek Meatballs) */
 mdbMerge(WB_DATA.concat(WB_EXTRA).filter(o=>!WB_HIDE.has(o.i)));
 /* Wikibooks kaynak ve lisans notu (CC BY-SA 4.0 gereği her tarifte gösterilir) */
 function wbCredit(r){
+  if(r.src==="uye")return window.Topluluk?Topluluk.kredi(r):"";
   if(!r.wb){const ph=r.photo;if(!ph||!ph.p)return"";const en=LANG==="en";
     return `<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(ph.a||"")} · <a href="${esc(ph.p)}" target="_blank" rel="noopener">${/flickr/.test(ph.p||"")?"Flickr":"Wikimedia Commons"}</a> · ${esc(ph.l||"")}${en?" · Illustrative photo of the dish, not of this exact recipe.":" · Yemeği temsil eden fotoğraftır, bu tarifle birebir yapılmamıştır."}</div>`}const en=LANG==="en",im=r.wb.img;
   if(r.own)return im&&im.l?`<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(im.a)} · <a href="${esc(im.u)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(im.l)}</div>`:"";
@@ -3312,11 +3315,11 @@ function renderGrid(keep){
       <div class="art"><span class="fl">${FL(r.country)} ${CN(r.country)}</span>${artHTML(r)}</div>
       <button class="fav" data-fav="${r.key}" aria-pressed="${favs.has(r.key)}" aria-label="${t("addFav")}">${ICON_HEART}</button>
       <div class="body">
-        ${r.legend?`<span class="legend-badge">${t("histBadge")}</span>`:""}${r.src==="wb"?`<span class="mdb-tag">📖 Wikibooks · EN</span>`:""}
+        ${r.legend?`<span class="legend-badge">${t("histBadge")}</span>`:""}${r.src==="wb"?`<span class="mdb-tag">📖 Wikibooks · EN</span>`:""}${window.Topluluk?Topluluk.uyeEtiket(r):""}
         <h3>${esc(L(r,"title"))}</h3>
         <p>${esc(L(r,"desc"))}</p>
         ${dietBadges(r)}
-        <div class="meta"><span>${ICON_CLOCK}${esc(L(r,"time"))}</span><span>${ICON_BAR}${esc(LV(r.level))}</span>${r.kcal?`<span title="${esc(KU(r))}">🔥 ${r.kcal} kcal</span>`:""}</div>
+        <div class="meta"><span>${ICON_CLOCK}${esc(L(r,"time"))}</span><span>${ICON_BAR}${esc(LV(r.level))}</span>${r.kcal?`<span title="${esc(KU(r))}">🔥 ${r.kcal} kcal</span>`:""}${window.Topluluk?Topluluk.yildiz(r.key):""}</div>
       </div>
     </article>`).join("")+(rest>0?`<div style="grid-column:1/-1;text-align:center;margin-top:6px"><button class="btn" id="gridMore">${LANG==="en"?`Show more (${rest} more recipes)`:`Daha fazla göster (${rest} tarif daha)`}</button></div>`:"");
   {const gm=$("gridMore");if(gm)gm.onclick=()=>{gridShow+=48;renderGrid(true)}}
@@ -3422,6 +3425,7 @@ function renderSheet(){
       <div class="d-country">${FL(r.country)} ${esc(t("cuisine",r.country))}${r.legend?" · "+t("histBadge"):""}</div>
       <h2 id="dTitle">${esc(L(r,"title"))}</h2>
       <p class="d-desc">${esc(L(r,"desc"))}</p>
+      <div class="tp-ozet" id="puanOzet"></div>
       <div class="stats">
         <div class="stat"><small>${t("time")}</small><b>${esc(L(r,"time"))}</b></div>
         <div class="stat"><small>${t("serves")}</small><b>${esc(L(r,"serves"))}</b></div>
@@ -3450,8 +3454,9 @@ function renderSheet(){
         <ul class="ing">${L(r,"ing").map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck.includes(i)?"checked":""}><span>${esc(x)}</span></label></li>`).join("")}</ul>
         <div class="row-actions"><button class="link-btn" id="clearChecks">${t("clearChecks")}</button></div>`
       :`<ol class="steps">${L(r,"steps").map((s,i)=>`<li><span class="num">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>`}
-        ${state.tab!=="story"&&state.tab!=="where"&&state.tab!=="diet"?`<div class="tip"><span>💡</span><div><b>${t("tip")}</b> ${esc(L(r,"tip"))}</div></div>`:""}
+        ${state.tab!=="story"&&state.tab!=="where"&&state.tab!=="diet"&&L(r,"tip")?`<div class="tip"><span>💡</span><div><b>${t("tip")}</b> ${esc(L(r,"tip"))}</div></div>`:""}
       </div>
+      <section class="tp-yorumlar" id="tpYorum" aria-label="${LANG==="en"?"Reviews":"Yorumlar"}"></section>
     </div>`;
   $("sheetBody").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="story"&&state.tab!=="story"&&typeof trackStory==="function")trackStory();state.tab=b.dataset.tab;renderSheet()});
   $("startCook").onclick=()=>openCook();
@@ -3467,6 +3472,7 @@ function renderSheet(){
   const sa=$("sheetAsk");if(sa)sa.onclick=()=>openAi();
   const md=$("markDone");if(md)md.onclick=()=>markDone(r.key);
   if(typeof bindRecipeNote==="function")bindRecipeNote(r);
+  if(window.Topluluk)Topluluk.sheet(r);
   if(typeof aiRenderSugs==="function"&&!$("aiPanel").hidden)aiRenderSugs();
   const pb=$("photoBtn");if(pb)pb.onclick=()=>$("photoInput").click();
   const pd=$("photoDel");if(pd)pd.onclick=removePhoto;
@@ -3914,7 +3920,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v36";let n=0;const seen=new Set();
+  const SURUM="dm-v37";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4400,6 +4406,7 @@ function bindRecipeNote(r){
 }
 
 function renderProfile(){
+  setTimeout(()=>{if(window.Topluluk)Topluluk.profil()},0);
   const guest=!PROFILE,p=guest?null:getProfiles()[PROFILE],n=PROFILE||gt("guestName");
   $("pmAv").textContent=(!guest&&avatarOf(PROFILE))||n[0].toLocaleUpperCase("tr");$("pmAv").disabled=guest;$("pmAv").title=guest?"":gt("ppAvatar");
   $("pmName").textContent=n;
@@ -8180,6 +8187,7 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 .pwa-pill{display:none}html:not(.app) .pwa-pill{display:flex}
 </style>
 <div id="appSplash" aria-hidden="true" hidden><img src="/icons/icon-192.png" alt=""></div>
+<script src="/js/topluluk.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>

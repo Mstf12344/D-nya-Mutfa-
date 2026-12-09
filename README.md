@@ -55,3 +55,9 @@ Sitede oluşan JavaScript hataları anonim olarak Supabase'deki `hata_kayitlari`
 - Kartlarda küçük görseller kullanılır (telefonda 330 px, bilgisayarda 500 px); tarif sayfasının kapağı büyük kalır.
 - Benzer tarif önerileri için gereken hesap, sayfa boştayken parça parça yapılır.
 - Süs animasyonları ekran dışındayken ve telefonda kaydırırken durur; geniş ekrandaki yan menü telefonda kaydırma sırasında ölçüm yapmaz.
+
+## Yorumlar, puanlar ve üye tarifleri
+
+- Veritabanı: `supabase/migrations/004_yorum_ve_uye_tarifleri.sql` (`yorumlar`, `uye_tarifleri`, `tarif_puanlari` görünümü, `tarif-fotolari` deposu, `yoneticiler`). Güvenlik kuralları (RLS) veritabanındadır: üyeler yalnız kendi içeriğini görür/düzenler, onay durumunu değiştiremez; onaylı içerik herkese açıktır. Günlük sınır: 20 yorum, 5 tarif.
+- Site kodu: `js/topluluk.js`. Tarif sayfasında puan özeti ve yorumlar, kartlarda yıldız, ızgara altında "Tarif gönder", profilde "Gönderdiklerim" ve yöneticiye "Yönetim" paneli.
+- Yönetici eklemek için Supabase SQL ekranında: `insert into public.yoneticiler(kullanici_id) values ('<auth.users id>');`
