@@ -1,5 +1,5 @@
 /* Dünya Mutfağı – service worker (çevrimdışı kullanım) */
-const VER = "dm-v37";
+const VER = "dm-v38";
 const SHELL = `${VER}-shell`, RUNTIME = `${VER}-runtime`, IMG = `${VER}-img`;
 const PRECACHE = ["/", "/index.html", "/veri/veri.js","/veri/wb-ozet.js", "/veri/turk-tarifleri.js", "/veri/sef-bilgi.js", "/js/topluluk.js", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
@@ -30,7 +30,9 @@ async function networkFirst(req, cacheName, wait = 4000) {
     if (res && res.ok) c.put(req, res.clone());
     return res;
   } catch (e) {
-    return (await c.match(req, {ignoreSearch: true})) || (await caches.match("/index.html")) || Response.error();
+    /* sayfa açılışında son çare index.html; betik/veri dosyası yerine asla HTML verme (site bozulur) */
+    return (await c.match(req, {ignoreSearch: true})) || (await caches.match(req, {ignoreSearch: true})) ||
+      (req.mode === "navigate" ? await caches.match("/index.html") : null) || Response.error();
   }
 }
 /* önbellek önce, arkadan güncelle */
