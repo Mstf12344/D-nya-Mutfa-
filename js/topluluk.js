@@ -64,8 +64,18 @@ const css=`
 .tp-rozet{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--surface);border:1px solid var(--line)}
 .tp-rozet.bekliyor{background:#fff4d6;color:#7a5200;border-color:#f0d58a}.tp-rozet.onayli{background:#e3f5e6;color:#1d6b2c;border-color:#a9dbb2}.tp-rozet.red{background:#fde4e4;color:#8f1d1d;border-color:#f1b3b3}
 .tp-bos{color:var(--muted);font-size:15px;margin:0 0 12px}
-.tp-cta{grid-column:1/-1;margin:22px 0 4px;padding:18px 20px;border-radius:22px;border:1px dashed var(--line);background:var(--surface);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.tp-cta b{display:block;font-family:var(--display);font-size:18px}.tp-cta span{color:var(--muted);font-size:14px}.tp-cta .btn{width:auto;flex:0 0 auto}
+.tp-adim{list-style:none;margin:4px 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tp-adim li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tp-adim span{font-size:24px}.tp-adim b{font-size:15px}.tp-adim small{color:var(--muted);font-size:13px;line-height:1.4}
+.tp-bolum-sat{margin:0 0 6px;align-items:flex-start}.tp-bolum-sat .btn{height:46px;font-size:15px}
+.tp-kural{font-size:14px;color:var(--muted);padding-top:12px}.tp-kural summary{cursor:pointer;font-weight:700;color:var(--ink)}.tp-kural ul{margin:8px 0;padding-left:18px}.tp-kural li{margin:3px 0}
+.tp-alt{font-family:var(--display);font-size:18px;margin:20px 0 10px}
+.tp-iz{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tp-kc{scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.tp-kc-img{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--surface);font-size:42px;overflow:hidden}.tp-kc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tp-kc-t{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.tp-kc-t b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tp-kc-t small{color:var(--muted);font-size:13px}
+#tpBenim .tp-mini:first-of-type{border-top:0}
+@media (max-width:640px){.tp-adim{grid-template-columns:1fr;gap:8px}.tp-adim li{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.tp-adim li small{flex:1}.tp-adim b{min-width:84px}.tp-iz{grid-auto-columns:minmax(170px,190px)}}
 .tp-pbtn{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tp-pbtn .btn{width:auto;flex:1 1 auto;height:42px;font-size:14px;padding:0 14px}
 .tp-pbtn .tp-say{background:#c0392b;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:4px}
 .tp-modal{width:min(600px,calc(100% - 24px));padding:24px 20px 20px}
@@ -91,14 +101,14 @@ const st=document.createElement("style");st.textContent=css;document.head.append
 
 /* ---------- puanlar ve üye tarifleri (herkese açık) ---------- */
 async function puanlariYukle(){
-  try{const d=await get("tarif_puanlari?select=tarif,ortalama,sayi");PUAN.clear();d.forEach(x=>PUAN.set(x.tarif,{o:+x.ortalama,n:x.sayi}));gridYenile()}catch(e){}
+  try{const d=await get("tarif_puanlari?select=tarif,ortalama,sayi");PUAN.clear();d.forEach(x=>PUAN.set(x.tarif,{o:+x.ortalama,n:x.sayi}));gridYenile();bolumYenile()}catch(e){}
 }
 function uyeTarif(t){
   const c=DATA.find(x=>x.id===t.ulke)||DATA.find(x=>x.id==="tr");
   const ing=t.malzemeler||[],steps=t.adimlar||[];
   const r={key:"uy-"+t.id,src:"uye",uyeId:t.id,uyeAd:t.ad,uyeTarih:t.olusturma,title:t.baslik,desc:t.aciklama||"",emoji:"🍽️",
     mins:t.sure_dk,time:sureYaz(t.sure_dk,false),serves:t.porsiyon+" kişilik",level:t.zorluk,course:t.tur||undefined,
-    yt:t.baslik+" tarifi",ing,steps,tip:t.ipucu||"",story:t.aciklama||"",img:PUB+t.foto,country:c,order:RECIPES.length};
+    yt:t.baslik+" tarifi",ing,steps,tip:t.ipucu||"",story:t.aciklama||"",img:PUB+t.foto,uyeKucuk:PUB+kucuk(t.foto),country:c,order:RECIPES.length};
   r.en={title:t.baslik,time:sureYaz(t.sure_dk,true),serves:t.porsiyon+(t.porsiyon>1?" servings":" serving"),yt:t.baslik+" recipe",desc:r.desc,ing,steps,tip:r.tip,story:r.story};
   try{r.diet=mdbEnrich({g:ing.map(x=>[x]),s:steps.join("\n"),c:t.tur||""},steps).diet}catch(e){}
   return r;
@@ -106,9 +116,9 @@ function uyeTarif(t){
 function uyeEkle(list){
   const yeni=list.filter(t=>t&&t.id&&!RECIPES.some(r=>r.key==="uy-"+t.id)).map(uyeTarif);
   if(!yeni.length)return;RECIPES.push(...yeni);
-  try{renderChips()}catch(e){}gridYenile();
+  try{renderChips()}catch(e){}gridYenile();bolumYenile();
 }
-function uyeCikar(id){const i=RECIPES.findIndex(r=>r.key==="uy-"+id);if(i>=0){RECIPES.splice(i,1);try{renderChips()}catch(e){}gridYenile()}}
+function uyeCikar(id){const i=RECIPES.findIndex(r=>r.key==="uy-"+id);if(i>=0){RECIPES.splice(i,1);try{renderChips()}catch(e){}gridYenile();bolumYenile()}}
 async function uyeTarifleriYukle(){
   try{uyeEkle(await get("uye_tarifleri?select=id,ad,baslik,aciklama,ulke,tur,sure_dk,porsiyon,zorluk,malzemeler,adimlar,ipucu,foto,olusturma&durum=eq.onayli&order=olusturma.desc&limit=500"))}catch(e){}
   derinBag();
@@ -274,7 +284,7 @@ async function tarifFormu(){
     }catch(err){
       btn.disabled=false;btn.textContent=T("Gönder","Submit");
       h.textContent=/sınır/i.test(err&&err.message||"")?err.message:T("Gönderilemedi. Bağlantını kontrol edip tekrar dene.","Could not send. Check your connection and try again.");return}
-    toast(T("Tarifin gönderildi! İncelendikten sonra yayınlanacak.","Recipe sent! It will be published after review."));
+    toast(T("Tarifin gönderildi! İncelendikten sonra yayınlanacak.","Recipe sent! It will be published after review."));bolumYenile();
     gonderdiklerim();
   };
 }
@@ -401,6 +411,7 @@ async function bekleyenSayisi(o){
 /* ---------- profil düğmeleri ve tarif çağrısı ---------- */
 let profSira=0;
 async function profil(){
+  bolumYenile();
   const box=$$("pmTopluluk");if(!box)return;const sira=++profSira;
   if(!PROFILE){box.innerHTML="";return}
   const ciz=(yon,n)=>{box.innerHTML=`<div class="tp-pbtn"><button class="btn" type="button" id="tpPTarif">📝 ${T("Tarif gönder","Share a recipe")}</button><button class="btn" type="button" id="tpPGonder">📋 ${T("Gönderdiklerim","My submissions")}</button>${yon?`<button class="btn" type="button" id="tpPYon">🛡️ ${T("Yönetim","Moderation")}${n?`<span class="tp-say">${n}</span>`:""}</button>`:""}</div>`;
@@ -409,11 +420,52 @@ async function profil(){
   const o=await oturum();if(sira!==profSira||!o)return;
   if(await yoneticiMi(o)){const n=await bekleyenSayisi(o);if(sira===profSira)ciz(true,n)}
 }
-function cta(){
-  const el=$$("tpCta");if(!el)return;
-  el.innerHTML=`<div class="tp-cta"><div><b>👩‍🍳 ${T("Senin tarifin de burada olsun","Your recipe belongs here too")}</b><span>${T("Sevdiğin bir tarifi fotoğrafıyla gönder; incelendikten sonra adınla yayınlansın.","Share a favourite recipe with a photo; it's published under your name after review.")}</span></div><button class="btn primary" type="button" id="tpCtaBtn">📝 ${T("Tarif gönder","Share a recipe")}</button></div>`;
-  $$("tpCtaBtn").onclick=tarifFormu;
+/* ---------- ana sayfadaki "Üye tarifleri" bölümü ---------- */
+function kartcik(r,alt){
+  const u=r.src==="uye"?r.uyeKucuk:(typeof cardImg==="function"?cardImg(thumbUrl(r)):thumbUrl(r));
+  const p=PUAN.get(r.key);
+  return `<button type="button" class="tp-kc" data-ac="${esc(r.key)}"><span class="tp-kc-img">${u?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:esc(r.emoji||"🍽️")}</span>
+    <span class="tp-kc-t"><b>${esc(L(r,"title"))}</b><small>${esc(alt)}</small>${p?`<span class="tp-y">★ ${sayi(p.o)} <small>(${p.n})</small></span>`:""}</span></button>`;
 }
+let bolumSira=0;
+async function bolum(){
+  const el=$$("tpBolum");if(!el)return;const sira=++bolumSira;
+  const uye=RECIPES.filter(r=>r.src==="uye").sort((a,b)=>String(b.uyeTarih).localeCompare(String(a.uyeTarih))).slice(0,12);
+  const enIyi=[...PUAN.entries()].map(([k,p])=>({r:RECIPES.find(x=>x.key===k),p})).filter(x=>x.r)
+    .sort((a,b)=>(b.p.o*b.p.n+4*3.5)/(b.p.n+3.5)-(a.p.o*a.p.n+4*3.5)/(a.p.n+3.5)||b.p.n-a.p.n).slice(0,10);
+  let h=`<div class="p-head"><h2 id="tpBolumBaslik">👩‍🍳 ${T("Üye tarifleri","Member recipes")}</h2><p>${T("Sevdiğin bir tarifi fotoğrafıyla paylaş; incelendikten sonra adınla yayınlansın, herkes deneyip puanlasın.","Share a recipe you love with a photo; after review it's published under your name for everyone to try and rate.")}</p></div>
+  <ol class="tp-adim">
+    <li><span>📝</span><b>${T("Gönder","Send")}</b><small>${T("Tarifini ve yemeğin fotoğrafını ekle.","Add your recipe and a photo of the dish.")}</small></li>
+    <li><span>🔎</span><b>${T("İncelenir","Review")}</b><small>${T("Site yöneticisi tarifine göz atar.","The site admin checks your recipe.")}</small></li>
+    <li><span>🎉</span><b>${T("Yayınlanır","Published")}</b><small>${T("Adınla yayına girer, herkes puan verebilir.","It goes live under your name and anyone can rate it.")}</small></li>
+  </ol>
+  <div class="tp-sat tp-bolum-sat"><button class="btn primary" type="button" id="tpBolumGonder">📝 ${T("Tarif gönder","Share a recipe")}</button>
+    <details class="tp-kural"><summary>${T("Kurallar","Rules")}</summary><ul>
+      <li>${T("Tarif ve fotoğraf sana ait olmalı; internetten alınan fotoğraf kabul edilmez.","The recipe and photo must be yours; photos taken from the internet are not accepted.")}</li>
+      <li>${T("Fotoğraf gerçekten o yemeği göstermeli.","The photo must actually show the dish.")}</li>
+      <li>${T("Reklam, hakaret, kişisel bilgi ya da yanıltıcı sağlık bilgisi yayınlanmaz.","Ads, insults, personal data or misleading health claims are not published.")}</li>
+      <li>${T("Günde en fazla 5 tarif gönderebilirsin; tarifini istediğin zaman silebilirsin.","You can send up to 5 recipes a day and delete yours at any time.")}</li></ul>
+      <a href="/kosullar.html${EN()?"?lang=en":""}" target="_blank" rel="noopener">${T("Kullanım Koşulları","Terms of Use")}</a></details></div>
+  <div id="tpBenim"></div>
+  <h3 class="tp-alt">🆕 ${T("Son paylaşılan tarifler","Latest member recipes")}</h3>
+  ${uye.length?`<div class="tp-iz">${uye.map(r=>kartcik(r,"👤 "+r.uyeAd)).join("")}</div>`:`<p class="tp-bos">${T("Henüz üye tarifi yok. İlk tarifi sen gönder, burada ilk sen görün!","No member recipes yet. Send the first one and be featured here!")}</p>`}
+  <h3 class="tp-alt">⭐ ${T("En çok puan alanlar","Top rated")}</h3>
+  ${enIyi.length?`<div class="tp-iz">${enIyi.map(x=>kartcik(x.r,FLtxt(x.r))).join("")}</div>`:`<p class="tp-bos">${T("Henüz puan verilmedi. Denediğin tariflere puan ver, en sevilenler burada görünsün.","No ratings yet. Rate recipes you've tried and the favourites will show up here.")}</p>`}`;
+  el.innerHTML=h;
+  $$("tpBolumGonder").onclick=tarifFormu;
+  el.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>openSheet(b.dataset.ac));
+  const o=await oturum();if(sira!==bolumSira||!o)return;
+  const {data}=await o.c.from("uye_tarifleri").select("id,baslik,durum,red_nedeni,olusturma,foto").eq("kullanici_id",o.user.id).order("olusturma",{ascending:false}).limit(3);
+  if(sira!==bolumSira)return;
+  const box=$$("tpBenim");if(!box)return;
+  box.innerHTML=`<h3 class="tp-alt">📋 ${T("Gönderdiklerim","My submissions")}</h3>`+((data&&data.length)?data.map(x=>`<div class="tp-mini"><img src="${esc(PUB+kucuk(x.foto))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(x.baslik)}</b><small>${esc(tarih(x.olusturma))}</small> ${rozet(x.durum)}${x.durum==="red"&&x.red_nedeni?`<small style="display:block">${T("Neden","Reason")}: ${esc(x.red_nedeni)}</small>`:""}</div>${x.durum==="onayli"?`<button class="link-btn" type="button" data-ac="uy-${esc(x.id)}">${T("Aç","Open")}</button>`:""}</div>`).join("")
+    +`<button class="link-btn" type="button" id="tpBenimTum">${T("Tümünü gör ve yorumlarım →","See all, including my reviews →")}</button>`
+    :`<p class="tp-bos">${T("Henüz tarif göndermedin.","You haven't shared a recipe yet.")} <button class="link-btn" type="button" id="tpBenimTum" style="padding:0">${T("Yorumlarım →","My reviews →")}</button></p>`);
+  box.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>openSheet(b.dataset.ac));
+  $$("tpBenimTum").onclick=gonderdiklerim;
+}
+function FLtxt(r){try{return CN(r.country)}catch(e){return""}}
+let bolumT=0;function bolumYenile(){clearTimeout(bolumT);bolumT=setTimeout(()=>{try{bolum()}catch(e){}},80)}
 /* yöneticiye oturum başında bir kez hatırlatma */
 async function yoneticiHatirlat(){
   try{if(sessionStorage.getItem("tp-hatir"))return}catch(e){}
@@ -422,9 +474,9 @@ async function yoneticiHatirlat(){
   if(n)toast(T(`🛡️ ${n} içerik onay bekliyor (Profil → Yönetim)`,`🛡️ ${n} item(s) awaiting approval (Profile → Moderation)`));
 }
 
-window.Topluluk={sheet,yildiz,uyeEtiket,kredi,profil,cta,tarifFormu,gonderdiklerim,yonetim,_PUAN:PUAN};
-function basla(){cta();puanlariYukle();uyeTarifleriYukle();setTimeout(yoneticiHatirlat,4000)}
+window.Topluluk={sheet,yildiz,uyeEtiket,kredi,profil,bolum,tarifFormu,gonderdiklerim,yonetim,_PUAN:PUAN};
+function basla(){bolum();puanlariYukle();uyeTarifleriYukle();setTimeout(yoneticiHatirlat,4000)}
 if(document.readyState==="complete")setTimeout(basla,300);else addEventListener("load",()=>setTimeout(basla,300));
 const eskiDil=window.setLang;
-if(typeof eskiDil==="function"&&!eskiDil._tp){const yeni=function(){const r=eskiDil.apply(this,arguments);try{cta()}catch(e){}return r};yeni._tp=1;window.setLang=yeni}
+if(typeof eskiDil==="function"&&!eskiDil._tp){const yeni=function(){const r=eskiDil.apply(this,arguments);bolumYenile();return r};yeni._tp=1;window.setLang=yeni}
 })();

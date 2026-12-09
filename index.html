@@ -1545,6 +1545,8 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     <div class="p-results" id="pResults" aria-live="polite"></div>
   </section>
 
+  <section class="pantry tp-bolum" id="tpBolum" aria-labelledby="tpBolumBaslik"></section>
+
   <div class="filters">
     <div class="chips" id="chips" role="group" aria-label="Country filter"></div>
     <div class="tools">
@@ -1559,7 +1561,6 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <div id="tpCta"></div>
 
   <section class="mdb" id="mdb" aria-labelledby="mdbTitle">
     <div class="mdb-head">
@@ -3920,7 +3921,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v38";let n=0;const seen=new Set();
+  const SURUM="dm-v39";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
