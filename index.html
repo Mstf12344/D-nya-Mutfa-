@@ -3921,7 +3921,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v39";let n=0;const seen=new Set();
+  const SURUM="dm-v40";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;

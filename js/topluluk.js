@@ -165,14 +165,14 @@ function yorumCiz(r,veri,o,ben,duzenle){
   else if(ben&&!duzenle){
     h+=`<div class="tp-kutu"><div class="tp-ust" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${T("Senin yorumun","Your review")}</b>${yildizlar(ben.puan)}${rozet(ben.durum)}</div>
       ${ben.metin?`<p style="margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(ben.metin)}</p>`:""}
-      ${ben.durum==="bekliyor"?`<p class="tp-not">${T("Yorumun onaylandıktan sonra herkese görünecek.","Your review will be visible to everyone once approved.")}</p>`:ben.durum==="red"?`<p class="tp-not">${T("Bu yorum yayınlanmadı. Düzenleyip yeniden gönderebilirsin.","This review was not published. You can edit and resubmit it.")}</p>`:""}
-      <div class="tp-sat"><button class="btn" type="button" id="tpDuzenle">${T("Düzenle","Edit")}</button><button class="link-btn tp-tehlike" type="button" id="tpSil">${T("Sil","Delete")}</button></div></div>`}
+      ${ben.durum==="red"?`<p class="tp-not">${T("Bu yorum site yöneticisi tarafından kaldırıldı.","This review was removed by the site admin.")}</p>`:""}
+      <div class="tp-sat">${ben.durum!=="red"?`<button class="btn" type="button" id="tpDuzenle">${T("Düzenle","Edit")}</button>`:""}<button class="link-btn tp-tehlike" type="button" id="tpSil">${T("Sil","Delete")}</button></div></div>`}
   else{
     const p=ben?ben.puan:0;
     h+=`<div class="tp-kutu" id="tpFormKutu"><b>${ben?T("Yorumunu düzenle","Edit your review"):T("Puanın","Your rating")}</b>
       <div class="tp-sec" role="radiogroup" aria-label="${esc(T("Puan","Rating"))}">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===p}" data-p="${i}" class="${i<=p?"on":""}" aria-label="${i} ${T("yıldız","stars")}">★</button>`).join("")}</div>
       <textarea id="tpMetin" maxlength="1000" placeholder="${esc(T("Nasıl oldu? Neyi değiştirdin? (isteğe bağlı)","How did it turn out? Any changes? (optional)"))}">${esc(ben?ben.metin:"")}</textarea>
-      <p class="tp-not">${T(`<b>${esc(o.ad)}</b> adıyla yayınlanır. Yorumlar onaydan sonra görünür.`,`Published as <b>${esc(o.ad)}</b>. Reviews appear after approval.`)}</p>
+      <p class="tp-not">${T(`<b>${esc(o.ad)}</b> adıyla hemen yayınlanır.`,`Published right away as <b>${esc(o.ad)}</b>.`)}</p>
       <p class="tp-hata" id="tpHata" role="alert"></p>
       <div class="tp-sat"><button class="btn primary" type="button" id="tpGonder">${T("Gönder","Submit")}</button>${ben?`<button class="link-btn" type="button" id="tpVazgec">${T("Vazgeç","Cancel")}</button>`:""}</div></div>`}
   h+=liste.length?`<ul class="tp-liste">${liste.map(x=>`<li><div class="tp-ust"><b>${esc(x.ad)}</b>${yildizlar(x.puan)}<small>${esc(tarih(x.olusturma))}</small></div>${x.metin?`<p>${esc(x.metin)}</p>`:""}</li>`).join("")}</ul>`:"";
@@ -197,8 +197,8 @@ function yorumCiz(r,veri,o,ben,duzenle){
     const res=ben?await o2.c.from("yorumlar").update(kayit).eq("id",ben.id):await o2.c.from("yorumlar").insert({...kayit,tarif:r.key});
     btn.disabled=false;
     if(res.error){hata.textContent=/sınır/i.test(res.error.message)?res.error.message:T("Gönderilemedi. Bağlantını kontrol edip tekrar dene.","Could not send. Check your connection and try again.");return}
-    toast(T("Teşekkürler! Yorumun onaydan sonra görünecek.","Thanks! Your review will appear after approval."));
-    YORUM.delete(r.key);sheet(r);
+    toast(T("Teşekkürler! Yorumun yayında.","Thanks! Your review is live."));
+    YORUM.delete(r.key);puanlariYukle();sheet(r);
   };
 }
 function rozet(d){return `<span class="tp-rozet ${d}">${d==="onayli"?T("Yayında","Published"):d==="red"?T("Yayınlanmadı","Not published"):T("Onay bekliyor","Awaiting approval")}</span>`}
@@ -338,13 +338,13 @@ async function yonetim(sekme){
   const o=await oturum();if(!o||!(await yoneticiMi(o))){toast(T("Bu bölüm yalnız yönetici içindir","This area is for admins only"));return}
   const m=pencere(T("🛡️ Yönetim","🛡️ Moderation"),`<div class="tp-sekme" role="group">
     <button type="button" data-s="tarif" aria-pressed="${ySekme==="tarif"}">${T("Bekleyen tarifler","Pending recipes")} <span id="ysT"></span></button>
-    <button type="button" data-s="yorum" aria-pressed="${ySekme==="yorum"}">${T("Bekleyen yorumlar","Pending reviews")} <span id="ysY"></span></button>
-    <button type="button" data-s="yayin" aria-pressed="${ySekme==="yayin"}">${T("Yayındakiler","Published")}</button></div><div id="ysIc"><p class="tp-bos">${T("Yükleniyor…","Loading…")}</p></div>`);
+    <button type="button" data-s="yayin" aria-pressed="${ySekme==="yayin"}">${T("Yayındakiler ve yorumlar","Published & reviews")}</button></div><div id="ysIc"><p class="tp-bos">${T("Yükleniyor…","Loading…")}</p></div>`);
   m.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>yonetim(b.dataset.s));
   const c=o.c;
-  const [bt,by]=await Promise.all([c.from("uye_tarifleri").select("id",{count:"exact",head:true}).eq("durum","bekliyor"),c.from("yorumlar").select("id",{count:"exact",head:true}).eq("durum","bekliyor")]);
+  if(ySekme==="yorum")ySekme="yayin";
+  const bt=await c.from("uye_tarifleri").select("id",{count:"exact",head:true}).eq("durum","bekliyor");
   if(m.hidden)return;
-  $$("ysT").textContent=`(${bt.count||0})`;$$("ysY").textContent=`(${by.count||0})`;bekleyenSay=(bt.count||0)+(by.count||0);
+  $$("ysT").textContent=`(${bt.count||0})`;bekleyenSay=bt.count||0;
   const ic=$$("ysIc");
   if(ySekme==="tarif"){
     const {data,error}=await c.from("uye_tarifleri").select("*").eq("durum","bekliyor").order("olusturma").limit(30);
@@ -389,22 +389,21 @@ async function yonetim(sekme){
       li.querySelector("[data-onay]").onclick=e=>set("onayli",e);li.querySelector("[data-red]").onclick=e=>set("red",e)});
   }else{
     const [t,y]=await Promise.all([c.from("uye_tarifleri").select("id,baslik,ad,foto,olusturma").eq("durum","onayli").order("olusturma",{ascending:false}).limit(40),
-      c.from("yorumlar").select("id,tarif,ad,puan,metin,olusturma").eq("durum","onayli").order("olusturma",{ascending:false}).limit(40)]);
+      c.from("yorumlar").select("id,tarif,ad,puan,metin,olusturma").eq("durum","onayli").order("olusturma",{ascending:false}).limit(60)]);
     const tl=t.data||[],yl=y.data||[];
     ic.innerHTML=`<h3 class="pp-h">${T("Üye tarifleri","Member recipes")} (${tl.length})</h3>`+(tl.length?tl.map(x=>`<div class="tp-mini" data-t="${esc(x.id)}" data-foto="${esc(x.foto)}"><img src="${esc(PUB+kucuk(x.foto))}" alt="" loading="lazy"><div><b>${esc(x.baslik)}</b><small>👤 ${esc(x.ad)} · ${esc(tarih(x.olusturma))}</small></div><button class="link-btn tp-tehlike" type="button" data-kaldir>${T("Kaldır","Remove")}</button></div>`).join(""):`<p class="tp-bos">—</p>`)
-      +`<h3 class="pp-h">${T("Yorumlar","Reviews")} (${yl.length})</h3>`+(yl.length?yl.map(x=>{const r=RECIPES.find(z=>z.key===x.tarif);return `<div class="tp-mini" data-y="${esc(x.id)}" data-tarif="${esc(x.tarif)}"><div><b>${esc(x.ad)} · ${esc(r?L(r,"title"):x.tarif)}</b>${yildizlar(x.puan)}${x.metin?`<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.metin)}</small>`:""}</div><button class="link-btn tp-tehlike" type="button" data-kaldir>${T("Kaldır","Remove")}</button></div>`}).join(""):`<p class="tp-bos">—</p>`);
+      +`<h3 class="pp-h">${T("Son yorumlar","Latest reviews")} (${yl.length})</h3><p class="tp-not" style="margin-top:-4px">${T("Yorumlar onaysız yayınlanır; uygunsuz olanı buradan kaldırabilirsin.","Reviews go live without approval; remove inappropriate ones here.")}</p>`+(yl.length?yl.map(x=>{const r=RECIPES.find(z=>z.key===x.tarif);return `<div class="tp-mini" data-y="${esc(x.id)}" data-tarif="${esc(x.tarif)}"><div><b>${esc(x.ad)} · ${esc(r?L(r,"title"):x.tarif)}</b>${yildizlar(x.puan)}${x.metin?`<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.metin)}</small>`:""}</div><button class="link-btn tp-tehlike" type="button" data-kaldir>${T("Kaldır","Remove")}</button></div>`}).join(""):`<p class="tp-bos">—</p>`);
     ic.querySelectorAll("[data-kaldir]").forEach(b=>b.onclick=async()=>{
       if(b.dataset.emin!=="1"){b.dataset.emin="1";b.textContent=T("Emin misin?","Sure?");return}
       b.disabled=true;const row=b.closest(".tp-mini");
       if(row.dataset.t){const {error}=await c.from("uye_tarifleri").delete().eq("id",row.dataset.t);if(error){toast(error.message);b.disabled=false;return}
         c.storage.from(BUCKET).remove([row.dataset.foto,kucuk(row.dataset.foto)]).catch(()=>{});uyeCikar(row.dataset.t)}
-      else{const {error}=await c.from("yorumlar").delete().eq("id",row.dataset.y);if(error){toast(error.message);b.disabled=false;return}YORUM.delete(row.dataset.tarif);puanlariYukle()}
+      else{const {error}=await c.from("yorumlar").update({durum:"red"}).eq("id",row.dataset.y);if(error){toast(error.message);b.disabled=false;return}YORUM.delete(row.dataset.tarif);puanlariYukle()}
       toast(T("Kaldırıldı","Removed"));yonetim()});
   }
 }
 async function bekleyenSayisi(o){
-  try{const [a,b]=await Promise.all([o.c.from("uye_tarifleri").select("id",{count:"exact",head:true}).eq("durum","bekliyor"),o.c.from("yorumlar").select("id",{count:"exact",head:true}).eq("durum","bekliyor")]);
-    bekleyenSay=(a.count||0)+(b.count||0)}catch(e){}
+  try{const a=await o.c.from("uye_tarifleri").select("id",{count:"exact",head:true}).eq("durum","bekliyor");bekleyenSay=a.count||0}catch(e){}
   return bekleyenSay;
 }
 
@@ -471,7 +470,7 @@ async function yoneticiHatirlat(){
   try{if(sessionStorage.getItem("tp-hatir"))return}catch(e){}
   const o=await oturum();if(!o||!(await yoneticiMi(o)))return;
   const n=await bekleyenSayisi(o);try{sessionStorage.setItem("tp-hatir","1")}catch(e){}
-  if(n)toast(T(`🛡️ ${n} içerik onay bekliyor (Profil → Yönetim)`,`🛡️ ${n} item(s) awaiting approval (Profile → Moderation)`));
+  if(n)toast(T(`🛡️ ${n} tarif onay bekliyor (Profil → Yönetim)`,`🛡️ ${n} recipe(s) awaiting approval (Profile → Moderation)`));
 }
 
 window.Topluluk={sheet,yildiz,uyeEtiket,kredi,profil,bolum,tarifFormu,gonderdiklerim,yonetim,_PUAN:PUAN};

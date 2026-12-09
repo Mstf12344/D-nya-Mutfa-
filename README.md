@@ -58,6 +58,6 @@ Sitede oluşan JavaScript hataları anonim olarak Supabase'deki `hata_kayitlari`
 
 ## Yorumlar, puanlar ve üye tarifleri
 
-- Veritabanı: `supabase/migrations/004_yorum_ve_uye_tarifleri.sql` (`yorumlar`, `uye_tarifleri`, `tarif_puanlari` görünümü, `tarif-fotolari` deposu, `yoneticiler`). Güvenlik kuralları (RLS) veritabanındadır: üyeler yalnız kendi içeriğini görür/düzenler, onay durumunu değiştiremez; onaylı içerik herkese açıktır. Günlük sınır: 20 yorum, 5 tarif.
+- Veritabanı: `supabase/migrations/004_yorum_ve_uye_tarifleri.sql` (`yorumlar`, `uye_tarifleri`, `tarif_puanlari` görünümü, `tarif-fotolari` deposu, `yoneticiler`). Güvenlik kuralları (RLS) veritabanındadır: üyeler yalnız kendi içeriğini görür/düzenler, onay durumunu değiştiremez; onaylı içerik herkese açıktır. Yorumlar onaysız hemen yayınlanır (`005_yorumlar_onaysiz.sql`); yöneticinin kaldırdığı yorum düzenlenerek geri açılamaz. Tarifler yönetici onayı bekler. Günlük sınır: 20 yorum, 5 tarif.
 - Site kodu: `js/topluluk.js`. Tarif sayfasında puan özeti ve yorumlar, kartlarda yıldız, ızgara altında "Tarif gönder", profilde "Gönderdiklerim" ve yöneticiye "Yönetim" paneli.
 - Yönetici eklemek için Supabase SQL ekranında: `insert into public.yoneticiler(kullanici_id) values ('<auth.users id>');`
