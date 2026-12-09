@@ -528,6 +528,9 @@ select{height:38px;border-radius:999px;border:1px solid var(--line);background:v
 .gate-back[hidden]{display:none}
 .gate-open-btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;flex:none}
 .gate-open-btn:hover{border-color:var(--muted)}
+.gate-open-btn.tp-hbtn{width:auto!important;padding:0 14px!important;background:var(--accent,#A61B29);border-color:var(--accent,#A61B29);color:var(--on-accent,#fff)}
+.gate-open-btn.tp-hbtn:hover{filter:brightness(1.08)}
+@media (max-width:640px){.gate-open-btn.tp-hbtn{display:none}}
 @media (max-width:900px){#gateBtnLbl{display:none}.gate-open-btn{width:42px;padding:0;justify-content:center}}
 @media (max-width:640px){.gate-open-btn{width:38px;height:38px}}
 .gate-lang{height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
@@ -1486,6 +1489,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
       <div class="q-sug" id="qSug" role="listbox" hidden></div>
       <span class="kbd">/</span>
     </label>
+    <button class="gate-open-btn tp-hbtn" id="tarifEkleBtn" type="button"><span aria-hidden="true">📝</span><span id="tarifEkleLbl">Add recipe</span></button>
     <button class="gate-open-btn" id="gateBtn"><span aria-hidden="true">🔑</span><span id="gateBtnLbl">Sign-in screen</span></button>
     <button class="icon-btn user-btn" id="userBtn"></button>
     <button class="icon-btn" id="favToggle" aria-pressed="false" title="My favourites" aria-label="Show favourites only">
@@ -3740,6 +3744,7 @@ function signIn(name,remember){
   loadProfileData();closeGate();toast(gt("hello",name));
 }
 function updateUserBtn(){document.body.classList.toggle("is-guest",!PROFILE);setTimeout(()=>{if(typeof mnavUpdate==="function")mnavUpdate()},0);
+  if($("tarifEkleLbl")){$("tarifEkleLbl").textContent=LANG==="en"?"Add recipe":"Tarif ekle";$("tarifEkleBtn").title=LANG==="en"?"Share your recipe":"Tarifini paylaş"}
   if($("gateBtnLbl")){$("gateBtnLbl").textContent=gt("gateBtn");$("gateBtn").title=gt("gateBtn");$("gateBtn").setAttribute("aria-label",gt("gateBtn"))}
   const b=$("userBtn");if(!b)return;const n=PROFILE||gt("guestName");
   b.innerHTML=`<span class="g-av">${esc((PROFILE&&typeof avatarOf==="function"&&avatarOf(PROFILE))||n[0].toLocaleUpperCase("tr"))}</span>`;b.title=n;b.setAttribute("aria-label",n);
@@ -3922,7 +3927,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v42";let n=0;const seen=new Set();
+  const SURUM="dm-v43";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4172,6 +4177,7 @@ function openPassView(){
 /* Misafir bir şey kaydetmeye çalışınca hesap ister */
 function askAccount(kind){const msg=(GT[LANG].needAcc||{})[kind]||"";toast("🔐 "+msg);openAuth({back:true,msg:"🔐 "+msg})}
 $("gateBtn").onclick=()=>openGate(true);
+$("tarifEkleBtn").onclick=()=>{if(window.Topluluk)Topluluk.tarifFormu();else{const b=$("tpBolum");if(b)b.scrollIntoView({behavior:"smooth"})}};
 $("gateBack").onclick=()=>closeGate();
 $("gTabIn").onclick=()=>{gateMode="in";$("gErr").textContent="";renderGate()};
 $("gTabNew").onclick=()=>{gateMode="new";gatePicked=null;$("gErr").textContent="";renderGate();$("gName").focus()};
@@ -6959,12 +6965,12 @@ var TXT={
       ph:"Tarif, mutfak veya komut ara…",acts:"Eylemler",secs:"Bölümler",cuisines:"Mutfaklar",recipes:"Tarifler",none:"Sonuç yok",
       pantry:"Mutfağımda ne var?",wheel:"Yemek çarkı",fav:"Favorilerim",voice:"Şefin sesi",theme:"Temayı değiştir",acct:"Hesap / giriş",
       top:"Başa dön",toCuis:"Mutfaklara git",toRec:"Tariflere git",hintNav:"gezin",hintOpen:"aç",hintClose:"kapat",menu:"Menü",
-      rTop:"Başlangıç",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar sana dönsün"},
+      rTop:"Başlangıç",rUye:"Üye tarifleri",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar sana dönsün"},
   en:{cuis:"Cuisines",cuisSub:"Browse like an atlas: touch a country, get its recipes.",find:"Find a cuisine…",all:"Show all cuisines",less:"Show fewer",
       ph:"Search recipes, cuisines or commands…",acts:"Actions",secs:"Sections",cuisines:"Cuisines",recipes:"Recipes",none:"No results",
       pantry:"What's in my kitchen?",wheel:"Food wheel",fav:"My favourites",voice:"Chef's voice",theme:"Switch theme",acct:"Account / sign in",
       top:"Back to top",toCuis:"Go to cuisines",toRec:"Go to recipes",hintNav:"navigate",hintOpen:"open",hintClose:"close",menu:"Menu",
-      rTop:"Start",rCuis:"Cuisines",rPan:"Pantry",rRec:"Recipes",cap:"Move the pointer, the dishes turn"}
+      rTop:"Start",rUye:"Member recipes",rCuis:"Cuisines",rPan:"Pantry",rRec:"Recipes",cap:"Move the pointer, the dishes turn"}
 };
 function T(k){return TXT[lang()][k]}
 
@@ -7166,7 +7172,7 @@ function details(){
   addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(prog)},{passive:true});prog();
 }
 function rail(){
-  var items=[["rTop",".hero"],["rCuis","#cuisines"],["rPan","#pantry"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
+  var items=[["rTop",".hero"],["rUye","#tpBolum"],["rPan","#pantry"],["rCuis","#cuisines"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
   items.forEach(function(it){var a=D.createElement("a");a.href="#";a.innerHTML="<span>"+T(it[0])+"</span>";a.onclick=function(e){e.preventDefault();var el=D.querySelector(it[1]);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:RM?"auto":"smooth"})};a.dataset.sel=it[1];nav.appendChild(a)});
   D.body.appendChild(nav);
   function spy(){var cur=0;items.forEach(function(it,i){var el=D.querySelector(it[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=i});nav.querySelectorAll("a").forEach(function(a,i){a.classList.toggle("on",i===cur)})}
