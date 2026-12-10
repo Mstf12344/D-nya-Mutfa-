@@ -17,6 +17,7 @@ LOCAL = "http://localhost:8777/index.html"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "tarif")
 TODAY = datetime.date.today().isoformat()
+OLD_DATE, OLD_HTML, OLD_LASTMOD, SAME = {}, {}, {}, set()
 
 DUMP = r"""
 () => {
@@ -108,7 +109,7 @@ def page(rec, slug):
 
     # JSON-LD (Google tarif kartı)
     ld = {"@context": "https://schema.org", "@type": "Recipe", "name": title, "description": desc, "inLanguage": lang,
-          "url": url, "datePublished": TODAY, "recipeCuisine": country,
+          "url": url, "datePublished": OLD_DATE.get(slug, TODAY), "recipeCuisine": country,
           "recipeIngredient": [x for x in ing if not str(x).startswith("§")],
           "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": re.sub(r"<[^>]+>", "", str(s))} for i, s in enumerate(steps)],
           "author": ({"@type": "Organization", "name": "Dünya Mutfağı", "url": SITE + "/"} if tr else
@@ -220,6 +221,22 @@ def main():
         recs = pg.evaluate(DUMP)
         b.close()
 
+    # yayın tarihi ve sitemap lastmod'u koru: yeniden üretim değişmeyen sayfaların tarihini bugüne çekmesin
+    import re as _re
+    if os.path.isdir(OUT):
+        for fn in os.listdir(OUT):
+            if fn.endswith(".html") and fn != "index.html":
+                with open(os.path.join(OUT, fn), encoding="utf-8") as f:
+                    old = f.read()
+                OLD_HTML[fn[:-5]] = old
+                m = _re.search(r'"datePublished": "(\d{4}-\d{2}-\d{2})"', old)
+                if m:
+                    OLD_DATE[fn[:-5]] = m.group(1)
+    smp = os.path.join(ROOT, "sitemap.xml")
+    if os.path.exists(smp):
+        with open(smp, encoding="utf-8") as f:
+            for loc, lm in _re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", f.read()):
+                OLD_LASTMOD[html.unescape(loc)] = lm
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -228,8 +245,11 @@ def main():
         base = slugify(r["title"])
         slug = base if base not in used else f"{base}-{r['key']}"
         used.add(slug)
+        txt = page(r, slug)
+        if OLD_HTML.get(slug) == txt:
+            SAME.add(f"{SITE}/tarif/{slug}.html")
         with open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8") as f:
-            f.write(page(r, slug))
+            f.write(txt)
         rows.append((r, slug))
 
     # tüm tarifler dizini (ülkelere göre)
@@ -255,7 +275,7 @@ def main():
     urls = [f"{SITE}/", f"{SITE}/tarif/"] + [f"{SITE}/tarif/{s}.html" for _, s in rows] + \
            [f"{SITE}/{x}.html" for x in ("kvkk", "gizlilik", "kosullar", "acik-riza")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-         "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+         "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{OLD_LASTMOD.get(u, TODAY) if (u in SAME or not u.endswith('.html') or '/tarif/' not in u) and u in OLD_LASTMOD else TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sm)
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:

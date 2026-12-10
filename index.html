@@ -3927,7 +3927,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v44";let n=0;const seen=new Set();
+  const SURUM="dm-v45";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4732,6 +4732,8 @@ const ChefAI=(()=>{
         [raw.replace(/[()]/g," ").replace(/\s+/g," ").trim(),main].forEach(p=>{if(p&&p.length>=3)ph.add(p)});
         {const mw=main.split(/\s+/);if(mw.length>=3){const two=mw.slice(0,2).join(" ");if(two.length>=8)ph.add(two)}}
         main.split(/\s+/).filter(w=>w.length>=5&&!GENERIC.has(w)).forEach(w=>ws.add(w));
+        /* parantez içindeki yöresel ad da tarifin adıdır (ör. "Patlıcan Kebabı (Balcan Kebabı)") – yalnız Türkçe başlıkta */
+        if(inner&&title===r.title&&/[a-z]/.test(inner)&&inner.trim().split(/\s+/).length>=2&&inner.length>=8)ph.add(inner.replace(/\s+/g," ").trim());
       }
       full.push([r,[...ph],[...ws]]);
       ws.forEach(w=>df.set(w,(df.get(w)||0)+1));
