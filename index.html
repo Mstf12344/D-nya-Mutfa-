@@ -1321,6 +1321,27 @@ footer{border-top:1px solid var(--ink);font-size:12.5px;line-height:1.7;padding:
 .flags{display:grid!important;grid-template-columns:repeat(5,46px);gap:6px!important;justify-content:end}
 .search{max-width:440px}
 .search input{padding-right:74px}
+/* Ana sayfadaki büyük arama bölümü */
+.bigsearch{margin:6px auto 26px;padding:28px 28px 22px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.bigsearch h2{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);margin:0 0 6px;letter-spacing:-.01em}
+.bigsearch>p{margin:0 0 16px;color:var(--muted);font-size:16px}
+.bs-form{position:relative;display:flex;gap:10px;align-items:center}
+.bs-form svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--muted);pointer-events:none}
+.bs-form input{flex:1;min-width:0;height:68px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;padding:0 18px 0 60px}
+.bs-form input:focus{outline:none;border-color:var(--accent,#A61B29);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#A61B29) 18%,transparent)}
+.bs-form .btn{width:auto;flex:0 0 auto;height:68px;padding:0 30px;font-size:18px;border-radius:16px}
+.bs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.bs-chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.bs-chips button:hover{border-color:var(--muted)}
+.bs-res:empty{display:none}.bs-res{margin-top:16px}
+.bs-res .bs-n{font-size:15px;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.bs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.bs-item{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.bs-item:hover{border-color:var(--muted)}
+.bs-item .bs-img{width:64px;height:52px;border-radius:10px;overflow:hidden;flex:0 0 auto;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:26px}
+.bs-item .bs-img img{width:100%;height:100%;object-fit:cover}
+.bs-item b{display:block;font-size:15px;line-height:1.3}.bs-item small{color:var(--muted);font-size:13px}
+@media (max-width:640px){.bigsearch{padding:20px 16px 16px;border-radius:18px}.bs-form input{height:58px;font-size:17px;padding-left:50px}.bs-form svg{left:16px;width:22px;height:22px}.bs-form .btn{height:58px;padding:0 18px;font-size:16px}.bs-list{grid-template-columns:1fr}}
 /* Büyük arama kutusu; üst menüdeki "Giriş ekranı" düğmesi kaldırıldı (giriş Profil'den) */
 .bar #gateBtn{display:none!important}
 .bar .wrap{flex-wrap:wrap;height:auto;min-height:66px;row-gap:10px;padding-top:8px;padding-bottom:12px}
@@ -1532,6 +1553,19 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
       </div>
       <i class="hb-c hb-c1" aria-hidden="true"></i><i class="hb-c hb-c2" aria-hidden="true"></i><i class="hb-c hb-c3" aria-hidden="true"></i><i class="hb-c hb-c4" aria-hidden="true"></i>
     </div>
+  </section>
+
+  <section class="bigsearch" id="bigSearch" aria-labelledby="bsTitle">
+    <h2 id="bsTitle">🔍 Ne pişirmek istersin?</h2>
+    <p id="bsSub">Yemek adı, malzeme ya da ülke yaz; 2000'den fazla tarif arasından hemen bulalım.</p>
+    <form class="bs-form" id="bsForm" role="search">
+      <label class="sr" for="bsQ" id="bsLbl">Tarif ara</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="bsQ" type="search" autocomplete="off" placeholder="ör. mercimek çorbası, tavuk, patlıcan…">
+      <button class="btn primary" type="submit" id="bsBtn">Ara</button>
+    </form>
+    <div class="bs-chips" id="bsChips"></div>
+    <div class="bs-res" id="bsRes" aria-live="polite"></div>
   </section>
 
   <section class="legends" id="legends" hidden>
@@ -2470,7 +2504,7 @@ function applyStatic(){
   att("#cook","aria-label","cookMode");att("#closeCook","aria-label","exitCook");txt("#prevStep","prev");
 }
 function langPill(){const b=$("langBtn");if(!b)return;b.innerHTML=`<span class="lp"><b class="${LANG==="tr"?"on":""}">TR</b><b class="${LANG==="en"?"on":""}">EN</b></span>`;b.title=LANG==="tr"?"Switch to English":"Türkçeye geç";b.setAttribute("aria-label",b.title)}
-function setLang(l){l=l==="tr"?"tr":"en";LANG=l;store.set("bm-lang",l);applyStatic();if(typeof mdbStatic==="function")mdbStatic();if(typeof whStatic==="function"){whStatic();if(!$("whModal").hidden&&!WH.spinning){whFilters();WH.stage==="dish"&&WH.country?whDishStage(WH.country):whCountryStage()}}if(typeof voiceStatic==="function")voiceStatic();if(typeof mnavUpdate==="function")mnavUpdate();if(typeof aiStatic==="function"){aiStatic();if(!$("aiPanel").hidden){aiRender();aiRenderSugs()}}renderHero();renderChips();refresh();if(typeof updateUserBtn==="function")updateUserBtn();toast(t("langSet"))}
+function setLang(l){l=l==="tr"?"tr":"en";LANG=l;store.set("bm-lang",l);applyStatic();if(typeof bsTexts==="function"&&document.getElementById("bsQ"))bsTexts();if(typeof mdbStatic==="function")mdbStatic();if(typeof whStatic==="function"){whStatic();if(!$("whModal").hidden&&!WH.spinning){whFilters();WH.stage==="dish"&&WH.country?whDishStage(WH.country):whCountryStage()}}if(typeof voiceStatic==="function")voiceStatic();if(typeof mnavUpdate==="function")mnavUpdate();if(typeof aiStatic==="function"){aiStatic();if(!$("aiPanel").hidden){aiRender();aiRenderSugs()}}renderHero();renderChips();refresh();if(typeof updateUserBtn==="function")updateUserBtn();toast(t("langSet"))}
 
 /* ---- Türkiye: 10 yeni tarif ---- */
 PANTRY.push(
@@ -3936,7 +3970,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v46";let n=0;const seen=new Set();
+  const SURUM="dm-v47";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6726,7 +6760,36 @@ $("favToggle").addEventListener("click",()=>setTimeout(mnavUpdate,0));
 /* ---------- wiring ---------- */
 $("langBtn").onclick=()=>setLang(LANG==="en"?"tr":"en");
 $("legendToggle").onclick=()=>{state.legendOnly=!state.legendOnly;$("legendToggle").setAttribute("aria-pressed",state.legendOnly);renderGrid()};
-$("q").oninput=e=>{state.q=e.target.value;renderGrid()};
+$("q").oninput=e=>{state.q=e.target.value;renderGrid();if($("bsQ")&&document.activeElement!==$("bsQ")){$("bsQ").value=e.target.value;bsShow()}};
+/* ---------- Ana sayfadaki büyük arama bölümü ---------- */
+function bsTexts(){const en=LANG==="en";
+  $("bsTitle").textContent=en?"🔍 What do you want to cook?":"🔍 Ne pişirmek istersin?";
+  $("bsSub").textContent=en?"Type a dish, an ingredient or a country and we'll find it among 2,000+ recipes.":"Yemek adı, malzeme ya da ülke yaz; 2000'den fazla tarif arasından hemen bulalım.";
+  $("bsQ").placeholder=en?"e.g. lentil soup, chicken, aubergine…":"ör. mercimek çorbası, tavuk, patlıcan…";
+  $("bsLbl").textContent=en?"Search recipes":"Tarif ara";$("bsBtn").textContent=en?"Search":"Ara";
+  const chips=en?["chicken","aubergine","soup","pasta","dessert","vegan","Italy","Japan"]:["tavuk","patlıcan","çorba","makarna","tatlı","vegan","İtalya","Japonya"];
+  $("bsChips").innerHTML=chips.map(c=>`<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join("");
+  $("bsChips").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("bsQ").value=b.dataset.q;bsRun(true)});
+  bsShow();
+}
+let bsT=0;
+function bsRun(go){
+  const v=$("bsQ").value;$("q").value=v;state.q=v;state.country="all";
+  try{renderChips()}catch(e){}renderGrid();bsShow();
+  if(go&&v.trim()){const n=$("bsRes");if(n)n.scrollIntoView({behavior:"smooth",block:"nearest"})}
+}
+function bsShow(){
+  const box=$("bsRes");if(!box)return;const v=($("bsQ").value||"").trim(),en=LANG==="en";
+  if(!v){box.innerHTML="";return}
+  const list=filtered(),top=list.slice(0,8);
+  box.innerHTML=`<p class="bs-n"><span>${list.length?(en?`${list.length} recipes found`:`${list.length} tarif bulundu`):(en?"No recipe found. Try another word.":"Tarif bulunamadı. Başka bir kelime dene.")}</span>${list.length>top.length?`<button class="link-btn" type="button" id="bsAll">${en?"See all results ↓":"Tüm sonuçları gör ↓"}</button>`:""}</p>`+
+    (top.length?`<div class="bs-list">${top.map(r=>{const u=thumbUrl(r);return `<button type="button" class="bs-item" data-k="${esc(r.key)}"><span class="bs-img">${u?`<img src="${esc(typeof cardImg==="function"?cardImg(u):u)}" alt="" loading="lazy" decoding="async">`:esc(r.emoji||"🍽️")}</span><span><b>${esc(L(r,"title"))}</b><small>${esc(CN(r.country))} · ${esc(L(r,"time")||"")}</small></span></button>`}).join("")}</div>`:"");
+  box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>openSheet(b.dataset.k));
+  const all=$("bsAll");if(all)all.onclick=()=>{const c=$("count");if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-140,behavior:"smooth"})};
+}
+$("bsQ").addEventListener("input",()=>{clearTimeout(bsT);bsT=setTimeout(()=>bsRun(false),220)});
+$("bsForm").onsubmit=e=>{e.preventDefault();clearTimeout(bsT);bsRun(true);$("bsQ").blur()};
+bsTexts();
 $("level").onchange=e=>{state.level=e.target.value;renderGrid()};
 $("sort").onchange=e=>{state.sort=e.target.value;renderGrid()};
 $("favToggle").onclick=()=>{if(!PROFILE&&!state.onlyFav){askAccount("favList");return}state.onlyFav=!state.onlyFav;$("favToggle").setAttribute("aria-pressed",state.onlyFav);renderGrid()};
