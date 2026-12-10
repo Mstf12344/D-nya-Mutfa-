@@ -3927,7 +3927,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v43";let n=0;const seen=new Set();
+  const SURUM="dm-v44";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -3936,6 +3936,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
       headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
       body:JSON.stringify({mesaj:msg,kaynak:cut((src||"").replace(location.origin,""),300),satir:Number(line)||null,sayfa:cut(location.pathname,300),tarayici:cut(navigator.userAgent,300),surum:SURUM})}).catch(()=>{})}catch(e){}
   }
+  window.dmHata=(m,src)=>send(m,src||"",0);
   addEventListener("error",e=>{if(e&&e.target&&e.target!==window)return;send(e.message,e.filename,e.lineno)});
   addEventListener("unhandledrejection",e=>{const r=e&&e.reason;send("Promise: "+(r&&(r.message||r)),r&&r.stack&&String(r.stack).split("\n")[1],0)});
 })();const SUPA_GOOGLE=true;    // giriş ekranında "Google ile giriş yap" düğmesi
@@ -6410,13 +6411,17 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const VT={
  tr:{mic:"Sesle sor",vc:"Sesli sohbet",vcOn:"🎙️ Sesli sohbet açık. Konuş, seni dinliyorum! Kapatmak için \"sohbeti kapat\" de.",vcOff:"Sesli sohbet kapandı",
   listening:"Dinliyorum…",speaking:"Şef konuşuyor…",noSR:"Bu tarayıcı sesli girişi desteklemiyor. Chrome, Edge veya Safari'yi deneyin.",
-  denied:"Mikrofon izni verilmedi. Tarayıcının adres çubuğundaki kilit simgesinden mikrofona izin verin.",network:"Ses tanıma için internet bağlantısı gerekiyor.",noMic:"Mikrofon bulunamadı."},
+  denied:"Mikrofon izni verilmedi. Tarayıcının adres çubuğundaki kilit simgesinden mikrofona izin verin.",network:"Ses tanıma için internet bağlantısı gerekiyor.",noMic:"Mikrofon bulunamadı.",
+  noSpeech:"Seni duyamadım. Mikrofon simgesine dokunduktan sonra hemen konuş; mikrofonun açık ve doğru seçili olduğundan emin ol.",noAudio:"Mikrofondan ses gelmiyor. Bilgisayarda doğru mikrofonun seçili olduğunu ve sessize alınmadığını kontrol et.",
+  failed:"Ses tanıma başlatılamadı. Sayfayı yenileyip tekrar dene; olmazsa Chrome ya da Edge kullan."},
  en:{mic:"Ask by voice",vc:"Voice chat",vcOn:"🎙️ Voice chat is on. Talk, I'm listening! Say \"close chat\" to stop.",vcOff:"Voice chat off",
   listening:"Listening…",speaking:"The Chef is speaking…",noSR:"This browser doesn't support voice input. Try Chrome, Edge or Safari.",
-  denied:"Microphone permission was denied. Allow it from the lock icon in the address bar.",network:"Voice recognition needs an internet connection.",noMic:"No microphone found."}
+  denied:"Microphone permission was denied. Allow it from the lock icon in the address bar.",network:"Voice recognition needs an internet connection.",noMic:"No microphone found.",
+  noSpeech:"I couldn't hear you. Start speaking right after tapping the mic, and check your microphone is on and selected.",noAudio:"No sound is coming from the microphone. Check the right microphone is selected and not muted.",
+  failed:"Voice recognition couldn't start. Reload the page and try again, or use Chrome or Edge."}
 };
 const vt=k=>VT[LANG][k];
-let rec=null,listening=false,voiceChat=false,speakNext=false,srFinal="",srFatal=false,noSpeechTries=0;
+let rec=null,listening=false,voiceChat=false,speakNext=false,srFinal="",srFatal=false,noSpeechTries=0,srHeard=false,srAudio=false,srCode="";
 
 function plainForSpeech(md){
   return String(md||"")
@@ -6452,8 +6457,10 @@ function startListen(){
   if(!SR){toast(vt("noSR"));voiceChat=false;setVoiceState();return}
   if(listening||aiBusy)return;
   try{speechSynthesis.cancel()}catch(e){}
-  srFinal="";srFatal=false;
-  rec=new SR();rec.lang=chefLang();rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  srFinal="";srFatal=false;srHeard=false;srAudio=false;srCode="";
+  /* tanıma dili sitenin dilidir; Şef'in konuşma sesi başka dilde seçilmiş olsa da kullanıcı sitenin dilinde konuşur */
+  rec=new SR();rec.lang=LANG==="en"?"en-US":"tr-TR";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onaudiostart=()=>{srAudio=true};rec.onspeechstart=()=>{srHeard=true};
   rec.onresult=e=>{
     let fin="",inter="";
     for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else inter+=t}
@@ -6462,7 +6469,8 @@ function startListen(){
     $("aiInput").value=(srFinal+" "+inter).trim();aiGrow();
   };
   rec.onerror=e=>{
-    const code=e&&e.error;
+    const code=e&&e.error;srCode=code||"";
+    if(code&&code!=="aborted"&&code!=="no-speech"&&window.dmHata)window.dmHata("Ses tanıma: "+code,"sef-ses");
     if(code==="not-allowed"||code==="service-not-allowed"){srFatal=true;showMicHelp(micBlockReason()||(window.top!==window.self?"frame":"denied"))}
     else if(code==="network"){srFatal=true;toast(vt("network"))}
     else if(code==="audio-capture"){srFatal=true;toast(vt("noMic"))}
@@ -6477,8 +6485,10 @@ function startListen(){
       speakNext=true;aiAsk(said);
     }else if(voiceChat&&!srFatal&&noSpeechTries<2){noSpeechTries++;setTimeout(()=>{if(voiceChat&&!aiBusy&&!$("aiPanel").hidden)startListen()},350)}
     else if(voiceChat&&noSpeechTries>=2){voiceChat=false;noSpeechTries=0;setVoiceState();toast(vt("vcOff"))}
+    else if(!voiceChat&&!srFatal&&srCode!=="aborted"){toast(vt(!srAudio&&srCode==="no-speech"?"noAudio":"noSpeech"));speakNext=false;
+      if(window.dmHata)window.dmHata("Ses tanıma: sonuç yok ("+(srCode||"boş")+", ses "+(srAudio?"geldi":"gelmedi")+", konuşma "+(srHeard?"algılandı":"yok")+")","sef-ses")}
   };
-  try{rec.start();listening=true;setVoiceState()}catch(e){listening=false;setVoiceState()}
+  try{rec.start();listening=true;setVoiceState()}catch(e){listening=false;setVoiceState();toast(vt("failed"));if(window.dmHata)window.dmHata("Ses tanıma başlatılamadı: "+(e&&e.message||e),"sef-ses")}
 }
 /* Mikrofon erişimini önceden kontrol et: izin mi yok, yoksa sayfa mı engelliyor? */
 function micBlockReason(){
@@ -6510,7 +6520,7 @@ const MICHELP={
   insecure:"Sayfa güvenli bir bağlantıyla (https) açılmadığı için tarayıcı mikrofonu engelliyor.",
   denied:"Tarayıcı bu site için mikrofonu engellemiş görünüyor.",
   fixTitle:"Sesli sohbeti kullanmak için:",
-  fixFrame:["Siteyi <b>https://</b> ile başlayan bir adresten açın (ör. Netlify'a yüklediğiniz uygulama sürümü) ya da bilgisayarda <b>npm start</b> ile açılan <b>http://localhost:3000</b> adresini kullanın.","Chrome veya Edge ile açın; ilk sorduğunda <b>İzin ver</b> deyin."],
+  fixFrame:["Siteyi tarayıcıda doğrudan <b>https://dunya-mutfagi.vercel.app</b> adresinden açın.","Chrome veya Edge ile açın; ilk sorduğunda <b>İzin ver</b> deyin."],
   fixDenied:["Adres çubuğunun solundaki <b>🔒 kilit</b> simgesine dokunun.","<b>Mikrofon</b> ayarını <b>İzin ver</b> yapın.","Sayfayı yenileyin."],
   note:"Bu arada Şef'e yazarak sorabilirsiniz; cevapları sesli okumaya devam eder.",ok:"Anladım"},
  en:{title:"Microphone unavailable",
@@ -6519,7 +6529,7 @@ const MICHELP={
   insecure:"The page isn't on a secure (https) connection, so the browser blocks the microphone.",
   denied:"The browser seems to have blocked the microphone for this site.",
   fixTitle:"To use voice chat:",
-  fixFrame:["Open the site from an address starting with <b>https://</b> (e.g. your Netlify app) or use <b>http://localhost:3000</b> after <b>npm start</b>.","Use Chrome or Edge and tap <b>Allow</b> when asked."],
+  fixFrame:["Open the site directly in your browser at <b>https://dunya-mutfagi.vercel.app</b>.","Use Chrome or Edge and tap <b>Allow</b> when asked."],
   fixDenied:["Tap the <b>🔒 lock</b> icon at the left of the address bar.","Set <b>Microphone</b> to <b>Allow</b>.","Reload the page."],
   note:"Meanwhile you can type to the Chef; replies are still read aloud.",ok:"Got it"}
 };
@@ -6542,7 +6552,7 @@ function chefAfterAnswer(bot){
   speakNext=false;
   chefSay(bot.content,()=>{if(voiceChat&&!$("aiPanel").hidden)setTimeout(startListen,250)});
 }
-$("aiMic").onclick=async()=>{if(listening){stopListen();return}if(!SR){toast(vt("noSR"));return}if(!(await ensureMic()))return;speakNext=true;startListen()};
+$("aiMic").onclick=async()=>{if(listening){stopListen();return}if(!SR){toast(vt("noSR"));return}if(!(await ensureMic()))return;speakNext=true;setTimeout(startListen,200)};
 $("aiVoice").onclick=()=>{
   voiceChat=!voiceChat;noSpeechTries=0;
   if(voiceChat){if(!SR){voiceChat=false;toast(vt("noSR"));setVoiceState();return}voiceChat=false;setVoiceState();ensureMic().then(ok=>{if(!ok)return;voiceChat=true;setVoiceState();toast(vt("vcOn"));startListen()});return}
