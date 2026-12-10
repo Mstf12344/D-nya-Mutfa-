@@ -1321,6 +1321,15 @@ footer{border-top:1px solid var(--ink);font-size:12.5px;line-height:1.7;padding:
 .flags{display:grid!important;grid-template-columns:repeat(5,46px);gap:6px!important;justify-content:end}
 .search{max-width:440px}
 .search input{padding-right:74px}
+/* Büyük arama kutusu; üst menüdeki "Giriş ekranı" düğmesi kaldırıldı (giriş Profil'den) */
+.bar #gateBtn{display:none!important}
+.bar .wrap{flex-wrap:wrap;height:auto;min-height:66px;row-gap:10px;padding-top:8px;padding-bottom:12px}
+.bar .search{order:50;flex:1 1 100%;max-width:none;min-width:0;margin-left:0}
+.bar .logo{margin-right:auto}
+.bar .search input{height:56px;font-size:18px;padding-left:52px}
+.bar .search svg{width:22px;height:22px;left:17px}
+.bar .search .kbd{font-size:13px}
+@media (max-width:900px){.bar .search input{height:52px;font-size:16px}}
 .kbd{font-family:var(--mono)}
 .ck,.hb-stage{display:none!important}
 .p-head h2,.pantry h2{font-weight:400!important}
@@ -3927,7 +3936,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v45";let n=0;const seen=new Set();
+  const SURUM="dm-v46";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4213,7 +4222,7 @@ Object.assign(GT.en,{pmSince:d=>`Profile created: ${d}`,pmGuest:"You're browsing
 function closeProfile(){$("pm").hidden=true;$("pmScrim").hidden=true;if(typeof mnavUpdate==="function")mnavUpdate()}
 function doLogout(){
   sbSignOut(PROFILE);PROFILE=null;try{store.set("bm-session",null);sessionStorage.removeItem("bm-session");sessionStorage.removeItem("bm-guest")}catch(e){}
-  closeProfile();toast(gt("bye"));openGate();
+  closeProfile();toast(gt("bye"));try{sessionStorage.setItem("bm-guest","1")}catch(e){}loadProfileData();
 }
 $("userBtn").onclick=openProfile;
 $("pmClose").onclick=closeProfile;$("pmScrim").onclick=closeProfile;
@@ -4508,7 +4517,7 @@ $("pmYes").onclick=async()=>{
   try{Object.keys(localStorage).filter(k=>k.endsWith("@"+name)).forEach(k=>localStorage.removeItem(k))}catch(e){}
   PROFILE=null;try{store.set("bm-session",null);sessionStorage.removeItem("bm-session");sessionStorage.removeItem("bm-guest")}catch(e){}
   favs=new Set();checks={};pantrySel=new Set();updateFavBadge();refresh();updateUserBtn();
-  closeProfile();toast(gt("pmDeleted",name));openGate();
+  closeProfile();toast(gt("pmDeleted",name));try{sessionStorage.setItem("bm-guest","1")}catch(e){}loadProfileData();
 };
 /* ---------- Yapay zekâ mutfak asistanı (Claude) ---------- */
 const AIT={
@@ -6782,7 +6791,8 @@ applyStatic();renderHero();renderChips();renderLegends();renderPantry();renderGr
 /* /?tarif=<anahtar> : arama motorlarından ve tarif sayfalarından gelen bağlantı doğrudan tarifi açar */
 const DEEP_KEY=(()=>{try{const k=new URLSearchParams(location.search).get("tarif");return k&&RECIPES.some(r=>r.key===k)?k:null}catch(e){return null}})();
 if(DEEP_KEY){try{sessionStorage.setItem("bm-guest","1")}catch(e){}addEventListener("load",()=>setTimeout(()=>{try{openSheet(DEEP_KEY)}catch(e){}},300))}
-(()=>{let guest=false;try{guest=sessionStorage.getItem("bm-guest")==="1"}catch(e){}if(!PROFILE&&!guest)openAuth();})();
+/* Açılışta giriş ekranı gösterilmez; herkes siteye misafir olarak girer. Giriş: Profil → Giriş yap */
+(()=>{if(!PROFILE){try{sessionStorage.setItem("bm-guest","1")}catch(e){}}})();
 
 
 /* ---------- Yemek çarkı (1. ülke, 2. yemek) ---------- */
