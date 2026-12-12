@@ -127,6 +127,12 @@ select{height:38px;border-radius:999px;border:1px solid var(--line);background:v
 
 /* Grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding-bottom:70px}
+.sk-card{border:1px solid var(--line);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;gap:10px;padding-bottom:18px;animation:skP 1.3s ease-in-out infinite}
+.sk-card i{display:block;background:var(--surface-2);border-radius:6px}
+.sk-img{height:150px;border-radius:0!important}.sk-l{height:16px;margin:0 18px;width:70%}.sk-l.s{width:45%;height:12px}
+.sk-card:nth-child(2){animation-delay:.12s}.sk-card:nth-child(3){animation-delay:.24s}.sk-card:nth-child(n+4){animation-delay:.36s}
+@keyframes skP{0%,100%{opacity:.55}50%{opacity:1}}
+
 .card{position:relative;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--line);text-align:left;padding:0;transition:transform .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(23,32,38,.08),0 18px 40px rgba(23,32,38,.13)}
 .card .art{height:150px;display:grid;place-items:center;font-size:74px;background:radial-gradient(120% 120% at 20% 10%,color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 12%,transparent) 60%),var(--surface-2);position:relative}
@@ -1607,7 +1613,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     </div>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"><div class="sk-card" aria-hidden="true"><i class="sk-img"></i><i class="sk-l"></i><i class="sk-l s"></i></div><div class="sk-card" aria-hidden="true"><i class="sk-img"></i><i class="sk-l"></i><i class="sk-l s"></i></div><div class="sk-card" aria-hidden="true"><i class="sk-img"></i><i class="sk-l"></i><i class="sk-l s"></i></div><div class="sk-card" aria-hidden="true"><i class="sk-img"></i><i class="sk-l"></i><i class="sk-l s"></i></div><div class="sk-card" aria-hidden="true"><i class="sk-img"></i><i class="sk-l"></i><i class="sk-l s"></i></div><div class="sk-card" aria-hidden="true"><i class="sk-img"></i><i class="sk-l"></i><i class="sk-l s"></i></div></div>
 
   <section class="mdb" id="mdb" aria-labelledby="mdbTitle">
     <div class="mdb-head">
@@ -3970,7 +3976,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v48";let n=0;const seen=new Set();
+  const SURUM="dm-v49";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6848,7 +6854,7 @@ document.addEventListener("keydown",e=>{
 function refresh(){renderGrid();renderLegends();renderPantry();if(state.open)renderSheet();if($("cook").classList.contains("open"))renderCook()}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",refresh)}catch(e){}
 new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-document.documentElement.setAttribute("data-theme",store.get("bm-theme2","dark"));applySkin(store.get("bm-skin","atlas"));
+document.documentElement.setAttribute("data-theme",store.get("bm-theme2","dark"));applySkin(store.get("bm-skin",matchMedia("(prefers-color-scheme: dark)").matches?"night":"atlas"));
 
 applyStatic();renderHero();renderChips();renderLegends();renderPantry();renderGrid();updateFavBadge();updateUserBtn();
 /* /?tarif=<anahtar> : arama motorlarından ve tarif sayfalarından gelen bağlantı doğrudan tarifi açar */
@@ -8291,6 +8297,7 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <div id="appSplash" aria-hidden="true" hidden><img src="/icons/icon-192.png" alt=""></div>
 <script src="/js/topluluk.js" defer></script>
 <script src="/js/hareket.js" defer></script>
+<script src="/js/arayuz.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>
