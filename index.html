@@ -1458,6 +1458,9 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   .gate-col img,.au-bgcol img{filter:none!important}
   .ai-fab,.card,.lg-card,.hd-item{box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
   .pl,.hl-steam,.fab-ring{animation:none!important}
+  .hd-track{animation:none!important}
+  .card{transition:none!important}
+  .card .art img{transition:none!important}
   .rv{transition-duration:.25s!important}
 }
 @media (max-width:640px){
@@ -3997,7 +4000,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v52";let n=0;const seen=new Set();
+  const SURUM="dm-v53";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;

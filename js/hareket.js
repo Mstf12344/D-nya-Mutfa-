@@ -7,7 +7,9 @@
   var D = document, H = D.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)");
   if (rm.matches) return;
-  var lite = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+  var lite = !!((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
+  /* Dokunmatik cihazda (telefon/tablet) ağır geçişler kapalı: görünüm geçişi ve kart yeniden dizilimi gerçek telefonda takılıyor */
+  if (!lite && matchMedia("(pointer: coarse)").matches) lite = true;
   if (lite) H.classList.add("dm-lite");
 
   /* ---------- CSS ---------- */
