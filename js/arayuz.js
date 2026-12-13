@@ -1,10 +1,9 @@
 /* Dünya Mutfağı – arayüz katmanı
    1. tarif detayında sabit "Pişirme modunu başlat" çubuğu ve sıkı özet kutuları
    3. pişirme modu: ekran açık kalır, sesli komut, kaydırarak adım değiştirme, daha büyük sayaç
-   4. ana sayfa: arama en üstte, "Günün önerisi"
+   4. ana sayfa: arama en üstte
    6. kartlarda rozetler (Hızlı, Çok beğenilen, Yeni)
    7. dokunsal geri bildirim (titreşim)
-   8. giriş yapanlar için "Son baktıkların" ve "Favorilerin"
    Hepsi var olan işlevlere eklenir; hata olursa sayfa eskisi gibi çalışmaya devam eder. */
 (function () {
   "use strict";
@@ -33,30 +32,6 @@
     ".cook-mic[aria-pressed=\"true\"]{background:var(--accent,#B2361B);color:var(--on-accent,#fff);border-color:transparent}",
     "@media (max-width:640px){.cook-mic span{display:none}.cook-mic{padding:0 12px;width:44px;justify-content:center}}",
     ".cook-hint{max-width:900px;width:100%;margin:6px auto 0;color:var(--muted);font-size:13.5px;min-height:20px}",
-    /* 4. günün önerisi */
-    ".dm-gun{margin:18px 0 6px}",
-    ".dm-gun-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);background:var(--surface);overflow:hidden;cursor:pointer;border-radius:var(--r-lg,12px)}",
-    ".dm-gun-img{position:relative;min-height:190px;background:var(--surface-2)}",
-    ".dm-gun-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}",
-    ".dm-gun-img .em{position:absolute;inset:0;display:grid;place-items:center;font-size:72px}",
-    ".dm-gun-tx{padding:16px 18px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}",
-    ".dm-gun-tx small{color:var(--accent,var(--c));font-weight:800;font-size:13px}",
-    ".dm-gun-tx h3{font-family:var(--display);font-weight:700;font-size:clamp(21px,5.4vw,28px);line-height:1.12;margin:0;letter-spacing:-.015em}",
-    ".dm-gun-tx p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-    ".dm-gun-tx .m{color:var(--muted);font-size:13px;font-weight:600}",
-    ".dm-gun-tx .btn{align-self:flex-start;margin-top:6px;height:42px}",
-    "@media (max-width:640px){.dm-gun-in{grid-template-columns:1fr}.dm-gun-img{min-height:170px}}",
-    /* 8. kişisel satırlar */
-    ".dm-kisisel{margin:14px 0 4px}",
-    ".dm-kisisel[hidden]{display:none}",
-    ".dm-kisisel h3{font-family:var(--display);font-size:19px;margin:12px 0 8px}",
-    ".dm-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
-    ".dm-row::-webkit-scrollbar{display:none}",
-    ".dm-mini{flex:0 0 auto;width:150px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md,10px);overflow:hidden;padding:0;cursor:pointer;color:var(--ink);font:inherit}",
-    ".dm-mini .i{display:block;position:relative;height:92px;background:var(--surface-2)}",
-    ".dm-mini .i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}",
-    ".dm-mini .i .em{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}",
-    ".dm-mini b{display:block;padding:8px 10px 10px;font-size:13.5px;line-height:1.25;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
     /* 6. rozetler */
     ".dm-rz{display:flex;gap:6px;flex-wrap:wrap}",
     ".dm-rz span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);white-space:nowrap}",
@@ -92,8 +67,7 @@
     var sh = $("sheet"); if (!sh) return;
     bar();
     new MutationObserver(function () {
-      if (sh.classList.contains("open")) { bar(); safe(function () { sonEkle(state.open); }); }
-      else safe(personal);
+      if (sh.classList.contains("open")) bar();
     }).observe(sh, { attributes: true, attributeFilter: ["class"] });
   }
 
@@ -172,59 +146,10 @@
   function title(r) { try { return L(r, "title"); } catch (e) { return r.title; } }
   function esc2(s) { try { return esc(s); } catch (e) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); } }
 
-  /* ---------- 4. günün önerisi ---------- */
-  function gunun() {
-    var a = recs().filter(function (r) { return r.src !== "wb" && r.src !== "uye"; }); if (!a.length) return null;
-    var d = new Date(); var day = Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-    return a[day % a.length];
-  }
-  function renderGun() {
-    var s = $("dmGun"); if (!s) return;
-    var r = gunun(); if (!r) { s.hidden = true; return; }
-    var kc = r.kcal ? " · 🔥 " + r.kcal + " kcal" : "";
-    var tm = ""; try { tm = L(r, "time"); } catch (e) {}
-    var lv = ""; try { lv = LV(r.level); } catch (e) {}
-    s.hidden = false;
-    s.innerHTML = '<div class="dm-gun-in" role="button" tabindex="0"><div class="dm-gun-img">' + img(r) + '</div><div class="dm-gun-tx"><small>🍽️ ' + T("Günün önerisi", "Today's pick") + "</small><h3>" + esc2(title(r)) + "</h3><p>" + esc2((function () { try { return L(r, "desc"); } catch (e) { return r.desc || ""; } })()) + '</p><span class="m">' + esc2(tm) + (lv ? " · " + esc2(lv) : "") + kc + '</span><button type="button" class="btn primary">' + T("Tarifi aç", "Open recipe") + "</button></div></div>";
-    var box = s.firstChild, go = function () { safe(function () { openSheet(r.key); }); };
-    box.onclick = go; box.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
-  }
+  /* ---------- 4. arama en üstte ---------- */
   function layout() {
     var hero = D.querySelector(".hero"), bs = $("bigSearch"); if (!hero || !bs) return;
-    hero.parentNode.insertBefore(bs, hero); /* arama en üstte */
-    var gun = D.createElement("section"); gun.className = "dm-gun"; gun.id = "dmGun"; gun.setAttribute("aria-label", "Günün önerisi"); gun.hidden = true;
-    var kis = D.createElement("section"); kis.className = "dm-kisisel"; kis.id = "dmKisisel"; kis.hidden = true;
-    bs.parentNode.insertBefore(gun, bs.nextSibling);
-    bs.parentNode.insertBefore(kis, gun.nextSibling);
-    renderGun();
-  }
-
-  /* ---------- 8. son baktıkların / favorilerin ---------- */
-  function recentKey() { try { return K("dm-son"); } catch (e) { return "dm-son"; } }
-  function recent() { try { var v = store.get(recentKey(), []); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function sonEkle(key) {
-    if (!key) return;
-    var a = recent().filter(function (k) { return k !== key; }); a.unshift(key);
-    try { store.set(recentKey(), a.slice(0, 12)); } catch (e) {}
-  }
-  function row(h, keys) {
-    var items = keys.map(find).filter(Boolean).slice(0, 12);
-    if (!items.length) return "";
-    return "<h3>" + h + '</h3><div class="dm-row">' + items.map(function (r) { return '<button type="button" class="dm-mini" data-k="' + esc2(r.key) + '"><span class="i">' + img(r) + "</span><b>" + esc2(title(r)) + "</b></button>"; }).join("") + "</div>";
-  }
-  var lastP = "";
-  function personal() {
-    var s = $("dmKisisel"); if (!s) return;
-    var on = false; try { on = !!PROFILE; } catch (e) {}
-    if (!on) { s.hidden = true; s.innerHTML = ""; lastP = ""; return; }
-    var fav = []; try { fav = Array.from(favs); } catch (e) {}
-    var cur = ""; try { cur = state.open; } catch (e) {}
-    var son = recent().filter(function (k) { return k !== cur; });
-    var html = row("🕘 " + T("Son baktıkların", "Recently viewed"), son) + row("❤️ " + T("Favorilerin", "Your favourites"), fav.reverse());
-    if (!html) { s.hidden = true; s.innerHTML = ""; lastP = ""; return; }
-    if (html === lastP && !s.hidden) return; lastP = html;
-    s.hidden = false; s.innerHTML = html;
-    s.querySelectorAll(".dm-mini").forEach(function (b) { b.onclick = function () { safe(function () { openSheet(b.dataset.k); }); }; });
+    hero.parentNode.insertBefore(bs, hero);
   }
 
   /* ---------- 6. kart rozetleri ---------- */
@@ -265,12 +190,9 @@
 
   /* ---------- başlat ---------- */
   function boot() {
-    safe(layout); safe(onSheet); safe(cook); safe(personal); safe(addBadges);
-    /* favori sayısı veya profil değişince kişisel satırı yenile */
-    var fc = $("favCount"); if (fc) new MutationObserver(function () { safe(personal); }).observe(fc, { childList: true, characterData: true, subtree: true });
-    new MutationObserver(function () { safe(personal); }).observe(D.body, { attributes: true, attributeFilter: ["class"] });
+    safe(layout); safe(onSheet); safe(cook); safe(addBadges);
     /* dil değişince yeniden yaz */
-    new MutationObserver(function () { safe(renderGun); safe(personal); safe(bar); var m = $("cookMic"); if (m) m.lastChild.textContent = T("Sesli komut", "Voice commands"); }).observe(H, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(function () { safe(bar); var m = $("cookMic"); if (m) m.lastChild.textContent = T("Sesli komut", "Voice commands"); }).observe(H, { attributes: true, attributeFilter: ["lang"] });
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })();
