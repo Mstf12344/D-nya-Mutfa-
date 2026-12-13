@@ -127,6 +127,7 @@ select{height:38px;border-radius:999px;border:1px solid var(--line);background:v
 
 /* Grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding-bottom:70px}
+@media (pointer:coarse){.mnav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important}.pm-scrim,.mdb-scrim,.wh-scrim{backdrop-filter:none!important}}
 .sk-card{border:1px solid var(--line);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;gap:10px;padding-bottom:18px;animation:skP 1.3s ease-in-out infinite}
 .sk-card i{display:block;background:var(--surface-2);border-radius:6px}
 .sk-img{height:150px;border-radius:0!important}.sk-l{height:16px;margin:0 18px;width:70%}.sk-l.s{width:45%;height:12px}
@@ -2157,7 +2158,11 @@ const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+/* Aynı kısa metinler (başlık, malzeme) her tuşta yeniden normalleştiriliyordu; sonuçlar saklanır */
+const _nc=new Map();
+const norm=s=>{let v=_nc.get(s);if(v!==undefined)return v;
+  v=s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+  if(s.length<=160){if(_nc.size>60000)_nc.clear();_nc.set(s,v)}return v};
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{if(/^bm-(favs|checks|pantry)$/.test(k)&&!PROFILE)return}catch(e){}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
@@ -2891,12 +2896,17 @@ function mdbHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),
 /* Wikibooks bölgeleri için İngilizce ülke adı: sıfat yerine ülke adı (British → United Kingdom) */
 const WB_REGION_EN={"African":"Africa","Asian":"Asia","Caribbean":"Caribbean","Central American":"Central America","East Asian":"East Asia","European":"Europe","Jewish":"Jewish","Mediterranean":"Mediterranean","Middle Eastern":"Middle East","North African":"North Africa","North American":"North America","South Asian":"South Asia","Southeast Asian":"Southeast Asia","Unknown":"Other"};
 const WB_NAME_FIX={"Myanmar (Burma)":"Myanmar","Palestinian Territories":"Palestine","Trinidad & Tobago":"Trinidad and Tobago"};
+let _dn=null;
 function wbEnName(area,cc){
   if(WB_REGION_EN[area])return WB_REGION_EN[area];
-  if(cc){try{const n=new Intl.DisplayNames(["en"],{type:"region"}).of(cc.toUpperCase());if(n&&n.toUpperCase()!==cc.toUpperCase())return WB_NAME_FIX[n]||n}catch(e){}}
+  if(cc){try{const n=(_dn||(_dn=new Intl.DisplayNames(["en"],{type:"region"}))).of(cc.toUpperCase());if(n&&n.toUpperCase()!==cc.toUpperCase())return WB_NAME_FIX[n]||n}catch(e){}}
   return area}
+const _mc=new Map();
 function mdbCountry(area){
   area=(area||"Unknown").trim();
+  {const hit=_mc.get(area);if(hit)return hit}
+  const c0=mdbCountry0(area);_mc.set(area,c0);return c0}
+function mdbCountry0(area){
   const own=MDB_AREAS[area];if(own){const c=DATA.find(x=>x.id===own);if(c)return c}
   const id="x-"+area.toLowerCase().replace(/[^a-z]+/g,"-");
   let c=DATA.find(x=>x.id===id);if(c)return c;
@@ -3329,6 +3339,10 @@ function mixRank(r){
   }
   return MIX.get(r.key)??999;
 }
+/* Tarifin aranabilir metni (başlık, açıklama, ülke, hikâye, malzemeler) dil başına bir kez hazırlanır */
+const _sbW=new WeakMap();
+function sblob(r){let o=_sbW.get(r);if(!o){o={};_sbW.set(r,o)}
+  return o[LANG]||(o[LANG]=norm([L(r,"title"),L(r,"desc"),CN(r.country),L(r,"story"),...L(r,"ing"),r.title].join(" ")))}
 function filtered(){
   const q=norm(state.q.trim());
   let list=RECIPES.filter(r=>
@@ -3337,7 +3351,7 @@ function filtered(){
     (!state.onlyFav||favs.has(r.key))&&
     (!state.legendOnly||r.legend)&&
     (!state.srcOnly||r.src==="wb")&&
-    (!q||norm([L(r,"title"),L(r,"desc"),CN(r.country),L(r,"story"),...L(r,"ing"),r.title].join(" ")).includes(q)));
+    (!q||sblob(r).includes(q)));
   if(state.sort==="fast")list.sort((a,b)=>a.mins-b.mins);
   else if(state.sort==="az")list.sort((a,b)=>L(a,"title").localeCompare(L(b,"title"),LANG));
   else if(state.sort==="kcal")list.sort((a,b)=>(a.kcal||9999)-(b.kcal||9999));
@@ -3976,7 +3990,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v49";let n=0;const seen=new Set();
+  const SURUM="dm-v50";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6766,7 +6780,8 @@ $("favToggle").addEventListener("click",()=>setTimeout(mnavUpdate,0));
 /* ---------- wiring ---------- */
 $("langBtn").onclick=()=>setLang(LANG==="en"?"tr":"en");
 $("legendToggle").onclick=()=>{state.legendOnly=!state.legendOnly;$("legendToggle").setAttribute("aria-pressed",state.legendOnly);renderGrid()};
-$("q").oninput=e=>{state.q=e.target.value;renderGrid();if($("bsQ")&&document.activeElement!==$("bsQ")){$("bsQ").value=e.target.value;bsShow()}};
+let _qt=0;
+$("q").oninput=e=>{state.q=e.target.value;clearTimeout(_qt);_qt=setTimeout(()=>{renderGrid();if($("bsQ")&&document.activeElement!==$("bsQ")){$("bsQ").value=state.q;bsShow()}},110)};
 /* ---------- Ana sayfadaki büyük arama bölümü ---------- */
 function bsTexts(){const en=LANG==="en";
   $("bsTitle").textContent=en?"🔍 What do you want to cook?":"🔍 Ne pişirmek istersin?";

@@ -92,7 +92,8 @@
   if (!lite && typeof window.renderGrid === "function") {
     var oGrid = window.renderGrid;
     window.renderGrid = function (keep) {
-      var g = D.getElementById("grid"), old = g && !keep ? snap(g) : null;
+      var typing = D.activeElement && /^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName);
+      var g = D.getElementById("grid"), old = g && !keep && !typing ? snap(g) : null;
       var r = oGrid.apply(this, arguments);
       if (old && old.size) flip(g, old);
       return r;
