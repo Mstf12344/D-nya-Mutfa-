@@ -1096,6 +1096,12 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
   --ease:cubic-bezier(.2,.7,.1,1);
   --hair:1px;
 }
+/* Ek temalar: Atlas düzenindeki gibi düz yüzey, ince ızgara ve gölgesiz görünüm */
+:root[data-skin]{--glass:var(--bg);--shadow:none;--grid:color-mix(in srgb,var(--ink) 7%,transparent)}
+:root[data-skin="mint"]{--accent:#17725A}
+:root[data-skin="rose"]{--accent:#C2305B}
+:root[data-skin="peach"]{--accent:#C0510C}
+:root[data-skin="lemon"]{--accent:#7F6200}
 :root[data-skin="atlas"],:root:not([data-skin]){
   --bg:#F1ECDE;--surface:#FAF7EE;--surface-2:#E8E1CE;--ink:#14262B;--muted:#4F5C5A;--line:#CBC2A9;
   --glass:#F1ECDE;--shadow:none;--accent:#B2361B;--on-accent:#FAF7EE;--grid:rgba(20,38,43,.07);
@@ -1372,8 +1378,7 @@ footer{border-top:1px solid var(--ink);font-size:12.5px;line-height:1.7;padding:
 .au{background:var(--bg)!important;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:48px 48px!important;color:var(--ink)}
 .au-bgcols{transform:none!important;inset:-4%!important;opacity:.9}
 .au-bgcol img{border-radius:0!important;border:1px solid var(--ink)!important;box-shadow:none!important;filter:saturate(.85) contrast(1.02)!important}
-.au-veil{background:linear-gradient(90deg,var(--bg) 0%,rgba(241,236,222,.55) 50%,var(--bg) 100%)!important}
-:root[data-skin="night"] .au-veil{background:linear-gradient(90deg,var(--bg) 0%,rgba(14,28,33,.6) 50%,var(--bg) 100%)!important}
+.au-veil{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 58%,transparent) 50%,var(--bg) 100%)!important}
 .au-brand{background:var(--bg)!important;box-shadow:none!important;border:1px solid var(--ink);border-radius:2px!important;font-family:var(--display)!important;font-weight:600;color:var(--ink)!important;padding:5px 12px 5px 5px!important}
 .au-logo{background:var(--ink)!important;color:var(--bg);border-radius:2px!important;box-shadow:none!important;width:34px;height:34px}
 .au-chip{border-radius:2px!important;border:1px solid var(--ink)!important;background:var(--surface)!important;color:var(--ink)!important;font-family:var(--mono);font-weight:500}
@@ -3992,7 +3997,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v51";let n=0;const seen=new Set();
+  const SURUM="dm-v52";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6836,7 +6841,13 @@ $("voiceBtn").onclick=()=>{
 };
 $("prevStep").onclick=()=>{if(state.step>0){state.step--;renderCook()}};
 $("nextStep").onclick=()=>{const r=RECIPES.find(x=>x.key===state.open);if(state.step<r.steps.length-1){state.step++;renderCook()}else{const ov=voiceOn;closeCook();toast(t("enjoy"));if(ov)setTimeout(()=>speak(t("enjoyVoice")),50)}};
-const SKINS=[["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]]];
+const SKINS=[["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]],
+["navy","Lacivert","Navy",1,["#0E1726","#16233A","#8FB8FF"]],["forest","Orman","Forest",1,["#0F1F17","#173024","#E6C26B"]],["espresso","Espresso","Espresso",1,["#1E1410","#2B1D17","#E8A86A"]],
+["plum","Erik","Plum",1,["#1A1225","#251A35","#F5B3D0"]],["ocean","Okyanus","Ocean",1,["#0A1F24","#11303A","#4FD1C5"]],["crimson","Bordo","Crimson",1,["#170B0D","#241215","#FF4D5E"]],
+["graphite","Grafit","Graphite",1,["#1C1E22","#26292E","#F2C14E"]],["galaxy","Galaksi","Galaxy",1,["#0F0D2A","#18153D","#7DD3FC"]],["black","Siyah","Black",1,["#000000","#111111","#FFC98A"]],
+["cream","Krem","Cream",0,["#F7F1E6","#FFFBF3","#B5542C"]],["mint","Nane","Mint",0,["#EEF7F3","#FFFFFF","#17725A"]],["rose","Gül","Rose",0,["#FDF0F3","#FFFFFF","#C2305B"]],
+["sky","Gökyüzü","Sky",0,["#EEF4FB","#FFFFFF","#2F6FD6"]],["lavender","Lavanta","Lavender",0,["#F4F0FC","#FFFFFF","#7C3AED"]],["cherry","Kiraz","Cherry",0,["#FDF1F1","#FFFFFF","#D62828"]],
+["peach","Şeftali","Peach",0,["#FFF4EC","#FFFFFF","#C0510C"]],["lemon","Limon","Lemon",0,["#FDFBEA","#FFFFFF","#7F6200"]]];
 function curSkin(){const k=document.documentElement.getAttribute("data-skin");return SKINS.find(x=>x[0]===k)||(isDark()?SKINS[0]:SKINS[0])}
 function applySkin(id){const sk=SKINS.find(x=>x[0]===id)||SKINS[0];const h=document.documentElement;h.setAttribute("data-skin",sk[0]);h.setAttribute("data-theme",sk[3]?"dark":"light");store.set("bm-theme2",sk[3]?"dark":"light");store.set("bm-skin",sk[0]);try{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=sk[4][0]}catch(e){}}
 function skinName(sk){return LANG==="en"?sk[2]:sk[1]}
