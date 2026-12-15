@@ -936,6 +936,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 /* Ana sayfa arkasında akan kırmızı-siyah Silk shader'ı (js/dalga-arka.js) */
 #dalgaBg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block;}
 html.dalga-on,html.dalga-on body{background:transparent!important}
+/* ---- İpek teması: koyu yüzeyler, kırmızı ipek arka planın hafifçe sızdığı paneller ---- */
+html[data-skin="silk"] .hero-box,html[data-skin="silk"] .hb-foot,html[data-skin="silk"] .dtr,html[data-skin="silk"] .mood,html[data-skin="silk"] .pantry,html[data-skin="silk"] .card{
+  background:color-mix(in srgb,var(--surface) 80%,transparent)!important;border-color:rgba(255,255,255,.17)!important;box-shadow:0 22px 44px -26px rgba(0,0,0,.85)!important}
+html[data-skin="silk"] .hb-dishes{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+html[data-skin="silk"] .card:hover{border-color:rgba(229,56,59,.75)!important}
+html[data-skin="silk"] .hero-box::before{opacity:0}
+html[data-skin="silk"] .hb-c{border-color:rgba(255,255,255,.5)!important}
+html[data-skin="silk"] .wh-cta{box-shadow:0 10px 30px -12px rgba(229,56,59,.65)!important}
+@media (min-width:901px) and (pointer:fine){html[data-skin="silk"] .bar{background:color-mix(in srgb,var(--bg) 78%,transparent)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}}
 @media (prefers-reduced-motion: reduce){.au-bgcol{animation:none}}
 .au-shell{position:relative;z-index:1;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center}
 .au-top{width:min(1100px,calc(100% - 48px));display:flex;justify-content:space-between;align-items:center;padding:22px 0 6px}
@@ -1114,6 +1123,10 @@ html.dalga-on,html.dalga-on body{background:transparent!important}
 :root[data-skin="night"]{
   --bg:#0E1C21;--surface:#14262C;--surface-2:#1B3239;--ink:#ECE6D3;--muted:#A5B3AE;--line:#2D464D;
   --glass:#0E1C21;--shadow:none;--accent:#F2885A;--on-accent:#0E1C21;--grid:rgba(236,230,211,.06);
+}
+:root[data-skin="silk"]{
+  --bg:#0A0707;--surface:#171011;--surface-2:#241618;--ink:#F6EEEA;--muted:#C2B1AC;--line:#3D2A2B;
+  --glass:#0A0707;--shadow:none;--accent:#E5383B;--on-accent:#FFFFFF;--grid:transparent;
 }
 html{background:var(--bg)}
 body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);
@@ -4007,7 +4020,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v57";let n=0;const seen=new Set();
+  const SURUM="dm-v58";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6851,7 +6864,7 @@ $("voiceBtn").onclick=()=>{
 };
 $("prevStep").onclick=()=>{if(state.step>0){state.step--;renderCook()}};
 $("nextStep").onclick=()=>{const r=RECIPES.find(x=>x.key===state.open);if(state.step<r.steps.length-1){state.step++;renderCook()}else{const ov=voiceOn;closeCook();toast(t("enjoy"));if(ov)setTimeout(()=>speak(t("enjoyVoice")),50)}};
-const SKINS=[["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]],
+const SKINS=[["silk","İpek","Silk",1,["#0A0707","#171011","#E5383B"]],["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]],
 ["navy","Lacivert","Navy",1,["#0E1726","#16233A","#8FB8FF"]],["forest","Orman","Forest",1,["#0F1F17","#173024","#E6C26B"]],["espresso","Espresso","Espresso",1,["#1E1410","#2B1D17","#E8A86A"]],
 ["plum","Erik","Plum",1,["#1A1225","#251A35","#F5B3D0"]],["ocean","Okyanus","Ocean",1,["#0A1F24","#11303A","#4FD1C5"]],["crimson","Bordo","Crimson",1,["#170B0D","#241215","#FF4D5E"]],
 ["graphite","Grafit","Graphite",1,["#1C1E22","#26292E","#F2C14E"]],["galaxy","Galaksi","Galaxy",1,["#0F0D2A","#18153D","#7DD3FC"]],["black","Siyah","Black",1,["#000000","#111111","#FFC98A"]],
@@ -6892,7 +6905,7 @@ document.addEventListener("keydown",e=>{
 function refresh(){renderGrid();renderLegends();renderPantry();if(state.open)renderSheet();if($("cook").classList.contains("open"))renderCook()}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",refresh)}catch(e){}
 new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-document.documentElement.setAttribute("data-theme",store.get("bm-theme2","dark"));applySkin(store.get("bm-skin",matchMedia("(prefers-color-scheme: dark)").matches?"night":"atlas"));
+document.documentElement.setAttribute("data-theme",store.get("bm-theme2","dark"));(function(){if(!store.get("bm-silk1",0)){store.set("bm-silk1",1);applySkin("silk")}else applySkin(store.get("bm-skin","silk"))})();
 
 applyStatic();renderHero();renderChips();renderLegends();renderPantry();renderGrid();updateFavBadge();updateUserBtn();
 /* /?tarif=<anahtar> : arama motorlarından ve tarif sayfalarından gelen bağlantı doğrudan tarifi açar */
