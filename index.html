@@ -931,6 +931,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 .au-bgcol:nth-child(even){animation-name:gDown;animation-duration:95s}
 .au-bgcol img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;display:block;border:4px solid #fffaf3;box-shadow:0 10px 24px rgba(80,40,20,.25);filter:saturate(1.3) contrast(1.06) brightness(1.03)}
 .au-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(38% 70% at 50% 55%,rgba(246,238,227,.55) 0%,rgba(246,238,227,.22) 60%,rgba(246,238,227,0) 100%),linear-gradient(180deg,rgba(246,238,227,.55) 0%,rgba(246,238,227,0) 22%)}
+.au-gl .au-bgcols,.au-gl .au-veil{display:none!important}
+.au-bg .kayan-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.au-bgcol{animation:none}}
 .au-shell{position:relative;z-index:1;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center}
 .au-top{width:min(1100px,calc(100% - 48px));display:flex;justify-content:space-between;align-items:center;padding:22px 0 6px}
@@ -3974,6 +3976,8 @@ function auSlides(){
   for(let c=0;c<cols;c++){const list=[];for(let i=0;i<per;i++)list.push(imgs[(c*5+i*3)%imgs.length]);
     const tiles=list.map(u=>`<img src="${u}" alt="" loading="lazy">`).join("");html+=`<div class="au-bgcol">${tiles}${tiles}</div>`}
   $("auBgCols").innerHTML=html;
+  /* kenarda eriyen kayan fotoğraf arka planı (WebGL); olmazsa yukarıdaki sütunlar kalır */
+  try{if(window.KayanArka&&KayanArka.start(document.querySelector("#auth .au-bg"),imgs))$("auth").classList.add("au-gl")}catch(e){}
 }
 function openAuth(opts={}){
   auBack=!!opts.back;$("auBack").hidden=!auBack;
@@ -3983,7 +3987,7 @@ function openAuth(opts={}){
   auStatic();auMsg(opts.msg||"",opts.msg?"info":"");auSlides();
   $("auth").hidden=false;document.body.style.overflow="hidden";auPill();document.querySelector(".au-shell").scrollTop=0;
 }
-function closeAuth(){$("auth").hidden=true;document.body.style.overflow="";$("auSlides").innerHTML="";$("auBgCols").innerHTML=""}
+function closeAuth(){$("auth").hidden=true;document.body.style.overflow="";$("auSlides").innerHTML="";$("auBgCols").innerHTML="";if(window.KayanArka)KayanArka.stop();$("auth").classList.remove("au-gl")}
 function auSignIn(name,remember,toastMsg){
   const users=auUsers(),k=auKey(name);if(users[k]){users[k].last=Date.now();users[k].fails=0;users[k].lock=0;auSave(users)}
   const profs=getProfiles();if(!profs[name]){profs[name]={pin:null,created:Date.now(),av:(users[k]&&users[k].av)||null};store.set("bm-profiles",profs)}
@@ -4000,7 +4004,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v55";let n=0;const seen=new Set();
+  const SURUM="dm-v56";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -8329,6 +8333,7 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <script src="/js/topluluk.js" defer></script>
 <script src="/js/hareket.js" defer></script>
 <script src="/js/arayuz.js" defer></script>
+<script src="/js/kayan-arka.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>
