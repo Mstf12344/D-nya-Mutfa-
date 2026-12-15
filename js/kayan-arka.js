@@ -211,12 +211,13 @@
       gl.uniform4f(u.uOff, offs[0], offs[1], offs[2], 0);
       gl.uniform1f(u.uRows, ROWS); gl.uniform1f(u.uPitch, D.pitch * dpr); gl.uniform1f(u.uStep, D.step * dpr);
       gl.uniform1f(u.uRadius, 18 * dpr);
-      gl.uniform1f(u.uBlur, 18 * dpr); gl.uniform1f(u.uStretch, 1.4); gl.uniform1f(u.uDepth, 0.7);
-      gl.uniform1f(u.uCurve, 0.9); gl.uniform1f(u.uRepeat, 1);
-      gl.uniform1f(u.uSmear, 0.55); gl.uniform1f(u.uRainbow, 0.75);
+      /* bulanıklık, akma, gökkuşağı ve dalgalanma kapalı: kenarlarda da fotoğraflar net kalır */
+      gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uStretch, 0); gl.uniform1f(u.uDepth, 0);
+      gl.uniform1f(u.uCurve, 0); gl.uniform1f(u.uRepeat, 1);
+      gl.uniform1f(u.uSmear, 0); gl.uniform1f(u.uRainbow, 0);
       gl.uniform1f(u.uFade, 0.04); gl.uniform1f(u.uFadeY, 0.0);
-      gl.uniform1f(u.uTime, time / 1000); gl.uniform1f(u.uWobble, reduce ? 0 : 0.2);
-      gl.uniform1f(u.uEdge, D.edge * dpr); gl.uniform1f(u.uStart, 0.52); gl.uniform1i(u.uTex, 0);
+      gl.uniform1f(u.uTime, time / 1000); gl.uniform1f(u.uWobble, 0);
+      gl.uniform1f(u.uEdge, D.edge * dpr * 1000); gl.uniform1f(u.uStart, 0.52); gl.uniform1i(u.uTex, 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     /* sekme arka plandayken durdur */

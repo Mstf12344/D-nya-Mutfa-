@@ -945,6 +945,7 @@ html[data-skin="silk"] .hero-box::before{opacity:0}
 html[data-skin="silk"] .hb-c{border-color:rgba(255,255,255,.5)!important}
 html[data-skin="silk"] .wh-cta{box-shadow:0 10px 30px -12px rgba(229,56,59,.65)!important}
 @media (min-width:901px) and (pointer:fine){html[data-skin="silk"] .bar{background:color-mix(in srgb,var(--bg) 78%,transparent)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}}
+.au-check{color:var(--ink)!important}
 @media (prefers-reduced-motion: reduce){.au-bgcol{animation:none}}
 .au-shell{position:relative;z-index:1;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center}
 .au-top{width:min(1100px,calc(100% - 48px));display:flex;justify-content:space-between;align-items:center;padding:22px 0 6px}
@@ -4020,7 +4021,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v58";let n=0;const seen=new Set();
+  const SURUM="dm-v59";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
