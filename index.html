@@ -1376,9 +1376,9 @@ footer{border-top:1px solid var(--ink);font-size:12.5px;line-height:1.7;padding:
 
 /* ---------- 15. GİRİŞ / ÜYELİK EKRANI (atlas levhası) ---------- */
 .au{background:var(--bg)!important;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:48px 48px!important;color:var(--ink)}
-.au-bgcols{transform:none!important;inset:-4%!important;opacity:1}
-.au-bgcol img{border-radius:0!important;border:1px solid var(--ink)!important;box-shadow:none!important;filter:saturate(1.2) contrast(1.05)!important}
-.au-veil{display:none!important}
+.au-bgcols{transform:none!important;inset:-4%!important;opacity:.9}
+.au-bgcol img{border-radius:0!important;border:1px solid var(--ink)!important;box-shadow:none!important;filter:saturate(.85) contrast(1.02)!important}
+.au-veil{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 58%,transparent) 50%,var(--bg) 100%)!important}
 .au-brand{background:var(--bg)!important;box-shadow:none!important;border:1px solid var(--ink);border-radius:2px!important;font-family:var(--display)!important;font-weight:600;color:var(--ink)!important;padding:5px 12px 5px 5px!important}
 .au-logo{background:var(--ink)!important;color:var(--bg);border-radius:2px!important;box-shadow:none!important;width:34px;height:34px}
 .au-chip{border-radius:2px!important;border:1px solid var(--ink)!important;background:var(--surface)!important;color:var(--ink)!important;font-family:var(--mono);font-weight:500}
@@ -4000,7 +4000,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v54";let n=0;const seen=new Set();
+  const SURUM="dm-v53";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
