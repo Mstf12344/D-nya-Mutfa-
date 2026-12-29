@@ -7,3 +7,5 @@ supabase/
 dunya-mutfagi*.html
 README.md
 .github/
+# kaynak veri; site tools/veri_bol.py çıktısını kullanır
+veri/veri.js

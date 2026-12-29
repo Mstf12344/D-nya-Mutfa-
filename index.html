@@ -563,8 +563,6 @@ select{height:38px;border-radius:999px;border:1px solid var(--line);background:v
 .g-field input:focus{outline:none;border-color:#FFC98A;box-shadow:0 0 0 3px rgba(255,201,138,.25)}
 #gPin{letter-spacing:.5em;font-weight:800}
 .g-err.info{color:#FFE0B5!important;background:rgba(255,201,138,.12);border-radius:10px;padding:8px 10px}
-body.is-guest .fav,body.is-guest #sheetFav,body.is-guest #favToggle,body.is-guest #aiFab,body.is-guest #sheetAsk,body.is-guest #startCook,body.is-guest #shareBtn,body.is-guest .pchip,body.is-guest #pantryBtn{opacity:.5}
-body.is-guest .fav:hover,body.is-guest #sheetFav:hover,body.is-guest #favToggle:hover{opacity:.8}
 .g-check{display:flex;align-items:center;gap:10px;font-size:14px;color:#F2BDBD;margin:2px 4px 10px;cursor:pointer}
 .g-check input{width:18px;height:18px;accent-color:#FFC98A}
 .g-err{min-height:20px;margin:0 4px 8px;color:#FFB4B4;font-size:14px;font-weight:600}
@@ -934,6 +932,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 .au-gl .au-bgcols,.au-gl .au-veil{display:none!important}
 .au-bg .kayan-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .au-check{color:var(--ink)!important}
+/* fotoğrafların üstünde de okunsun */
+.au-top .au-link{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--ink)!important;padding:10px 16px!important;min-height:44px;font-weight:600!important;text-decoration:none!important}
+.au-top .au-link:hover{background:var(--ink)!important;color:var(--bg)!important}
 @media (prefers-reduced-motion: reduce){.au-bgcol{animation:none}}
 .au-shell{position:relative;z-index:1;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center}
 .au-top{width:min(1100px,calc(100% - 48px));display:flex;justify-content:space-between;align-items:center;padding:22px 0 6px}
@@ -1805,7 +1806,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   <div class="au-bg" aria-hidden="true"><div class="au-bgcols" id="auBgCols"></div></div><div class="au-veil" aria-hidden="true"></div>
   <div class="au-shell">
     <header class="au-top">
-      <div class="au-brand"><span class="au-logo"><svg class="lg-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="9.3" stroke-width="1.4" opacity=".6"/><circle cx="16" cy="16" r="6.4" fill="var(--lg-dot,#E8A86A)" fill-opacity=".22"/><ellipse cx="16" cy="16" rx="2.8" ry="6.4"/><path d="M9.6 16h12.8M10.6 12.8h10.8M10.6 19.2h10.8"/><path d="M2.4 5.5v4.2M4.2 5.5v4.2M6 5.5v4.2M2.4 9.7c0 1.6.8 2.5 1.8 2.5S6 11.3 6 9.7M4.2 12.2V26.5"/><path d="M28.6 26.5V5.5c-1.9 1.1-2.8 3.9-2.8 6.9 0 1.5.9 2.4 2.8 2.6"/></svg></span><b>World Kitchen</b></div>
+      <div class="au-brand" lang="en"><span class="au-logo"><svg class="lg-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="9.3" stroke-width="1.4" opacity=".6"/><circle cx="16" cy="16" r="6.4" fill="var(--lg-dot,#E8A86A)" fill-opacity=".22"/><ellipse cx="16" cy="16" rx="2.8" ry="6.4"/><path d="M9.6 16h12.8M10.6 12.8h10.8M10.6 19.2h10.8"/><path d="M2.4 5.5v4.2M4.2 5.5v4.2M6 5.5v4.2M2.4 9.7c0 1.6.8 2.5 1.8 2.5S6 11.3 6 9.7M4.2 12.2V26.5"/><path d="M28.6 26.5V5.5c-1.9 1.1-2.8 3.9-2.8 6.9 0 1.5.9 2.4 2.8 2.6"/></svg></span><b id="auBrandT">World Kitchen</b></div>
       <div class="au-top-r">
         <button type="button" class="au-link" id="auBack" hidden>← <span id="auBackLbl">Back to site</span></button>
         <button type="button" class="au-chip" id="auLang">EN</button>
@@ -1911,7 +1912,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
 </div>
 
 
-<script src="/veri/veri.js"></script>
+<script>var WB_DATA=[],MDB_FLAGS={};</script>
 <script src="/veri/wb-ozet.js"></script>
 <script src="/veri/turk-tarifleri.js"></script>
 <script src="/veri/sef-bilgi.js" defer></script>
@@ -2188,7 +2189,7 @@ const norm=s=>{let v=_nc.get(s);if(v!==undefined)return v;
   if(s.length<=160){if(_nc.size>60000)_nc.clear();_nc.set(s,v)}return v};
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{if(/^bm-(favs|checks|pantry)$/.test(k)&&!PROFILE)return}catch(e){}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
     try{if(PROFILE&&String(k).endsWith("@"+PROFILE)&&typeof sbSchedule==="function")sbSchedule()}catch(e){}}
 };
 
@@ -2936,7 +2937,7 @@ function mdbCountry0(area){
   const info=MDB_AREA_TR[area]||MDB_AREA_TR[area.split(",")[0]]||[area,""];
   let hsh=0;for(const ch of area)hsh=(hsh*31+ch.charCodeAt(0))%360;
   const cc=info[1];
-  c={id,name:info[0],flag:"🌍",flagUrl:MDB_FLAGS[cc]||"",color:mdbHex(hsh,55,38),dark:mdbHex(hsh,70,72),intro:"",recipes:[],mdb:true};
+  c={id,name:info[0],flag:"🌍",flagUrl:cc?"/bayrak/"+cc.toLowerCase()+".png":"",color:mdbHex(hsh,55,38),dark:mdbHex(hsh,70,72),intro:"",recipes:[],mdb:true};
   DATA.push(c);EN_COUNTRY[id]={name:wbEnName(area,cc),adj:area==="Unknown"?"World":area,intro:""};c.wb=true;
   return c;
 }
@@ -3086,11 +3087,19 @@ function mdbQuick(o,ad,steps){
   ["p","w","s"].forEach(k=>Object.defineProperty(diet,k,{enumerable:true,configurable:true,get(){const v=F().diet[k];Object.defineProperty(diet,k,{value:v,writable:true,enumerable:true,configurable:true});return v},set(v){Object.defineProperty(diet,k,{value:v,writable:true,enumerable:true,configurable:true})}}));
   return {diet,mins:z[3],time:mdbFmt(z[3],false),timeEn:mdbFmt(z[3],true),level:z[4]?"Orta":"Kolay"};
 }
+/* yapılış dosyaları: 24 parça; tarif açılınca o parça, sayfa boşta kalınca hepsi (çevrimdışı kullanım için) iner */
+const WB_ADIM={n:24,v:{},p:{},al(i){const k=i%this.n;return this.p[k]||(this.p[k]=fetch("/veri/adim/"+k+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{Object.assign(this.v,d);return true}).catch(()=>{delete this.p[k];return false}))},
+  async hepsi(){for(let k=0;k<this.n;k++){if(!this.p[k])await this.al(k);await new Promise(r=>setTimeout(r,120))}}};
+const adimHazir=r=>!r||r.src!=="wb"||r.wbId>9e6||!!WB_ADIM.v[r.wbId];
+function adimYukle(r){return adimHazir(r)?Promise.resolve(true):WB_ADIM.al(r.wbId)}
 function mdbToRecipe(o){
   const c=mdbCountry(o.a),key="wb-"+o.i;
-  const ing=o.L.filter(x=>!x.startsWith("§ ")),steps=o.s.filter(x=>!x.startsWith("§ "));
-  const ad={g:[...ing,...(o.k||[])].map(x=>[x]),s:steps.join("\n"),c:o.c||""};
-  const E=mdbQuick(o,ad,steps);
+  const ing=o.L.filter(x=>!x.startsWith("§ "));
+  /* yapılış, not ve tanıtım ayrı dosyada (veri/adim): tarif açılınca iner */
+  const D=()=>o.z?WB_ADIM.v[o.i]||{}:o,stepsOf=()=>(D().s||[]).filter(x=>!x.startsWith("§ "));
+  const steps={join:x=>stepsOf().join(x)};
+  const ad={g:[...ing,...(o.k||[])].map(x=>[x]),get s(){return stepsOf().join("\n")},c:o.c||""};
+  const E=mdbQuick(o,ad,o.z?[]:stepsOf());
   if(o.v>=1&&!E.diet.d.includes("veg"))E.diet.d.unshift("veg");
   if(o.v===2&&!E.diet.d.includes("vegan"))E.diet.d.splice(E.diet.d.indexOf("veg")+1,0,"vegan");
   const wm=wbMins(o.tm),mins=wm||E.mins;
@@ -3102,17 +3111,17 @@ function mdbToRecipe(o){
   const credit=`Bu tarif Wikibooks Cookbook’tan alınmıştır ve CC BY-SA 4.0 lisansıyla paylaşılır; malzemeler ve yapılış özgün hâliyle İngilizcedir.`;
   const creditEn=`This recipe comes from the Wikibooks Cookbook and is shared under CC BY-SA 4.0.`;
   return {title:o.n,emoji:"🍽️",mins,time:wm?wbFmt(wm,false):E.time,serves:o.sv?o.sv+" kişilik":"—",level,diet:E.diet,
-    desc:o.own?`${c.name} · ${course[0]}`:`${c.name} · ${course[0]} · Wikibooks`,yt:o.n+" recipe",ing,steps,
-    tip:(o.nt&&o.nt[0])||(o.own?"":"Wikibooks tarifi; içerik İngilizcedir."),story:(o.own?"Bu tarif Dünya Mutfağı’na özgüdür.":credit)+(o.in?(o.own?" ":" Wikibooks’taki açıklama: “")+o.in+(o.own?"":"”"):""),
+    desc:o.own?`${c.name} · ${course[0]}`:`${c.name} · ${course[0]} · Wikibooks`,yt:o.n+" recipe",ing,get steps(){return stepsOf()},
+    get tip(){const d=D();return (d.nt&&d.nt[0])||(o.own?"":"Wikibooks tarifi; içerik İngilizcedir.")},get story(){const d=D();return (o.own?"Bu tarif Dünya Mutfağı’na özgüdür.":credit)+(d.in?(o.own?" ":" Wikibooks’taki açıklama: “")+d.in+(o.own?"":"”"):"")},
     own:!!o.own,legend:false,img:o.p||wbArt({title:o.n,wbCourse:o.c,country:c}),src:"wb",wbId:o.i,wbCourse:o.c||"",ytUrl:"",key,country:c,order:RECIPES.length,
     wb:{url,drawn:!o.p,img:o.p?{a:o.pa||"",l:o.pl||"",u:o.pu||"",r:!!o.pr}:null},
     en:{time:wm?wbFmt(wm,true):E.timeEn,serves:o.sv?"Serves "+o.sv:"—",desc:`${o.a==="Unknown"?"World":o.a} · ${course[1]}${o.own?"":" · Wikibooks"}`,
-      story:(o.own?"This recipe is original to Dünya Mutfağı.":creditEn)+(o.in?" "+o.in:""),tip:(o.nt&&o.nt[0])||"Recipe from the Wikibooks Cookbook."}};
+      get story(){const d=D();return (o.own?"This recipe is original to Dünya Mutfağı.":creditEn)+(d.in?" "+d.in:"")},get tip(){const d=D();return (d.nt&&d.nt[0])||"Recipe from the Wikibooks Cookbook."}}};
 }
 function mdbMerge(list){
   if(!list||!list.length)return 0;
   const have=new Set(RECIPES.map(r=>r.key));let n=0;
-  const HIDE=/^Abacha Mmiri/i;list.forEach(o=>{if(!o||!o.i||have.has("wb-"+o.i)||HIDE.test(o.n||""))return;const r=mdbToRecipe(o);if(!r.ing.length&&!r.steps.length)return;RECIPES.push(r);have.add(r.key);n++});
+  const HIDE=/^Abacha Mmiri/i;list.forEach(o=>{if(!o||!o.i||have.has("wb-"+o.i)||HIDE.test(o.n||""))return;const r=mdbToRecipe(o);if(!r.ing.length&&!o.z&&!r.steps.length)return;RECIPES.push(r);have.add(r.key);n++});
   MDB_INFO.count=RECIPES.filter(r=>r.src==="wb").length;
   try{MIX=null}catch(e){}
   return n;
@@ -3121,7 +3130,19 @@ function mdbMerge(list){
 const WB_EXTRA=[{"i": 9000001, "n": "Lahmacun (Turkish Thin Meat Flatbread)", "a": "Turkish", "c": "Main course", "L": ["§ Dough", "500 g (4 cups) plain flour", "1 tsp salt", "1 tsp sugar", "1 tsp instant dry yeast", "about 250 ml (1 cup) lukewarm water", "2 tbsp olive oil", "§ Topping", "300 g minced lamb or beef", "2 medium tomatoes, grated and drained", "1 medium onion, grated and squeezed dry", "1 green pepper, finely chopped", "3 garlic cloves, crushed", "1 small bunch of parsley, finely chopped", "1 tbsp tomato paste", "1 tbsp red pepper paste (biber salçası)", "1 tsp paprika", "1 tsp pul biber (chilli flakes)", "1 tsp salt", "½ tsp black pepper", "§ To serve", "Lemon wedges", "Fresh parsley", "Sliced red onion (optional)", "Sumac (optional)"], "s": ["Mix the flour, salt, sugar and yeast. Add the water and olive oil and knead for 8–10 minutes until smooth and elastic. Cover and let rise for 1 hour.", "Mix all the topping ingredients in a bowl until it becomes a thick, spreadable paste. If it is wet, drain off the excess liquid, otherwise the dough will turn soggy.", "Heat the oven to its highest setting, 250 °C (480 °F), with a baking tray or pizza stone inside.", "Divide the dough into 8 balls. On a floured surface roll each one out as thin as you can, almost see-through, to about 20–25 cm (8–10 in) across.", "Spread a thin, even layer of topping over each round, right to the edges. Use about 2 heaped tablespoons each.", "Bake one or two at a time for 5–7 minutes, until the edges are lightly golden and the base is crisp but still bendable. Do not overbake.", "Serve hot, scattered with parsley and onion, with lemon squeezed over. Roll it up around the herbs and eat it with your hands."], "k": ["flour", "salt", "sugar", "yeast", "water", "olive oil", "lamb", "beef", "tomatoes", "onion", "green pepper", "garlic", "parsley", "tomato paste", "pepper paste", "paprika", "chilli flakes", "lemon", "sumac"], "nt": ["Roll the dough very thin and keep the topping thin too; that is what makes lahmacun crisp.", "Squeeze the grated onion and tomato well so the mixture is not watery.", "A very hot oven is the key; a home oven works best with a preheated pizza stone or inverted baking tray."], "in": "Lahmacun is a thin, crisp flatbread topped with spiced minced meat, tomato and herbs, a staple of Turkish street food and the southeast of the country. It is usually rolled up around fresh parsley with a squeeze of lemon.", "tm": "1 hour 30 minutes", "df": 3, "sv": 4, "v": 0, "own": 1, "p": "https://commons.wikimedia.org/wiki/Special:FilePath/Lahmacun_in_Istanbul.jpg?width=640", "pa": "LWYang", "pl": "CC BY 2.0", "pu": "https://commons.wikimedia.org/wiki/File:Lahmacun_in_Istanbul.jpg"}];
 /* siteden kaldırılan Wikibooks tarifleri (kimlik numarasıyla) */
 const WB_HIDE=new Set([236968]); /* Yuvarlak (Greek Meatballs) */
-mdbMerge(WB_DATA.concat(WB_EXTRA).filter(o=>!WB_HIDE.has(o.i)));
+mdbMerge(WB_EXTRA);
+let WB_KURULDU=false;
+/* veri/dizin.js inince çağrılır: Wikibooks tarifleri listeye katılır, ekran yenilenir */
+function wbKur(){
+  if(WB_KURULDU||!WB_DATA.length||!window.DM_HAZIR)return;WB_KURULDU=true;
+  mdbMerge(WB_DATA.filter(o=>!WB_HIDE.has(o.i)));WB_DATA=[];
+  try{kcalEkle&&kcalEkle()}catch(e){}
+  document.documentElement.classList.remove("dm-bekle");
+  try{applyStatic();$("heroText").textContent=t("heroText",DATA.length,RECIPES.length);renderChips();renderGrid(true);renderPantry();updateFavBadge()}catch(e){console.error(e)}
+  dispatchEvent(new Event("dm-tarifler"));
+  const bos=window.requestIdleCallback||(f=>setTimeout(f,4000)),cn=navigator.connection||{};
+  if(!cn.saveData&&!/2g/.test(cn.effectiveType||""))setTimeout(()=>bos(()=>WB_ADIM.hepsi()),6000);
+}
 /* Wikibooks kaynak ve lisans notu (CC BY-SA 4.0 gereği her tarifte gösterilir) */
 function wbCredit(r){
   if(r.src==="uye")return window.Topluluk?Topluluk.kredi(r):"";
@@ -3336,8 +3357,8 @@ let PROFILE=(()=>{
   try{const s=sessionStorage.getItem("bm-session");if(s){const n=JSON.parse(s);if(ok(n))return n}}catch(e){}
   const r=store.get("bm-session",null);return ok(r)?r:null})();
 const K=k=>PROFILE?k+"@"+PROFILE:k;
-let favs=new Set(PROFILE?store.get(K("bm-favs"),[]):[]);
-let checks=PROFILE?store.get(K("bm-checks"),{}):{};
+let favs=new Set(store.get(K("bm-favs"),[]));
+let checks=store.get(K("bm-checks"),{});
 
 function isDark(){const t=document.documentElement.getAttribute("data-theme");if(t)return t==="dark";return matchMedia("(prefers-color-scheme: dark)").matches}
 const col=c=>isDark()?c.dark:c.color;
@@ -3345,6 +3366,7 @@ const col=c=>isDark()?c.dark:c.color;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1900)}
 
 /* ---------- list ---------- */
+window.DM_HAZIR=false;
 /* "Tümü" görünümünde yemekler karışık sıralanır: her ülke listeye eşit aralıklarla dağılır,
    yan yana aynı ülke gelmez. Sıra sayfa her açıldığında yeniden karılır. */
 let MIX=null;
@@ -3362,10 +3384,22 @@ function mixRank(r){
   }
   return MIX.get(r.key)??999;
 }
+/* Türkçe yazınca İngilizce tarifler de bulunsun: "tavuk" → chicken, "mercimek çorbası" → lentil + soup */
+const ARA_TR={corba:"soup stew",tatli:"dessert sweet cake pudding",kek:"cake cupcake muffin",pasta:"cake gateau",kurabiye:"cookie biscuit",ekmek:"bread loaf",borek:"pastry pie turnover",corek:"bun roll",salata:"salad",pilav:"rice pilaf",kofte:"meatball kofta patty",makarna:"pasta spaghetti macaroni noodle",eriste:"noodle",sos:"sauce gravy dip",turta:"pie tart",guvec:"casserole stew",kizartma:"fried fritter",izgara:"grilled barbecue",firin:"baked roast",kahvalti:"breakfast pancake omelette",icecek:"drink beverage juice",dondurma:"ice cream sorbet",recel:"jam",tursu:"pickle",kebap:"kebab",kebab:"kebab",sarma:"roll stuffed",dolma:"stuffed",haslama:"boiled",omlet:"omelette omelet",krep:"crepe pancake",hamburger:"burger",tavuk:"chicken",et:"beef meat lamb",dana:"beef veal",sigir:"beef",kuzu:"lamb mutton",kiyma:"ground beef minced",hindi:"turkey",balik:"fish salmon cod tuna",somon:"salmon",karides:"shrimp prawn",ton:"tuna",patates:"potato",sogan:"onion",sarimsak:"garlic",domates:"tomato",salca:"tomato paste",biber:"pepper chili",patlican:"eggplant aubergine",kabak:"zucchini courgette squash",balkabagi:"pumpkin",havuc:"carrot",ispanak:"spinach",lahana:"cabbage",karnabahar:"cauliflower",brokoli:"broccoli",pirasa:"leek",kereviz:"celery",mantar:"mushroom",misir:"corn",bezelye:"pea",fasulye:"bean",nohut:"chickpea garbanzo",mercimek:"lentil dal",bulgur:"bulgur",pirinc:"rice",yulaf:"oat",un:"flour",yumurta:"egg",sut:"milk",yogurt:"yogurt yoghurt",peynir:"cheese",krema:"cream",tereyagi:"butter",zeytinyagi:"olive oil",zeytin:"olive",avokado:"avocado",elma:"apple",armut:"pear",muz:"banana",cilek:"strawberry",limon:"lemon",portakal:"orange",ananas:"pineapple",uzum:"grape raisin",kiraz:"cherry",visne:"cherry",seftali:"peach",kayisi:"apricot",incir:"fig",hurma:"date",nar:"pomegranate",cikolata:"chocolate cocoa",kakao:"cocoa",kahve:"coffee",cay:"tea",bal:"honey",seker:"sugar",findik:"hazelnut",fistik:"peanut pistachio",ceviz:"walnut",badem:"almond",susam:"sesame tahini",hindistancevizi:"coconut",zencefil:"ginger",tarcin:"cinnamon",kimyon:"cumin",nane:"mint",maydanoz:"parsley",dereotu:"dill",feslegen:"basil",kori:"curry",kori:"curry",aci:"spicy hot chili",vegan:"vegan",vejetaryen:"vegetarian",sandvic:"sandwich",pizza:"pizza",lazanya:"lasagna",gozleme:"flatbread",manti:"dumpling ravioli",sushi:"sushi",sucuk:"sausage",sosis:"sausage",pastirma:"bacon",jambon:"ham",ordek:"duck",midye:"mussel clam",ahtapot:"octopus",kalamar:"squid",yengec:"crab"};
+const _aq=new Map();
+function araTerim(q){let v=_aq.get(q);if(v)return v;
+  v=q.split(/\s+/).filter(Boolean).map(w=>{const o=[w],ek=k=>{if(ARA_TR[k])ARA_TR[k].split(" ").forEach(x=>o.push(x));return !!ARA_TR[k]};
+    if(!ek(w)&&w.length>3){const kok=[w.replace(/(lari|leri|lar|ler|li|lu|si|su|i|u|a|e|nin|nun|in|un)$/,""),w.replace(/(gi|bi|ci|di)$/,m=>({gi:"k",bi:"p",ci:"c",di:"t"})[m]),w.replace(/(sulu|suz|siz|li|lu|si|su)$/,"")];for(const k of kok)if(k.length>1&&ek(k)){o.push(k);break}}
+    return o});
+  if(_aq.size>300)_aq.clear();_aq.set(q,v);return v}
+const araIc=(m,w)=>{let i=m.indexOf(w);while(i>=0){if(i===0||!/[a-z0-9]/.test(m[i-1]))return true;if(w.length>4)return true;i=m.indexOf(w,i+1)}return false};
+function araUygun(r,q){const m=sblob(r);return m.includes(q)&&(q.length>3||araIc(m,q))||araTerim(q).every(a=>a.some(w=>araIc(m,w)))}
+function araPuan(r,q){const b=norm(L(r,"title")+" "+r.title+" "+((r.en&&r.en.title)||"")),t=araTerim(q);let p=0;
+  if(b.startsWith(q))p+=60;if(b.includes(q))p+=40;t.forEach(a=>{if(a.some(w=>araIc(b,w)))p+=20});if(r.src!=="wb")p+=12;if(r.wb&&!r.wb.drawn)p+=3;return p}
 /* Tarifin aranabilir metni (başlık, açıklama, ülke, hikâye, malzemeler) dil başına bir kez hazırlanır */
 const _sbW=new WeakMap();
 function sblob(r){let o=_sbW.get(r);if(!o){o={};_sbW.set(r,o)}
-  return o[LANG]||(o[LANG]=norm([L(r,"title"),L(r,"desc"),CN(r.country),L(r,"story"),...L(r,"ing"),r.title].join(" ")))}
+  return o[LANG]||(o[LANG]=norm([L(r,"title"),L(r,"desc"),CN(r.country),r.src==="wb"?"":L(r,"story"),...L(r,"ing"),r.title,(r.en&&r.en.title)||""].join(" ")))}
 function filtered(){
   const q=norm(state.q.trim());
   let list=RECIPES.filter(r=>
@@ -3374,7 +3408,8 @@ function filtered(){
     (!state.onlyFav||favs.has(r.key))&&
     (!state.legendOnly||r.legend)&&
     (!state.srcOnly||r.src==="wb")&&
-    (!q||sblob(r).includes(q)));
+    (!q||araUygun(r,q)));
+  if(q&&state.sort==="default"){const pu=new Map(list.map(r=>[r,araPuan(r,q)]));return list.sort((a,b)=>pu.get(b)-pu.get(a)||a.order-b.order)}
   if(state.sort==="fast")list.sort((a,b)=>a.mins-b.mins);
   else if(state.sort==="az")list.sort((a,b)=>L(a,"title").localeCompare(L(b,"title"),LANG));
   else if(state.sort==="kcal")list.sort((a,b)=>(a.kcal||9999)-(b.kcal||9999));
@@ -3441,7 +3476,6 @@ window.addEventListener("DOMContentLoaded",tezgahInit);
 function resetFilters(){state={...state,country:"all",q:"",level:"",sort:"default",onlyFav:false,legendOnly:false,srcOnly:false};if(typeof mdbStatic==="function")mdbStatic();$("legendToggle").setAttribute("aria-pressed","false");$("q").value="";$("level").value="";$("sort").value="default";$("favToggle").setAttribute("aria-pressed","false");renderChips();renderGrid()}
 
 function toggleFav(key){
-  if(!PROFILE){askAccount("fav");return}
   const r=RECIPES.find(x=>x.key===key);
   if(favs.has(key)){favs.delete(key);toast(t("favRemoved",L(r,"title")))}else{favs.add(key);toast(t("favAdded",L(r,"title")));if(typeof logEvent==="function")logEvent("f",key)}
   store.set(K("bm-favs"),[...favs]);updateFavBadge();renderGrid();
@@ -3452,7 +3486,8 @@ function updateFavBadge(){setTimeout(()=>{if(typeof mnavUpdate==="function")mnav
 /* ---------- detail ---------- */
 let lastFocus=null;
 function openSheet(key,tab){
-  lastFocus=document.activeElement;
+  {const w=RECIPES.find(x=>x.key===key);if(!w)return;if(!adimHazir(w))adimYukle(w).then(ok=>{if(state.open===key){if(ok)renderSheet();else toast(LANG==="en"?"Couldn't load the steps, check your connection":"Yapılış yüklenemedi, bağlantını kontrol et")}})}
+  if(!$("sheet").classList.contains("open"))lastFocus=document.activeElement;
   state.open=key;state.tab=tab||"ing";if(typeof trackView==="function")trackView(key);if(state.tab==="story"&&typeof trackStory==="function")trackStory();
   renderSheet();
   $("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
@@ -3553,7 +3588,6 @@ function renderSheet(){
   $("sheetBody").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="story"&&state.tab!=="story"&&typeof trackStory==="function")trackStory();state.tab=b.dataset.tab;renderSheet()});
   $("startCook").onclick=()=>openCook();
   $("sheetBody").querySelectorAll(".ing input").forEach(inp=>inp.onchange=()=>{
-      if(!PROFILE){inp.checked=!inp.checked;askAccount("check");return}
     const set=new Set(checks[r.key]||[]);const i=+inp.dataset.i;inp.checked?set.add(i):set.delete(i);
     checks[r.key]=[...set];store.set(K("bm-checks"),checks);
     const d=checks[r.key].length;
@@ -3572,7 +3606,6 @@ function renderSheet(){
 }
 
 async function copyList(){
-  if(!PROFILE){askAccount("list");return}
   const r=RECIPES.find(x=>x.key===state.open);if(!r)return;
   const ck=new Set(checks[r.key]||[]);
   const ING=L(r,"ing");const missing=ING.filter((_,i)=>!ck.has(i));
@@ -3639,7 +3672,7 @@ function currentStepText(){const r=RECIPES.find(x=>x.key===state.open);if(!r)ret
 /* ---------- cooking mode ---------- */
 let timer={left:0,total:0,h:null,running:false};
 function stepMinutes(s){const m=s.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(dakika|saniye|minutes?|seconds?)(?!\s*(az|less))/i);if(!m)return 0;const n=+(m[2]||m[1]);return /^(saniye|second)/i.test(m[3])?n/60:n}
-function openCook(){if(!PROFILE){askAccount("cook");return}if(typeof trackCook==="function")trackCook(state.open);state.step=0;$("cook").classList.add("open");renderCook();setTimeout(()=>$("nextStep").focus(),50)}
+function openCook(){{const w=RECIPES.find(x=>x.key===state.open);if(!adimHazir(w)){adimYukle(w).then(ok=>ok&&openCook());return}}if(typeof trackCook==="function")trackCook(state.open);state.step=0;$("cook").classList.add("open");renderCook();setTimeout(()=>$("nextStep").focus(),50)}
 function closeCook(){stopTimer();stopSpeak();$("cook").classList.remove("open");$("startCook")&&$("startCook").focus()}
 function renderCook(){
   const r=RECIPES.find(x=>x.key===state.open);const n=r.steps.length;
@@ -3669,7 +3702,7 @@ function stopTimer(){clearInterval(timer.h);timer.running=false}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
 
 /* ---------- pantry ---------- */
-let pantrySel=new Set((PROFILE?store.get(K("bm-pantry"),[]):[]).filter(x=>PANTRY_BY[x]));
+let pantrySel=new Set(store.get(K("bm-pantry"),[]).filter(x=>PANTRY_BY[x]));
 let pantryQ="";
 const PN=p=>LANG==="en"?p.en:p.tr;
 function renderPantry(){
@@ -3685,7 +3718,6 @@ function renderPantry(){
       `<button class="pchip" data-id="${p.id}" aria-pressed="${pantrySel.has(p.id)}"><span>${p.e}</span>${esc(PN(p))}</button>`).join("")}</div></div>`;
   }).join("")||`<p class="p-empty">${t("pNoMatch")}</p>`;
   $("pBox").querySelectorAll(".pchip").forEach(b=>b.onclick=()=>{
-    if(!PROFILE){askAccount("pantry");return}
     const id=b.dataset.id;pantrySel.has(id)?pantrySel.delete(id):pantrySel.add(id);
     store.set(K("bm-pantry"),[...pantrySel]);b.setAttribute("aria-pressed",pantrySel.has(id));
     $("pSel").textContent=t("pSel",pantrySel.size);$("pClear").hidden=!pantrySel.size;renderPantryResults();
@@ -3818,8 +3850,14 @@ function renderGate(){
 function gateErr(msg){$("gErr").classList.remove("info");$("gErr").textContent=msg;const c=document.querySelector(".gate-card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
 function openGate(canBack){openAuth({back:!!canBack})}
 function closeGate(){$("gate").classList.remove("open");$("gate").setAttribute("aria-hidden","true");document.body.style.overflow="";$("gateCols").innerHTML=""}
+/* Misafirken cihazda biriken favori, liste, menü ve notlar ilk girişte hesaba eklenir */
+function misafirTasi(){try{let n=0;BK_KEYS.forEach(k=>{const raw=localStorage.getItem(k);if(raw==null)return;let g=JSON.parse(raw);const h=store.get(k+"@"+PROFILE,null);let y=h;
+    if(Array.isArray(g)){if(!g.length){localStorage.removeItem(k);return}const say=x=>x&&typeof x==="object"?JSON.stringify(x.id||x):x;const v=new Set((Array.isArray(h)?h:[]).map(say));
+      y=k==="bm-plan"?(Array.isArray(h)&&h.some(d=>d&&d.length)?h:g):[...(Array.isArray(h)?h:[]),...g.filter(x=>!v.has(say(x)))]}
+    else if(g&&typeof g==="object")y=k==="bm-stats"?(h||g):Object.assign({},g,h||{});else y=h==null?g:h;
+    store.set(k+"@"+PROFILE,y);localStorage.removeItem(k);n++});return n}catch(e){return 0}}
 function loadProfileData(){
-  if(!PROFILE){favs=new Set();checks={};pantrySel=new Set();updateFavBadge();refresh();updateUserBtn();return}
+  if(PROFILE)misafirTasi();
   favs=new Set(store.get(K("bm-favs"),[]));checks=store.get(K("bm-checks"),{});setTimeout(()=>cleanUserData(true),0);
   pantrySel=new Set(store.get(K("bm-pantry"),[]).filter(x=>PANTRY_BY[x]));
   updateFavBadge();refresh();updateUserBtn();
@@ -3940,7 +3978,7 @@ function auErr(t,inp){auMsg(t);auShake();if(inp){inp.classList.add("bad");inp.fo
 
 function auStatic(){
   const T=aut();
-  $("auPitchH").innerHTML=T.pitchH;$("auCardNo").textContent=T.card;$("auPitchL").innerHTML=T.pitch.map(([i,t])=>`<li><b>${i}</b>${esc(t)}</li>`).join("");
+  {const b=$("auBrandT");b.textContent=LANG==="en"?"World Kitchen":"Dünya Mutfağı";b.parentNode.lang=LANG}$("auPitchH").innerHTML=T.pitchH;$("auCardNo").textContent=T.card;$("auPitchL").innerHTML=T.pitch.map(([i,t])=>`<li><b>${i}</b>${esc(t)}</li>`).join("");
   $("auTabLogin").textContent=T.tabLogin;$("auTabReg").textContent=T.tabReg;
   $("lUserL").textContent=T.user;$("lPassL").textContent=T.pass;$("lRememberL").textContent=T.remember;$("auForgotBtn").textContent=T.forgot;$("lSubmit").textContent=T.loginBtn;
   $("rUserL").textContent=T.user;$("rUserH").textContent=T.userHint;$("rPassL").textContent=T.pass;$("rPass2L").textContent=T.pass2;$("rAvL").textContent=T.av;$("rSubmit").textContent=T.regBtn;
@@ -4015,7 +4053,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v63";let n=0;const seen=new Set();
+  const SURUM="dm-v64";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4264,7 +4302,7 @@ function openPassView(){
 }
 
 /* Misafir bir şey kaydetmeye çalışınca hesap ister */
-function askAccount(kind){const msg=(GT[LANG].needAcc||{})[kind]||"";toast("🔐 "+msg);openAuth({back:true,msg:"🔐 "+msg})}
+function askAccount(kind){const msg=(GT[LANG].needAcc||{})[kind]||"";openAuth({back:true,msg,view:/^(tarif|yorum)$/.test(kind)?"email":undefined})}
 $("gateBtn").onclick=()=>openGate(true);
 $("tarifEkleBtn").onclick=()=>{if(window.Topluluk)Topluluk.tarifFormu();else{const b=$("tpBolum");if(b)b.scrollIntoView({behavior:"smooth"})}};
 $("gateBack").onclick=()=>closeGate();
@@ -4387,7 +4425,6 @@ function logEvent(a,k){if(!PROFILE)return;const s=getStats();s.ev=[...(s.ev||[])
 const getNotes=()=>PROFILE?store.get(K("bm-notes"),{}):{};
 const getDone=()=>PROFILE?store.get(K("bm-done"),{}):{};
 function markDone(key){
-  if(!PROFILE){askAccount("cook");return}
   const d=getDone();d[key]=[...(d[key]||[]),Date.now()].slice(-50);store.set(K("bm-done"),d);logEvent("d",key);
   const r=RECIPES.find(x=>x.key===key);toast(gt("doneToast",L(r,"title")));renderSheet();
 }
@@ -4693,7 +4730,6 @@ function aiStatic(){
   $("aiFoot").textContent=at("foot");
 }
 function openAi(prefill){
-  if(!PROFILE){askAccount("chef");return}
   if(!aiSample)return;
   aiStatic();aiRenderSugs();aiRender();
   $("aiPanel").hidden=false;$("aiFab").hidden=true;
@@ -5032,6 +5068,7 @@ const ChefAI=(()=>{
       +(last?(en()?"\n\nThat's the last step. Enjoy your meal! 🎉":"\n\nBu son adımdı. Afiyet olsun! 🎉"):"");
   }
   function startSteps(r){
+    if(!adimHazir(r)){adimYukle(r);ctx.offer={type:"steps",r};chips([T2("Evet, başlayalım","Yes, let's start")]);return T2(`${link(r)} tarifini getiriyorum. Hazır olunca **evet** yaz, başlayalım.`,`Fetching ${link(r)}. Type **yes** and we'll start.`)}
     ctx.stepRecipe=r;ctx.step=0;ctx.lastRecipe=r;ctx.offer=null;
     const ing=L(r,"ing");
     return (en()?`Let's make ${link(r)}! First, get these ready:\n`:`Hadi ${link(r)} yapalım! Önce şunları hazırla:\n`)+bullets(ing)+"\n\n"+stepText();
@@ -6336,6 +6373,15 @@ const ChefAI=(()=>{
         return link(o.r)+"\n"+(L(o.r,"story")||"")+"\n\n"+(en()?"Shall I walk you through making it?":"Nasıl yapıldığını adım adım anlatayım mı?")}
     }
     if(ctx.offer&&/^(hayir|gerek yok|istemem|sonra|no|nope|not now)\b/.test(n)){ctx.offer=null;chips([en()?"Suggest a dish":"Yemek öner",en()?"Tell me a joke":"Şaka yap"]);return en()?"No problem! What else can I do for you?":"Sorun değil! Başka nasıl yardımcı olabilirim?"}
+    // 2b) "Evde yumurta ve domates var" / "mantı için kaç yumurta lazım" – sohbetten önce
+    {const dolap=/\b(evde|elimde|dolapta|buzdolabinda|mutfakta|i have|i ve got|in my fridge)\b/.test(n)&&/\b(var|kaldi|have|got|fridge)\b/.test(n)&&findIngredients(text).length>0&&!/yerine|instead|allerj|alerji/.test(n);
+     if(dolap){const f0={ings:findIngredients(text),country:findCountry(text),minutes:findMinutes(text),easy:/kolay|basit|easy|simple/.test(n),veg:/vejetaryen|etsiz|vegetarian|vegan/.test(n),drink:false,dessert:/tatli|dessert/.test(n),soup:/corba|soup/.test(n),not:[]};
+       ctx.shown=new Set();return recommendReply(f0,false)}
+     const nk=/\b(kac|ne kadar|kac tane|how many|how much)\b/.test(n)&&/\b(lazim|gerek|gerekir|gerekli|koy|koyulur|kullan|need|use)/.test(n),rr=nk&&(findRecipe(text)||(ctx.lastRecipe||null)),gi=rr&&findIngredients(text);
+     if(rr&&gi&&gi.length&&window.DMListe){const p=findPeople(text),base=parseFloat((L(rr,"serves").match(/\d+/)||["4"])[0]),h=p==="half"?base/2:p==="double"?base*2:(p||base),ad=gi.map(id=>PANTRY_BY[id]).filter(Boolean).flatMap(x=>[N(x.tr),N(x.en)]).flatMap(x=>x.split(/[^a-z]+/)).filter(x=>x.length>2);
+       const sat=L(rr,"ing").filter(x=>{const m=N(x);return ad.some(a=>m.includes(a))});
+       if(sat.length){ctx.lastRecipe=rr;ctx.offer={type:"steps",r:rr};chips([en()?"How do I make it?":"Nasıl yapılır?",en()?"All ingredients":"Tüm malzemeler"]);
+         return (en()?`For ${link(rr)}, **${fmt(h)}** servings:\n`:`${link(rr)}, **${fmt(h)} kişilik**:\n`)+bullets(sat.map(x=>DMListe.scale(x,h/base)))}}}
     // 3) Küçük sohbet
     const gcSafe=/intihar|kendimi oldur|olmek istiyorum|yasamak istemiyorum|kendime zarar|canima kiy|kill myself|suicide|want to die|hurt myself/.test(n);
     if(!gcSafe){const c3=chat3(text,n);if(c3)return c3}
@@ -6450,7 +6496,7 @@ const ChefAI=(()=>{
     const list=all.slice(0,3);
     if(!list.length){chips([en()?"Suggest anything":"Herhangi bir şey öner"]);ctx.lastFilters=null;
       return more?(en()?"That's all I have for that. Try different conditions!":"Bu koşullara uyan başka tarifim kalmadı. Farklı bir şey deneyelim mi?"):(en()?"I couldn't find a recipe matching all of that. Try fewer conditions.":"Bunların hepsine uyan bir tarif bulamadım. Daha az koşulla tekrar dene.")}
-    list.forEach(r=>ctx.shown.add(r.key));ctx.lastList=list;ctx.lastRecipe=list[0];ctx.offer={type:"steps",r:list[0]};
+    list.forEach(r=>{ctx.shown.add(r.key);adimYukle(r)});ctx.lastList=list;ctx.lastRecipe=list[0];ctx.offer={type:"steps",r:list[0]};
     const cond=[];
     if(f.ings.length)cond.push((en()?"with ":"")+f.ings.map(id=>PN(PANTRY_BY[id])).join(", ")+(en()?"":" ile"));
     if(f.country)cond.push(CN(DATA.find(c=>c.id===f.country)));
@@ -6733,7 +6779,6 @@ function vsStatic(){const b=$("vsBtn");b.title=vst("btn");b.setAttribute("aria-l
 function vsTry(){if(!canSpeak)return;try{speechSynthesis.cancel()}catch(e){}if(typeof speakingIdx!=="undefined")speakingIdx=-1;chefSay(vsSample())}
 function vsToggle(open,where){
   if(open===undefined)open=$("aiVSet").hidden||(where&&vsWhere!==where);
-  if(open&&!PROFILE){askAccount("chef");return}
   const pn=$("aiVSet");
   if(open){vsWhere=where||"top";
     if(vsWhere==="ai"){$("aiPanel").insertBefore(pn,$("aiCtx"));pn.classList.add("in-ai")}
@@ -6838,7 +6883,7 @@ $("bsForm").onsubmit=e=>{e.preventDefault();clearTimeout(bsT);bsRun(true);$("bsQ
 bsTexts();
 $("level").onchange=e=>{state.level=e.target.value;renderGrid()};
 $("sort").onchange=e=>{state.sort=e.target.value;renderGrid()};
-$("favToggle").onclick=()=>{if(!PROFILE&&!state.onlyFav){askAccount("favList");return}state.onlyFav=!state.onlyFav;$("favToggle").setAttribute("aria-pressed",state.onlyFav);renderGrid()};
+$("favToggle").onclick=()=>{state.onlyFav=!state.onlyFav;$("favToggle").setAttribute("aria-pressed",state.onlyFav);renderGrid()};
 $("closeSheet").onclick=closeSheet;$("scrim").onclick=closeSheet;
 $("sheetFav").onclick=()=>toggleFav(state.open);
 $("shareBtn").onclick=copyList;
@@ -6903,9 +6948,13 @@ new MutationObserver(refresh).observe(document.documentElement,{attributes:true,
 document.documentElement.setAttribute("data-theme",store.get("bm-theme2","dark"));(function(){if(!store.get("bm-silk1",0)){store.set("bm-silk1",1);applySkin("silk")}else applySkin(store.get("bm-skin","silk"))})();
 
 applyStatic();renderHero();renderChips();renderLegends();renderPantry();renderGrid();updateFavBadge();updateUserBtn();
+window.DM_HAZIR=true;
+/* büyük tarif dizini, sayfa kullanılabilir olduktan sonra iner */
+requestAnimationFrame(()=>setTimeout(()=>{const x=document.createElement("script");x.src="/veri/dizin.js";x.onerror=()=>setTimeout(()=>{x.remove();const y=document.createElement("script");y.src="/veri/dizin.js?2";document.body.appendChild(y)},4000);document.body.appendChild(x)},0));
 /* /?tarif=<anahtar> : arama motorlarından ve tarif sayfalarından gelen bağlantı doğrudan tarifi açar */
-const DEEP_KEY=(()=>{try{const k=new URLSearchParams(location.search).get("tarif");return k&&RECIPES.some(r=>r.key===k)?k:null}catch(e){return null}})();
-if(DEEP_KEY){try{sessionStorage.setItem("bm-guest","1")}catch(e){}addEventListener("load",()=>setTimeout(()=>{try{openSheet(DEEP_KEY)}catch(e){}},300))}
+const DEEP_KEY=(()=>{try{return new URLSearchParams(location.search).get("tarif")}catch(e){return null}})();
+if(DEEP_KEY){let ac=()=>{if(!RECIPES.some(r=>r.key===DEEP_KEY))return;removeEventListener("dm-tarifler",ac);setTimeout(()=>{try{openSheet(DEEP_KEY)}catch(e){}},200);ac=()=>{}};
+  addEventListener("dm-tarifler",()=>ac());addEventListener("load",()=>ac())}
 /* Açılışta giriş ekranı gösterilmez; herkes siteye misafir olarak girer. Giriş: Profil → Giriş yap */
 (()=>{if(!PROFILE){try{sessionStorage.setItem("bm-guest","1")}catch(e){}}})();
 
@@ -7021,6 +7070,7 @@ function qSuggest(){
     if(!score){const ing=L(r,"ing").find(x=>norm(x).includes(q));if(ing){score=40;why=(en?"Ingredient: ":"Malzeme: ")+ing}}
     if(!score&&norm(CN(r.country)).includes(q)){score=30;why=CN(r.country)}
     if(!score&&norm(L(r,"desc")).includes(q)){score=20;why=L(r,"desc")}
+    if(!score&&q.length>2&&araUygun(r,q)){score=10+araPuan(r,q)/10}
     if(score)res.push({r,score,why});
   });
   res.sort((a,b)=>b.score-a.score||L(a.r,"title").localeCompare(L(b.r,"title"),LANG));
@@ -7833,13 +7883,13 @@ window.__subRule=rule;
 .pass-top{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
 .pass-ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;flex:none;font:800 20px var(--mono,monospace);color:var(--ink)}
 .pass-top p{margin:0;color:var(--muted);font-size:14px}.pass-top b{color:var(--ink)}
-.pass-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pass-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pass-st{min-width:0;overflow-wrap:anywhere}@media(min-width:900px){#passSheet{width:min(760px,92vw)!important;max-width:none!important}.pass-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .pass-st{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1.5px dashed var(--line);border-radius:12px;background:none;color:var(--muted);font:600 11px/1.15 inherit;text-align:center;cursor:pointer;filter:grayscale(1);opacity:.55}
 .pass-st .f{font-size:26px;display:grid;place-items:center;height:26px}.pass-st .f img{width:34px;height:24px;object-fit:cover;border-radius:3px}
 .pass-st.on{filter:none;opacity:1;border:1.5px solid var(--ink);border-style:solid;color:var(--ink);background:var(--bg);transform:rotate(-2deg)}
 .pass-st.on:nth-child(even){transform:rotate(2deg)}
 .pass-st i{font-style:normal;font:700 10px var(--mono,monospace);color:var(--accent,#B7351C)}
-@media (max-width:420px){.pass-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.pass-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <div class="pm-scrim" id="passScrim" hidden></div>
 <section class="pm msheet" id="passSheet" role="dialog" aria-modal="true" aria-labelledby="passTitle" hidden>
@@ -8277,7 +8327,7 @@ function notify(t){try{if(!("Notification" in window)||Notification.permission!=
   const o={body:(t.label||fmt(t.dur)),icon:"icons/icon-192.png",tag:"tm"+t.id,requireInteraction:true,vibrate:[300,150,300,150,300]},ti="⏰ "+L2("Süre doldu!","Time's up!");
   if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(ti,o)).catch(()=>{try{new Notification(ti,o)}catch(e){}});else new Notification(ti,o)}catch(e){}}
 function askNotify(){try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
-let wl=null;async function wake(){try{if(!("wakeLock" in navigator))return;const run=T.some(t=>!t.done&&!t.paused);if(run&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}else if(!run&&wl){await wl.release();wl=null}}catch(e){}}
+let wl=null;async function wake(){try{if(!("wakeLock" in navigator))return;const run=T.some(t=>!t.done&&!t.paused)||$("cook").classList.contains("open");if(run&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}else if(!run&&wl){await wl.release();wl=null}}catch(e){}}
 function tick(){let ch=false;T.forEach(t=>{if(!t.done&&!t.paused&&left(t)<=0){ring(t);ch=true}});return ch}
 let h=null;
 function loop(){if(h)return;h=setInterval(()=>{const ch=tick();chip();if(!$("tmSheet").hidden){if(ch)paint();else paintLive()}if(!T.length){clearInterval(h);h=null}},1000)}
@@ -8315,6 +8365,11 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){wake();co
 const _rc=renderCook;renderCook=function(){_rc.apply(this,arguments);try{
   const tr=document.querySelector("#cookMain .timer");if(!tr)return;const r=RECIPES.find(x=>x.key===state.open);const mins=stepMinutes(L(r,"steps")[state.step]);if(!mins)return;
   const b=document.createElement("button");b.type="button";b.className="link-btn";b.id="tmAdd";b.textContent="⏱ "+L2("Ayrı zamanlayıcı ekle","Add as separate timer");
+  {const ad=L(r,"title")+" · "+L2("Adım","Step")+" "+(state.step+1),ana=$("tBtn"),rs=$("tReset"),ck=$("clock"),bul=()=>T.find(x=>x.label===ad&&!x.ack);
+    /* tek sayaç sistemi: başka adıma geçince de, pişirme modu kapanınca da çalışmaya devam eder */
+    const ciz=()=>{const x=bul();if(!document.contains(ck))return;ck.textContent=fmt(x?(x.done?0:left(x)):mins*60);ana.lastChild.textContent=!x?t("timerStart"):x.done?t("restart"):x.paused?t("resume"):t("pause");rs.hidden=!x;requestAnimationFrame(()=>setTimeout(ciz,250))};
+    ana.onclick=()=>{const x=bul();if(!x){addTimer(mins,ad,true)}else if(x.done){x.done=false;x.ack=false;x.paused=false;x.end=now()+x.dur*1000;save();chip()}else if(x.paused){x.end=now()+x.left*1000;x.paused=false;save();chip()}else{x.left=left(x);x.paused=true;save();chip()}ciz()};
+    rs.onclick=()=>{const x=bul();if(x){T=T.filter(y=>y!==x);save();chip()}ciz()};ciz();return}
   b.onclick=()=>{addTimer(mins,L(r,"title")+" · "+L2("Adım","Step")+" "+(state.step+1));try{toast("⏱ "+L2("Eklendi – başka adıma geçsen de çalışır","Added – keeps running if you change step"))}catch(e){}};tr.appendChild(b)}catch(e){console.error(e)}};
 /* menü */
 const ml=document.querySelector("#msSheet .ms-list");
@@ -8351,6 +8406,7 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <script src="/js/arayuz.js" defer></script>
 <script src="/js/kayan-arka.js" defer></script>
 <script src="/js/tezgah.js" defer></script>
+<script src="/js/gezinti.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>

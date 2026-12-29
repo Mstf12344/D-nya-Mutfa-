@@ -20,7 +20,6 @@
     ".sheet #startCook{display:none}",
     ".d-bar{display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}",
     ".d-bar .btn{flex:1;justify-content:center;height:54px;font-size:17px}",
-    "body.is-guest #dBarStart{opacity:.5}",
     ".sheet-scroll{padding-bottom:20px!important}",
     ".stats{gap:8px}",
     "@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:9px 12px}.stat small{font-size:12px}.stat b{font-size:16px}.stat .kcal-u{display:none}.cover{height:250px}.d-inner{padding:20px 18px 0}.d-inner h2{font-size:clamp(28px,8vw,36px)}.d-desc{font-size:16px;margin-bottom:14px}}",
