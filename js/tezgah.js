@@ -7,7 +7,7 @@
   var P = "/tezgah/";
   /* e: görselin tabak çapına oranı (kulp/kaşık payı), k: tabak ölçeği, r: duruş açısı, c: zemin, t: üst malzemeler, f: malzemenin yayıldığı yarıçap */
   var DISH = [
-    ["tr-10", 1.42, 0.94, 39, "#12403A", ["peynir", "maydanoz", "zeytin", "tazesogan"], 0.76],
+    ["tr-10", 1.42, 0.83, 39, "#12403A", ["peynir", "maydanoz", "zeytin", "tazesogan"], 0.76],
     ["es-0", 1.02, 1, 0, "#17335E", ["limon", "biber", "maydanoz", "pulbiber"], 0.72],
     ["tr-4", 1.02, 1, 0, "#5E1B2D", ["sumak", "maydanoz", "domates", "biber"], 0.62],
     ["tr-7", 1.02, 1, 0, "#1F4A2D", ["kaymak", "fistik", "findik", "tarcin"], 0.50],
@@ -117,7 +117,7 @@
     D.forEach(function (o, i) {
       var t = document.createElement("button"); t.type = "button"; t.className = "tz-t"; t.tabIndex = -1; t.setAttribute("aria-label", o.title);
       t.innerHTML = '<i class="tz-sh"></i><img alt="" decoding="async" src="' + P + o.key + '-s.webp"><i class="h"></i>';
-      t.addEventListener("click", function () { if (mode === "pick" && !(drag && drag.moved)) go(p + wrap(i - p)); });
+      t.addEventListener("click", function () { if (mode !== "build" && !(drag && drag.moved)) { if (mode === "done") setMode("pick"); } else return; go(p + wrap(i - p)); });
       el.orb.appendChild(t); o.th = t; o.thi = t.querySelector("img"); o.ths = t.firstChild; o.hit = t.lastChild;
       var g = document.createElement("div"); g.className = "tz-d"; g.innerHTML = '<div class="tz-sh"></div>'; g.style.visibility = "hidden"; el.big.appendChild(g); o.bg = g; o.bs = g.firstChild; o.im = null;
     });
@@ -133,11 +133,14 @@
   function measure() {
     var r = { width: el.stage.offsetWidth, height: el.stage.offsetHeight }, z = Z(); if (!r.width) return; hh();
     G.W = root.clientWidth; G.H = root.clientHeight; G.sw = r.width; G.sh = r.height; G.small = innerWidth <= 760;
-    var T = G.T = G.small ? 46 : 62;
+    var T = G.T = G.small ? 46 : Math.round(clamp(r.height * 0.106, 58, 88)), ts = G.ts = G.small ? 56 : Math.round(clamp(r.height * 0.1, 62, 82));
+    root.classList.toggle("tz-tall", !G.small && r.height >= 690);
     /* üstte yörünge + etiket, altta tahta sapı sığacak şekilde */
-    var hd = G.small ? 84 : 112, d = (G.sh - hd - (G.small ? 8 : 16)) / 2.30;
+    var hd = G.small ? 84 : Math.round(34 + ts * 1.18), d = (G.sh - hd - (G.small ? 8 : 16)) / 2.30;
     d = Math.min(d, G.small ? r.width * 0.33 : (r.width / 2 - T * 1.15) / 1.16);
     G.d = d; G.Ro = d * 1.16 + T * 0.76;
+    /* geniş ekranda yörünge yatayda açılır, yanlar boş kalmaz */
+    G.kx = G.small ? 1 : clamp((r.width / 2 - T * 0.62) / G.Ro, 1, 1.34); G.fade = G.small ? 2.45 : (G.kx > 1.03 ? 4.15 : 3.1);
     var cy = d * 1.06 + hd, free = G.sh - cy - d * 1.24; if (free > 0) cy += (free - 12) * 0.5;
     var cx = r.width / 2 - (G.small ? 0 : d * 0.05);
     el.stage.style.setProperty("--cx", cx.toFixed(1) + "px"); el.stage.style.setProperty("--cy", cy.toFixed(1) + "px");
@@ -149,7 +152,7 @@
       place(o); var s = T * o.k; box(o.thi, s * o.e); o.ths.style.cssText = "width:" + s * 1.2 + "px;height:" + s * 1.2 + "px;left:" + -s * 0.6 + "px;top:" + -s * 0.55 + "px";
       o.hit.style.cssText = "width:" + T * 1.06 + "px;height:" + T * 1.06 + "px;left:" + -T * 0.53 + "px;top:" + -T * 0.53 + "px";
     });
-    root.style.setProperty("--ts", (G.small ? 56 : 66) + "px");
+    root.style.setProperty("--ts", ts + "px");
     el.bg.setAttribute("viewBox", "0 0 " + G.W + " " + G.H); layoutTops(); floats(); bgA = bgB = -1; draw();
   }
 
@@ -172,9 +175,9 @@
     var i0 = Math.floor(p + 1e-6), f = p - i0; if (f < 0) f = 0; var d2 = G.d * 2, T = G.T;
     D.forEach(function (o, i) {
       var d = wrap(i - p), a = Math.abs(d), t = ez(Math.min(a, 1)), an = (-90 + d * 27) * Math.PI / 180, R = G.Ro * (1 + 0.22 * b);
-      var x = Math.cos(an) * R * t + (a < 1 ? (d < 0 ? -1 : 1) * Math.sin(a * Math.PI) * G.d * 0.34 : 0), y = Math.sin(an) * R * t;
+      var x = Math.cos(an) * R * G.kx * t + (a < 1 ? (d < 0 ? -1 : 1) * Math.sin(a * Math.PI) * G.d * 0.34 : 0), y = Math.sin(an) * R * t;
       var small = T / d2, s = lerp(1, small, Math.min(1, t * 1.06)), rot = o.r + clamp(d, -1, 1) * 130 + (a > 1 ? (a - 1) * (d < 0 ? -1 : 1) * 27 : 0);
-      var fade = (G.small ? 2.45 : 3.1), op = a < fade ? 1 : clamp(1 - (a - fade) / 0.6, 0, 1); if (a > 0.02) op *= 1 - b;
+      var fade = G.fade, op = a < fade ? 1 : clamp(1 - (a - fade) / 0.6, 0, 1); if (a > 0.02) op *= 1 - b;
       var big = s > 0.4 && a < 1; if (a < 1.6) load(o); if (big && !o.ok) big = false;
       if (big) {
         var ss = s * o.k * (a < 0.5 ? sz : 1); o.bg.style.visibility = ""; o.bg.style.opacity = op; o.bg.style.zIndex = 20 - Math.round(a * 10);
@@ -199,33 +202,33 @@
     /* yazı: tabakla birlikte kayar, ortada değişir */
     var idx = mod(Math.round(p), N), fr = p - Math.round(p); if (idx !== cur) { cur = idx; text(); }
     var to = clamp(1 - Math.abs(fr) * 2.7, 0, 1), tx = (-fr * (G.small ? 90 : 150)).toFixed(1);
-    el.name.style.opacity = to; el.name.style.transform = "translate3d(" + tx + "px,0,0)"; el.meta.style.opacity = to; el.desc.style.opacity = to * 0.86;
+    el.name.style.opacity = to; el.name.style.transform = "translate3d(" + tx + "px,0,0)"; el.meta.style.opacity = to; el.desc.style.opacity = to * 0.86; el.lw.style.opacity = mode === "pick" ? to : 1;
     el.meta.style.transform = "translate3d(" + (tx * 0.6).toFixed(1) + "px,0,0)"; el.desc.style.transform = "translate3d(" + (tx * 0.35).toFixed(1) + "px,0,0)";
-    [0, 1, 2].forEach(function (k) { var u = el.fl[k], F = FL[k]; u.style.opacity = to * (1 - b); u.style.transform = "translate3d(" + (F[0] * G.d - fr * G.d * F[3] - (F[0] < 0 ? 1 : -1) * b * 60).toFixed(1) + "px," + (F[1] * G.d + Math.abs(fr) * 40).toFixed(1) + "px,0) rotate(" + (F[4] + fr * 90).toFixed(1) + "deg)"; });
+    [0, 1, 2].forEach(function (k) { var u = el.fl[k], F = FL[k]; u.style.opacity = to * (1 - b); u.style.transform = "translate3d(" + (F[0] * G.d * (k ? 0.35 + 0.65 * G.kx : 1) - fr * G.d * F[3] - (F[0] < 0 ? 1 : -1) * b * 60).toFixed(1) + "px," + (F[1] * G.d + Math.abs(fr) * 40).toFixed(1) + "px,0) rotate(" + (F[4] + fr * 90).toFixed(1) + "deg)"; });
   }
-  var FL = [[-1.62, 0.72, 0.44, 1.5, -18], [1.56, -1.02, 0.36, 2.0, 24], [1.66, 0.36, 0.26, 2.6, -40]];
-  function floats() { var o = D[cur < 0 ? 0 : cur]; if (!o) return; var pick = o.t.filter(function (t) { return !/pulbiber|sumak|nane|susam|tarcin|findik|peynir|kaymak/.test(t); }); [0, 1, 2].forEach(function (k) { var u = el.fl[k], n = pick[k % pick.length], show = !G.small && G.sw > 520 && k < Math.max(2, pick.length); if (!show || !n) { u.innerHTML = ""; return; } if (u.dataset.n !== n || !u.firstChild) { u.dataset.n = n; u.innerHTML = '<img alt="" decoding="async" src="' + P + "m-" + n + '.webp">'; } box(u.firstChild, FL[k][2] * G.d); }); }
+  var FL = [[-1.27, 0.98, 0.40, 1.5, -18], [1.56, -1.02, 0.36, 2.0, 24], [1.66, 0.36, 0.26, 2.6, -40]];
+  function floats() { var o = D[cur < 0 ? 0 : cur]; if (!o) return; var pick = o.t.filter(function (t) { return !/pulbiber|sumak|nane|susam|tarcin|findik|peynir|kaymak/.test(t); }); [0, 1, 2].forEach(function (k) { var u = el.fl[k], n = pick[k % pick.length], show = !G.small && G.sw > 520 && k < (G.fade > 4 ? 2 : 3); if (!show || !n) { u.innerHTML = ""; return; } if (u.dataset.n !== n || !u.firstChild) { u.dataset.n = n; u.innerHTML = '<img alt="" decoding="async" src="' + P + "m-" + n + '.webp">'; } box(u.firstChild, FL[k][2] * G.d); }); }
 
   function text() {
     var o = D[cur]; el.name.textContent = o.title; el.name.classList.toggle("l", o.title.length > 15);
     el.meta.innerHTML = "<span>" + o.flag + esc(o.country) + "</span><span>" + esc(o.time) + "</span><span>" + esc(o.level) + "</span>"; el.desc.textContent = o.desc;
-    root.style.setProperty("--c", o.c); floats();
+    root.style.setProperty("--c", o.c); floats(); if (mode === "pick") list();
   }
 
   /* ---------- sürükleme ---------- */
   function dragStage() {
     var s = el.stage;
-    s.addEventListener("pointerdown", function (e) { if (mode !== "pick" || (e.pointerType === "mouse" && e.button)) return; drag = { x: e.clientX, y: e.clientY, p: p, moved: false, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, vx: 0, onBtn: !!e.target.closest(".tz-t") }; });
+    s.addEventListener("pointerdown", function (e) { if (mode === "build" || (e.pointerType === "mouse" && e.button)) return; drag = { x: e.clientX, y: e.clientY, p: p, moved: false, id: e.pointerId, lx: e.clientX, lt: e.timeStamp, vx: 0, onBtn: !!e.target.closest(".tz-t") }; });
     addEventListener("pointermove", function (e) {
       if (!drag || drag.done || e.pointerId !== drag.id) return; var dx = e.clientX - drag.x;
-      if (!drag.moved) { if (Math.abs(dx) < 7) return; if (Math.abs(e.clientY - drag.y) > Math.abs(dx) * 1.2 && e.pointerType !== "mouse") { drag = null; return; } drag.moved = true; drag.p = p; drag.x = e.clientX; dx = 0; s.classList.add("drag"); try { s.setPointerCapture(e.pointerId); } catch (x) {} }
+      if (!drag.moved) { if (Math.abs(dx) < 7) return; if (Math.abs(e.clientY - drag.y) > Math.abs(dx) * 1.2 && e.pointerType !== "mouse") { drag = null; return; } drag.moved = true; if (mode === "done") setMode("pick"); drag.p = p; drag.x = e.clientX; dx = 0; s.classList.add("drag"); try { s.setPointerCapture(e.pointerId); } catch (x) {} }
       var dt = Math.max(1, e.timeStamp - drag.lt); drag.vx = drag.vx * 0.6 + (e.clientX - drag.lx) / dt * 0.4; drag.lx = e.clientX; drag.lt = e.timeStamp;
       var np = drag.p - dx / (G.d * G.z * 1.75); v = clamp((np - p) * 22, -6, 6); p = np; target = p; kick();
     }, { passive: true });
     function end(e) {
       if (!drag || (e && e.pointerId !== drag.id)) return; var g = drag; g.done = true; s.classList.remove("drag");
       if (g.moved) { var sp = e && e.timeStamp - g.lt > 90 ? 0 : g.vx; var vel = -sp * 1000 / (G.d * G.z * 1.75); v = clamp(vel, -9, 9); target = Math.round(p + clamp(vel * 0.16, -1.4, 1.4)); if (target === Math.round(g.p) && Math.abs(p - g.p) > 0.18) target += p > g.p ? 1 : -1; kick(); setTimeout(function () { drag = null; }, 0); }
-      else { drag = null; if (e && e.type === "pointerup" && !g.onBtn && mode === "pick") { var r = s.getBoundingClientRect(), x = (e.clientX - r.left) / G.z - parseFloat(s.style.getPropertyValue("--cx")), y = (e.clientY - r.top) / G.z - parseFloat(s.style.getPropertyValue("--cy")); if (Math.hypot(x, y) < G.d) setMode("build"); } }
+      else { drag = null; if (e && e.type === "pointerup" && !g.onBtn && mode !== "build") { var r = s.getBoundingClientRect(), x = (e.clientX - r.left) / G.z - parseFloat(s.style.getPropertyValue("--cx")), y = (e.clientY - r.top) / G.z - parseFloat(s.style.getPropertyValue("--cy")); if (Math.hypot(x, y) < G.d) setMode(mode === "done" ? "pick" : "build"); } }
     }
     addEventListener("pointerup", end); addEventListener("pointercancel", end); s.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
@@ -255,10 +258,10 @@
   function setMode(m) {
     if (m === mode) return; var from = mode, first = [el.panel, el.act].map(function (e) { return e.getBoundingClientRect().top; });
     if (m === "build") { target = Math.round(p === target ? p : target); prep(); }
-    mode = m; root.dataset.m = m; if (m !== "build") root.classList.remove("cl"); bT = m === "pick" ? 0 : 1;
+    mode = m; root.dataset.m = m; if (m !== "build") root.classList.remove("cl"); else list(); bT = m === "build" ? 1 : 0;
     toK(m === "pick" ? kMax() : 0, from === "done" ? 0 : 420);
     el.ctl.setAttribute("aria-label", m === "build" ? L().slide : L().go);
-    if (m === "pick") { szT = 1; clearDrop(); lid(false); }
+    if (m === "pick") { szT = 1; picked = {}; list(); clearDrop(); lid(false); }
     if (!RM && !G.small && el.act.animate) [el.panel, el.act].forEach(function (e, i) { var dy = (first[i] - e.getBoundingClientRect().top) / (G.z || 1); if (Math.abs(dy) > 1 && m !== "done" && from !== "done") e.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.7,.1,1)" }); });
     if (m === "build" && document.activeElement === el.stage) el.back.focus({ preventScroll: true });
     /* telefonda düğmeye aşağıdan basıldıysa tabak yeniden görünür olsun */
@@ -267,7 +270,7 @@
   }
   function prep() {
     var d = o(), bs = d.base; picked = {}; clearDrop();
-    opt = bs === 1 ? [1, 2, 3] : [Math.max(1, Math.round(bs / 2)), bs, bs * 2]; oi = opt.indexOf(bs); szT = [0.88, 1, 1.09][oi];
+    opt = bs === 1 ? [1, 2, 3] : [Math.max(1, Math.round(bs / 2)), bs, bs * 2]; oi = opt.indexOf(bs); szT = [0.88, 1, 1.07][oi];
     el.bn.textContent = d.title; el.sizes.setAttribute("aria-label", L().sizes);
     el.sizes.innerHTML = opt.map(function (n, i) { return '<button type="button" class="tz-sz notranslate" translate="no" data-i="' + i + '" aria-pressed="' + (i === oi) + '" aria-label="' + n + " " + esc(unit(n)) + '">' + n + "</button>"; }).join("");
     el.sizes.querySelectorAll("button").forEach(function (x) { x.onclick = function () { size(+x.dataset.i); }; });
@@ -277,9 +280,9 @@
     layoutTops(); void el.tops.offsetWidth; list();
     if (!el.lid.firstChild.getAttribute("src")) el.lid.firstChild.src = P + "kapak.webp";
   }
-  function layoutTops() { var ts = G.small ? 56 : 66, R = G.d * 1.16 + ts * (G.small ? 0.5 : 0.72), an = G.small ? [-151, -111, -69, -29] : [-160, -114, -66, -20]; el.tops.querySelectorAll(".tz-top").forEach(function (x, i) { var a = an[i] * Math.PI / 180; x.style.setProperty("--tx", (Math.cos(a) * R).toFixed(1) + "px"); x.style.setProperty("--ty", (Math.sin(a) * R).toFixed(1) + "px"); }); }
+  function layoutTops() { var ts = G.ts, kx = 1 + (G.kx - 1) * 0.5, R = G.d * 1.16 + ts * (G.small ? 0.5 : 0.72), an = G.small ? [-151, -111, -69, -29] : [-160, -114, -66, -20]; el.tops.querySelectorAll(".tz-top").forEach(function (x, i) { var a = an[i] * Math.PI / 180; x.style.setProperty("--tx", (Math.cos(a) * R * kx).toFixed(1) + "px"); x.style.setProperty("--ty", (Math.sin(a) * R).toFixed(1) + "px"); }); }
   function size(i) {
-    if (i === oi) return; var up = i > oi; oi = i; szT = [0.88, 1, 1.09][i]; el.sizes.querySelectorAll("button").forEach(function (x, j) { x.setAttribute("aria-pressed", j === i); });
+    if (i === oi) return; var up = i > oi; oi = i; szT = [0.88, 1, 1.07][i]; el.sizes.querySelectorAll("button").forEach(function (x, j) { x.setAttribute("aria-pressed", j === i); });
     var old = el.roll.lastElementChild, nw = document.createElement("span"); nw.textContent = opt[i];
     if (old.animate && !RM) { el.roll.innerHTML = ""; old.className = "o"; el.roll.appendChild(old); el.roll.appendChild(nw); var h = up ? 1 : -1, op = { duration: 420, easing: "cubic-bezier(.2,.7,.1,1)", fill: "both" }; old.animate([{ transform: "none" }, { transform: "translateY(" + -110 * h + "%)" }], op).onfinish = function () { old.remove(); }; nw.animate([{ transform: "translateY(" + 110 * h + "%)" }, { transform: "none" }], op); } else { el.roll.innerHTML = ""; el.roll.appendChild(nw); }
     el.un.textContent = unit(opt[i]); list(true); kick();
@@ -287,9 +290,9 @@
   function scale(s) { try { return window.DMListe.scale(s, factor()); } catch (e) { return s; } }
   function extras() { return o().t.filter(function (t) { return picked[t]; }).map(function (t) { return scale(TOP[t][lang === "en" ? 3 : 2]) + " (" + L().top + ")"; }); }
   function list(ch) {
-    var re = /^(\s*(?:\d+(?:[.,]\d+)?(?:\s*[½¼¾⅓⅔⅛])?|[½¼¾⅓⅔⅛])(?:\s*[–-]\s*\d+)?)(.*)$/, base = o().ing;
+    var pk = mode === "pick", d = pk ? D[cur < 0 ? 0 : cur] : o(), sc = pk ? function (x) { return x; } : scale, re = /^(\s*(?:\d+(?:[.,]\d+)?(?:\s*[½¼¾⅓⅔⅛])?|[½¼¾⅓⅔⅛])(?:\s*[–-]\s*\d+)?)(.*)$/, base = d.ing;
     var row = function (t, x) { var m = t.match(re); return "<li" + (x ? ' class="x"' : "") + ">" + (m ? '<b class="' + (ch ? "ch" : "") + '">' + esc(m[1]) + "</b>" + esc(m[2]) : esc(t)) + "</li>"; };
-    el.list.innerHTML = base.map(function (s) { return row(scale(s)); }).join("") + extras().map(function (s) { return row(s, !ch); }).join("");
+    el.list.innerHTML = base.map(function (s) { return row(sc(s)); }).join("") + (pk ? [] : extras()).map(function (s) { return row(s, !ch); }).join("");
   }
 
   /* malzemeler tabağın üstüne düşer */
