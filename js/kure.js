@@ -28,7 +28,7 @@ window.Kure = (function () {
     /* ekranda değilken ve telefonda sayfa kayarken küre kare çizmez */
     if (window.IntersectionObserver) new IntersectionObserver(function (x) { gorunur = x[x.length - 1].isIntersecting; if (gorunur) dur(); }).observe(sah);
     if (KABA) addEventListener("scroll", function () { kaydi = performance.now(); }, { passive: true });
-    D.addEventListener("dm-tarifler", function () { if (acik) { hesap(); metin(); yan(); dur(); } });
+    addEventListener("dm-tarifler", function () { if (acik) { hesap(); metin(); yan(); dur(); } });
   }
   function sin(x, a, b) { return x < a ? a : x > b ? b : x; }
   function yemekler(c) { try { return whDishes(c); } catch (e) { return RECIPES.filter(function (r) { return r.country.id === c.id; }); } }

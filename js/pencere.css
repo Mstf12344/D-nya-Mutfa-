@@ -182,20 +182,8 @@ html body .wh-head b{font-family:var(--display);font-weight:500;font-size:24px;d
 @media (max-width:380px){html body .bar .logo{font-size:15px;gap:8px}html body .bar :is(#shopBtn,#menuBtn){width:40px}html body .bar .logo small,html body .bar .logo span{letter-spacing:.04em}}
 
 /* ---------- ana sayfa bölümleri: aynı köşe, aynı çizgi ---------- */
-html body :is(.pantry,.dtr,.mood,.bigsearch){border:1px solid var(--line)!important;border-radius:24px!important;background:var(--surface);box-shadow:none!important}
-html body :is(.dtr button,.mood button:not(.m)),html body .wh-cta,html body #dietBtn,html body .pchip,html body .tools select,html body .cu-find input,html body .p-search input{border-radius:999px!important}
-html body .dtr .di img{border-radius:16px}
-html body :is(.dtr,.mood) button{border:1px solid var(--line)!important}
-/* ruh hali önerileri: düğme değil kart */
-html body .mood-more{margin-top:14px;padding:0 20px;height:42px;text-decoration:none;font:600 14.5px var(--sans);color:var(--ink)}
-html body .mood-res{gap:14px}
-html body .mood-res button.m{border-radius:20px!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-html body .mood-res .im img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-html body .mood-res .tx{padding:13px 15px 15px;font:600 16px/1.3 var(--sans)}
-html body .mood-res .tx small{font-size:13px;margin-top:5px}
-@media (hover:hover){html body .mood-res button.m:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.45)}html body .mood-res button.m:hover .im img{transform:scale(1.05)}}
-@media (max-width:640px){html body .mood-res{gap:8px}html body .mood-res button.m{border-radius:14px!important}html body .mood-res .tx{padding:9px 10px 11px;font-size:13.5px;overflow-wrap:anywhere}html body .mood-res .tx small{font-size:12px}}
-html body .dtr small{font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;font-size:13px}
+html body :is(.pantry,.bigsearch){border:1px solid var(--line)!important;border-radius:24px!important;background:var(--surface);box-shadow:none!important}
+html body .wh-cta,html body #dietBtn,html body .pchip,html body .tools select,html body .cu-find input,html body .p-search input{border-radius:999px!important}
 html body .wh-cta{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important;box-shadow:none!important;padding:14px 22px}
 html body .wh-cta>span:first-child:empty{display:none}
 html body .pchip{border:1px solid var(--line)!important}
