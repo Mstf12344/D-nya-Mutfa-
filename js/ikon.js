@@ -66,7 +66,7 @@
   var KOK = "header.bar,#mnav,#msSheet,#shopSheet,#planSheet,#passSheet,#convSheet,#quizSheet,#dietSheet,#tmSheet,#micHelp,#pm,#skinPop,#aiVSet,#aiPanel,#whModal,#auth,#sheet,#cook,#tpBolum,#moodBox,#dayRecipe,#wheelCta,.dm-diyet,#tmChip,.tp-pencere,.tools,.pan";
   var DIS = "#aiLog .ai-msg,.pp-av,.pp-avpick,.user-btn,.mav,input,textarea,select,option,script,style,[data-emoji],.steps,.ing,.sheet-story,.pm-emoji,.tp-yorum,.p-chips,.pan-chips,.flag,#aiSugs .keep";
   /* küçük seçenek düğmelerinde simge yerine yalnız yazı */
-  var SOK = "#moodBox button,#dayRecipe button,#wheelCta,.tp-kutu h3,#dietSheet button,#vsPresets button,#whFilters button,#whSteps,.ai-welcome h3,#pmMain .pp-tabs button,#vsTry,.q-bar button", EMO = /[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/gu;
+  var SOK = ".rt-acic,#moodBox button,#dayRecipe button,#wheelCta,.tp-kutu h3,#dietSheet button,#vsPresets button,#whFilters button,#whSteps,.ai-welcome h3,#pmMain .pp-tabs button,#vsTry,.q-bar button", EMO = /[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/gu;
   function sok(root) {
     var l = root.matches && root.closest(SOK) ? [root] : Array.prototype.slice.call(root.querySelectorAll ? root.querySelectorAll(SOK) : []);
     l.forEach(function (e) { if (e.closest("[data-emoji]")) return; var w = D.createTreeWalker(e, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var y = n.nodeValue.replace(EMO, ""); if (y !== n.nodeValue) n.nodeValue = y; } });

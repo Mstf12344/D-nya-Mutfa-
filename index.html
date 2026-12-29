@@ -3492,7 +3492,7 @@ function openSheet(key,tab){
   renderSheet();
   $("sheet").classList.add("open");$("scrim").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
-  setTimeout(()=>$("closeSheet").focus(),50);
+  setTimeout(()=>{const s=$("sheet");s.tabIndex=-1;s.style.outline="none";if(!s.contains(document.activeElement))s.focus({preventScroll:true})},50);
 }
 function closeSheet(){setTimeout(()=>{if(typeof aiRenderSugs==="function"&&!$("aiPanel").hidden)aiRenderSugs()},0);
   $("sheet").classList.remove("open");$("scrim").classList.remove("open");$("sheet").setAttribute("aria-hidden","true");
@@ -3537,72 +3537,10 @@ function whereHTML(r){
   if(tr)out+=`<h3 class="w-title">${t("whereTR")}</h3><p class="w-note" style="margin:0 2px 10px">${t("whereTRNote")}</p><ul class="where">${tr.map(wItem).join("")}</ul>`;
   return out+`<p class="w-note">${t("whereNote")}</p>`;
 }
+/* sayfanın kendisi js/tarif.js içinde çizilir */
 function renderSheet(){
   const r=RECIPES.find(x=>x.key===state.open);if(!r)return;
-  const c=col(r.country);
-  $("sheet").style.setProperty("--c",c);
-  $("sheetFav").setAttribute("aria-pressed",favs.has(r.key));
-  const ck=checks[r.key]||[];
-  const done=ck.length, total=r.ing.length;
-  const yt=r.ytUrl||"https://www.youtube.com/results?search_query="+encodeURIComponent(L(r,"yt"));
-  $("sheetBody").innerHTML=`
-    <div class="cover">${artHTML(r,true)}
-    </div>
-    <div class="d-inner">
-      <div class="d-country">${FL(r.country)} ${esc(t("cuisine",r.country))}${r.legend?" · "+t("histBadge"):""}</div>
-      <h2 id="dTitle">${esc(L(r,"title"))}</h2>
-      <p class="d-desc">${esc(L(r,"desc"))}</p>
-      <div class="tp-ozet" id="puanOzet"></div>
-      <div class="stats">
-        <div class="stat"><small>${t("time")}</small><b>${esc(L(r,"time"))}</b></div>
-        <div class="stat"><small>${t("serves")}</small><b>${esc(L(r,"serves"))}</b></div>
-        <div class="stat"><small>${t("level")}</small><b>${esc(LV(r.level))}</b></div>
-        ${r.kcal?`<div class="stat"><small>${t("kcal")}</small><b>≈ ${r.kcal} kcal</b><em class="kcal-u">${esc(KU(r))}</em></div>`:""}
-      </div>
-      ${r.kcal?`<p class="kcal-note">🔥 ${t("kcalNote")}</p>`:""}
-      <div class="actions">
-        <button class="btn primary" id="startCook">${ICON_PLAY}${t("startCook")}</button>
-        <a class="btn yt" href="${yt}" target="_blank" rel="noopener">${ICON_YT}${t("watchYT")}</a>
-        ${typeof aiSample!=="undefined"&&aiSample?`<button class="btn ai-ask" id="sheetAsk">${at("ask")}</button>`:""}
-        ${PROFILE?(()=>{const n=(getDone()[r.key]||[]).length;return `<button class="btn done-btn${n?" on":""}" id="markDone" type="button">${esc(n?gt("doneAgain",n):gt("done"))}</button>`})():""}
-      </div>
-      ${PROFILE?`<details class="note-box"${getNotes()[r.key]?" open":""}><summary>${esc(gt("note"))}<em id="noteSaved"></em></summary><textarea id="recipeNote" rows="3" maxlength="500" placeholder="${esc(gt("notePh"))}">${esc(getNotes()[r.key]||"")}</textarea></details>`:""}
-      <div class="seg" role="tablist">
-        <button role="tab" data-tab="ing" aria-selected="${state.tab==="ing"}">${t("tabIng",total)}</button>
-        <button role="tab" data-tab="steps" aria-selected="${state.tab==="steps"}">${t("tabSteps")}</button>
-        <button role="tab" data-tab="story" aria-selected="${state.tab==="story"}">${t("tabStory")}</button>
-        <button role="tab" data-tab="where" aria-selected="${state.tab==="where"}">${t("tabWhere")}</button>
-        <button role="tab" data-tab="diet" aria-selected="${state.tab==="diet"}">${LANG==="en"?"Diet & allergies":"Diyet & alerji"}</button>
-      </div>
-      <div id="tabBody">${state.tab==="diet"?dietHTML(r):state.tab==="where"?whereHTML(r):state.tab==="story"?`
-        <div class="story"><p>${esc(L(r,"story"))}</p>${wbCredit(r)}</div>`
-      :state.tab==="ing"?`
-        <div class="progress"><span>${t("ready",done,total)}</span><div class="track"><div class="fill" style="width:${done/total*100}%"></div></div></div>
-        <ul class="ing">${L(r,"ing").map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck.includes(i)?"checked":""}><span>${esc(x)}</span></label></li>`).join("")}</ul>
-        <div class="row-actions"><button class="link-btn" id="clearChecks">${t("clearChecks")}</button></div>`
-      :`<ol class="steps">${L(r,"steps").map((s,i)=>`<li><span class="num">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>`}
-        ${state.tab!=="story"&&state.tab!=="where"&&state.tab!=="diet"&&L(r,"tip")?`<div class="tip"><span>💡</span><div><b>${t("tip")}</b> ${esc(L(r,"tip"))}</div></div>`:""}
-      </div>
-      <section class="tp-yorumlar" id="tpYorum" aria-label="${LANG==="en"?"Reviews":"Yorumlar"}"></section>
-    </div>`;
-  $("sheetBody").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="story"&&state.tab!=="story"&&typeof trackStory==="function")trackStory();state.tab=b.dataset.tab;renderSheet()});
-  $("startCook").onclick=()=>openCook();
-  $("sheetBody").querySelectorAll(".ing input").forEach(inp=>inp.onchange=()=>{
-    const set=new Set(checks[r.key]||[]);const i=+inp.dataset.i;inp.checked?set.add(i):set.delete(i);
-    checks[r.key]=[...set];store.set(K("bm-checks"),checks);
-    const d=checks[r.key].length;
-    $("sheetBody").querySelector(".progress span").textContent=t("ready",d,total);
-    $("sheetBody").querySelector(".fill").style.width=(d/total*100)+"%";
-    if(d===total)toast(t("allReady"));
-  });
-  const sa=$("sheetAsk");if(sa)sa.onclick=()=>openAi();
-  const md=$("markDone");if(md)md.onclick=()=>markDone(r.key);
-  if(typeof bindRecipeNote==="function")bindRecipeNote(r);
-  if(window.Topluluk)Topluluk.sheet(r);
-  if(typeof aiRenderSugs==="function"&&!$("aiPanel").hidden)aiRenderSugs();
-  const pb=$("photoBtn");if(pb)pb.onclick=()=>$("photoInput").click();
-  const pd=$("photoDel");if(pd)pd.onclick=removePhoto;
-  const cl=$("clearChecks");if(cl)cl.onclick=()=>{checks[r.key]=[];store.set(K("bm-checks"),checks);renderSheet()};
+  if(window.Tarif)Tarif.ciz(r);else addEventListener("DOMContentLoaded",()=>renderSheet(),{once:true});
 }
 
 async function copyList(){
@@ -3624,7 +3562,7 @@ let voiceRate=(()=>{const v=+store.get("bm-voice-rate",.95);return v>=.6&&v<=1.6
 function effPitch(){return 1}
 function rateWord(v){const tr=LANG!=="en";return v<.8?(tr?"Yavaş":"Slow"):v<1.1?"Normal":v<1.4?(tr?"Hızlı":"Fast"):(tr?"Çok hızlı":"Very fast")}
 function updatePitchUI(){
-  const row=$("pitchRow");if(!row)return;row.hidden=!canSpeak;
+  const row=$("pitchRow");if(!row)return;row.hidden=!canSpeak||!voiceOn;
   $("rate").value=voiceRate;$("rateVal").textContent=rateWord(voiceRate)+" · "+(+voiceRate).toFixed(2).replace(/0$/,"")+"×";$("rateLbl").textContent=LANG==="en"?"Speed":"Hız";
 }
 function allVoices(){try{return speechSynthesis.getVoices()||[]}catch(e){return[]}}
@@ -3674,22 +3612,7 @@ let timer={left:0,total:0,h:null,running:false};
 function stepMinutes(s){const m=s.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(dakika|saniye|minutes?|seconds?)(?!\s*(az|less))/i);if(!m)return 0;const n=+(m[2]||m[1]);return /^(saniye|second)/i.test(m[3])?n/60:n}
 function openCook(){{const w=RECIPES.find(x=>x.key===state.open);if(!adimHazir(w)){adimYukle(w).then(ok=>ok&&openCook());return}}if(typeof trackCook==="function")trackCook(state.open);state.step=0;$("cook").classList.add("open");renderCook();setTimeout(()=>$("nextStep").focus(),50)}
 function closeCook(){stopTimer();stopSpeak();$("cook").classList.remove("open");$("startCook")&&$("startCook").focus()}
-function renderCook(){
-  const r=RECIPES.find(x=>x.key===state.open);const n=r.steps.length;
-  $("cook").style.setProperty("--c",col(r.country));
-  $("cookTitle").innerHTML=`${esc(L(r,"title"))}<small>${t("stepOf",state.step+1,n)}</small>`;
-  $("dots").innerHTML=r.steps.map((_,i)=>`<i class="${i<=state.step?"on":""}"></i>`).join("");
-  const s=L(r,"steps")[state.step];const mins=stepMinutes(s);
-  stopTimer();timer.total=timer.left=Math.round(mins*60);
-  $("cookMain").innerHTML=`<div class="lbl">${t("step",state.step+1)}${canSpeak?` <button class="link-btn again" id="readAgain">🔁 ${t("readAgain")}</button>`:""}</div><p>${esc(s)}</p>
-    ${mins?`<div class="timer"><span class="clock" id="clock">${fmt(timer.left)}</span><button class="btn" id="tBtn">${ICON_CLOCK}${t("timerStart")}</button><button class="link-btn" id="tReset">${t("reset")}</button></div>`:""}`;
-  if(mins){$("tBtn").onclick=toggleTimer;$("tReset").onclick=()=>{stopTimer();timer.left=timer.total;$("clock").textContent=fmt(timer.left);$("tBtn").lastChild.textContent=t("timerStart")}}
-  $("prevStep").disabled=state.step===0;
-  updateVoiceBtn();
-  const ra=$("readAgain");if(ra)ra.onclick=()=>{if(!voiceOn){voiceOn=true;store.set("bm-voice",true);updateVoiceBtn()}speak(currentStepText())};
-  speak(currentStepText());
-  $("nextStep").textContent=state.step===n-1?t("finish"):t("next");
-}
+function renderCook(){if(window.Tarif)Tarif.pisir()}
 const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
 function toggleTimer(){
   if(timer.running){stopTimer();$("tBtn").lastChild.textContent=t("resume");return}
@@ -4053,7 +3976,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v65";let n=0;const seen=new Set();
+  const SURUM="dm-v66";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4422,8 +4345,8 @@ let ppTab="gen";
 const fmtDate=t=>new Date(t).toLocaleDateString(LANG==="en"?"en-GB":"tr-TR",{day:"numeric",month:"short"});
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function logEvent(a,k){if(!PROFILE)return;const s=getStats();s.ev=[...(s.ev||[]),{t:Date.now(),a,k}].slice(-300);putStats(s)}
-const getNotes=()=>PROFILE?store.get(K("bm-notes"),{}):{};
-const getDone=()=>PROFILE?store.get(K("bm-done"),{}):{};
+const getNotes=()=>store.get(K("bm-notes"),{})||{};
+const getDone=()=>store.get(K("bm-done"),{})||{};
 function markDone(key){
   const d=getDone();d[key]=[...(d[key]||[]),Date.now()].slice(-50);store.set(K("bm-done"),d);logEvent("d",key);
   const r=RECIPES.find(x=>x.key===key);toast(gt("doneToast",L(r,"title")));renderSheet();
@@ -4499,7 +4422,7 @@ function renderProfileExtra(){
     $("bkApply").onclick=()=>{if(restoreBackup($("bkIn").value)){toast(gt("bkDone"));loadProfileData();renderProfile()}else $("bkErr").textContent=gt("bkBad")}};
   setPpTab(ppTab);
 }
-const BK_KEYS=["bm-favs","bm-checks","bm-pantry","bm-stats","bm-notes","bm-done","bm-chef","bm-chef-prefs","bm-chef-learn","bm-chef-voice","bm-shop","bm-plan"];
+const BK_KEYS=["bm-favs","bm-checks","bm-pantry","bm-stats","bm-notes","bm-done","bm-chef","bm-chef-prefs","bm-chef-learn","bm-chef-voice","bm-shop","bm-plan","bm-puanim"];
 function makeBackup(){
   const p=getProfiles()[PROFILE]||{},data={v:1,name:PROFILE,meta:{av:p.av||null,bio:p.bio||"",cuisine:p.cuisine||""},d:{}};
   BK_KEYS.forEach(k=>{const v=store.get(k+"@"+PROFILE,null);if(v!==null)data.d[k]=v});
@@ -6903,7 +6826,7 @@ $("voiceBtn").onclick=()=>{
   if(voiceOn){toast(t("voiceHint"));speak(currentStepText())}else stopSpeak();
 };
 $("prevStep").onclick=()=>{if(state.step>0){state.step--;renderCook()}};
-$("nextStep").onclick=()=>{const r=RECIPES.find(x=>x.key===state.open);if(state.step<r.steps.length-1){state.step++;renderCook()}else{const ov=voiceOn;closeCook();toast(t("enjoy"));if(ov)setTimeout(()=>speak(t("enjoyVoice")),50)}};
+$("nextStep").onclick=()=>Tarif.ileri();
 const SKINS=[["silk","Kömür","Charcoal",1,["#121110","#1B1A18","#E5383B"]],["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]],
 ["navy","Lacivert","Navy",1,["#0E1726","#16233A","#8FB8FF"]],["forest","Orman","Forest",1,["#0F1F17","#173024","#E6C26B"]],["espresso","Espresso","Espresso",1,["#1E1410","#2B1D17","#E8A86A"]],
 ["plum","Erik","Plum",1,["#1A1225","#251A35","#F5B3D0"]],["ocean","Okyanus","Ocean",1,["#0A1F24","#11303A","#4FD1C5"]],["crimson","Bordo","Crimson",1,["#170B0D","#241215","#FF4D5E"]],
@@ -7578,7 +7501,7 @@ function curR(){return RECIPES.find(x=>x.key===state.open)}
 window.shopAddRecipes=function(keys){let list=load(),n=0;keys.forEach(k=>{const r=RECIPES.find(x=>x.key===k);if(!r)return;L(r,"ing").forEach((x,i)=>{if(list.some(y=>y.k===k&&y.t===x))return;list.push({id:Date.now()+"-"+k+"-"+i,t:x,r:L(r,"title"),k,d:false});n++})});save(list);return n};
 window.openShop=function(){openShop()};
 /* ana sayfa girişi (js/tezgah.js) bunu kullanır: aynı tarifin işaretlenmemiş eski satırlarını yeni ölçüyle değiştirir */
-window.DMListe={scale:scaleLine,serv(k,n){SRV[k]=n},open:()=>openShop(),
+window.DMListe={scale:scaleLine,kat:r=>currentFactor(r),serv(k,n){SRV[k]=n},open:()=>openShop(),
   add(k,n,f,extra){const r=RECIPES.find(x=>x.key===k);if(!r)return 0;SRV[k]=n;const lines=L(r,"ing").map(x=>scaleLine(x,f)).concat(extra||[]);
     save(load().filter(y=>y.k!==k||y.d).concat(lines.map((t,i)=>({id:Date.now()+"-"+k+"-"+i,t,r:L(r,"title"),k,d:false}))));return lines.length}};
 function currentFactor(r){const b=baseServ(r),n=SRV[r.key];return b&&n?n/b:(SRV[r.key+"|x"]||1)}
@@ -7617,7 +7540,7 @@ function paint(){
   const r=curR();if(!r||state.tab!=="ing")return;const body=$("sheetBody");if(!body)return;
   const ul=body.querySelector("ul.ing");if(!ul)return;
   const b=baseServ(r),f=currentFactor(r),ING=L(r,"ing");
-  ul.querySelectorAll("li span").forEach((sp,i)=>{if(ING[i]!=null)sp.textContent=scaleLine(ING[i],f)});
+  ul.querySelectorAll("li span").forEach((sp,i)=>{if(ING[i]!=null)sp.innerHTML=Tarif.mal(scaleLine(ING[i],f))});
   let bar=body.querySelector(".srv");
   if(!bar){bar=document.createElement("div");bar.className="srv";ul.parentNode.insertBefore(bar,ul);
     const a=document.createElement("div");a.className="shop-add";ul.parentNode.insertBefore(a,ul.nextSibling)}
@@ -8102,8 +8025,9 @@ async function shareCard(r){
   }catch(e){toast(T("cardFail"))}}
 function addCardBtn(){
   const body=$("sheetBody");if(!body)return;const r=RECIPES.find(x=>x.key===state.open);if(!r)return;
-  const row=body.querySelector(".actions");if(!row||row.querySelector("#cardBtn"))return;
-  const b=document.createElement("button");b.type="button";b.className="btn";b.id="cardBtn";b.textContent=T("card");b.onclick=()=>shareCard(r);row.appendChild(b)}
+  let b=$("cardBtn");if(!b){b=document.createElement("button");b.type="button";b.className="icon-btn";b.id="cardBtn";$("shareBtn").before(b);
+    b.onclick=()=>{const x=RECIPES.find(y=>y.key===state.open);if(x)shareCard(x)}}
+  b.innerHTML=window.IK?IK("share"):"↗";b.title=T("card").replace(/^[^\p{L}]+/u,"");b.setAttribute("aria-label",b.title)}
 const _rs4=renderSheet;renderSheet=function(){_rs4.apply(this,arguments);try{addCardBtn()}catch(e){console.error(e)}};
 
 /* ---------- giriş noktaları ---------- */
@@ -8311,6 +8235,10 @@ const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>Str
 let uid=Date.now();
 function addTimer(mins,label){unlock();askNotify();mins=Math.round(mins*60)/60;if(!(mins>0))return;const d=Math.round(mins*60);T.push({id:++uid,label:label||"",dur:d,end:now()+d*1000,paused:false,left:d,done:false});save();tick();paint();chip()}
 window.addTimer=addTimer;
+/* pişirme modu ve tarif sayfası aynı sayaç listesini kullanır */
+window.Sayac={liste:()=>T,kalan:t=>left(t),bul:l=>T.find(x=>x.label===l&&!x.ack)||T.find(x=>x.label===l),
+  sil:l=>{T=T.filter(x=>x.label!==l);save();paintAlarm();chip()},
+  degistir:(l,m)=>{const x=window.Sayac.bul(l);if(!x)addTimer(m,l);else if(x.done){x.done=false;x.ack=false;x.paused=false;x.end=now()+x.dur*1000;x.left=x.dur}else if(x.paused){x.end=now()+x.left*1000;x.paused=false}else{x.left=left(x);x.paused=true}save();paintAlarm();chip()}};
 function ring(t){t.done=true;t.ack=false;t.rang=now();save();startAlarm();
   try{toast("⏱ "+(t.label||fmt(t.dur))+" – "+L2("süre doldu!","time's up!"))}catch(e){}notify(t)}
 /* ---- alarm sistemi ---- */
@@ -8413,6 +8341,8 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <script src="/js/arayuz.js" defer></script>
 <script src="/js/kayan-arka.js" defer></script>
 <script src="/js/tezgah.js" defer></script>
+<link rel="stylesheet" href="/js/tarif.css">
+<script src="/js/tarif.js" defer></script>
 <link rel="stylesheet" href="/js/pencere.css">
 <script src="/js/gezinti.js" defer></script>
 <script src="/js/ikon.js" defer></script>

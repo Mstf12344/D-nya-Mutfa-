@@ -305,5 +305,20 @@ icecek|Likör / içki|Spirits|likor|rom(?=$| )|konyak|(rum|vodka|brandy|bourbon|
   function anahtar(x) { return satirlar(x.t).map(function (p) { return p.k; }); }
   function tikle(list, o, on) { list.forEach(function (x) { if (o.ids.indexOf(x.id) < 0) return; var a = anahtar(x), d = x.d ? a.slice() : (x.dk || []); d = d.filter(function (k) { return k !== o.k; }); if (on) d.push(o.k); x.dk = d; x.d = a.every(function (k) { return d.indexOf(k) >= 0 || (x.sil && x.sil.indexOf(k) >= 0); }); }); return list; }
   function sil(list, o) { return list.filter(function (x) { if (o.ids.indexOf(x.id) < 0) return true; var a = anahtar(x); x.sil = (x.sil || []).concat(o.k); return !a.every(function (k) { return x.sil.indexOf(k) >= 0; }); }); }
-  window.AkilliListe = { tikle: tikle, sil: sil, birlestir: birlestir, satirlar: satirlar, REYON: REYON, SIRA: SIRA, ad: function (o) { return T(o.tr, o.en); }, reyonAd: function (k) { return T(REYON[k][0], REYON[k][1]); } };
+  /* adım metninde geçen malzeme satırları (Türkçe ekler hesaba katılır) */
+  var EK = "(?=$|[^a-z]|(?:y?[ui]|[ae]|l[ae]|n?[ui]n|y[ae]|yl[ae]|[dt][ae]n?|l[ae]r[a-z]*|s?)(?:$|[^a-z]))", GX = {};
+  function gx(x) { return GX[x.i] || (GX[x.i] = new RegExp(x.rx.source.split("(?=$|[ ,(])").join(EK).split("(?=$| )").join(EK).split("(?=$|[ ,])").join(EK), "i")); }
+  var BASLAR = /\b(yag|biber|sogan|peynir|mercimek|fasulye|seker|sirke|sut|krema|salca|et|kiyma|ceviz|findik|un|pirinc|oil|pepper|onion|cheese|lentil|bean|sugar|vinegar|milk|cream|stock|broth|meat|flour|rice|noodle|sauce|butter|chicken|pork|beef|fish|shrimp|nut)/g;
+  function gecenler(satir, adim) {
+    var s = norm(adim).replace(/(sarimsa|ispana|ekme|yapra|kaba|cice|borul|yufk)g/g, "$1k").replace(/\byumusa[gk]/g, " ").replace(/su bardag|cay bardag|cay kasig|yemek kasig/g, " "), alin = {};
+    satir.forEach(function (l, i) { satirlar(l).forEach(function (p) {
+      if (p.k[0] === "t") { if (gx(TAB[+p.k.slice(1)]).test(s)) alin[i] = 2; }
+      else { var k = p.k.slice(1).split(" ").filter(function (w) { return w.length > 3; }); if (k.length && k.some(function (w) { return s.indexOf(w.slice(0, Math.max(4, w.length - 2))) >= 0; })) alin[i] = 2; }
+    }); });
+    /* "yağı kızdır", "biberleri ekle" gibi kısa adlar: o adla biten ve henüz eşleşmeyen satırlar */
+    var b = {}, m; BASLAR.lastIndex = 0; while ((m = BASLAR.exec(s))) b[m[1]] = 1;
+    Object.keys(b).forEach(function (k) { var a = satir.map(function (l, i) { return new RegExp("(^|[^a-z]|(?:zeytin|tere|susam))" + k + "(?=$|[^a-z]|i|u|l|s)").test(norm(l)) && !(k === "biber" && /(kara|pul|toz|kirmizi) ?biber/.test(norm(l))) ? i : -1; }).filter(function (i) { return i >= 0; }); if (a.length && !a.some(function (i) { return alin[i]; }) && a.length <= 3) a.forEach(function (i) { alin[i] = 1; }); });
+    return satir.filter(function (_, i) { return alin[i]; });
+  }
+  window.AkilliListe = { gecenler: gecenler, tikle: tikle, sil: sil, birlestir: birlestir, satirlar: satirlar, REYON: REYON, SIRA: SIRA, ad: function (o) { return T(o.tr, o.en); }, reyonAd: function (k) { return T(REYON[k][0], REYON[k][1]); } };
 })();

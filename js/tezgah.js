@@ -350,5 +350,5 @@
     mkDishes(); cur = -1; hh(); measure(); toK(kMax(), 0);
     if (!render.once) { render.once = 1; if (!RM) { p = target - 1.15; v = 0; } kick(); }
   }
-  window.Tezgah = { render: render, keys: DISH.map(function (x) { return x[0]; }) };
+  window.Tezgah = { render: render, keys: DISH.map(function (x) { return x[0]; }), bilgi: DISH.reduce(function (o, x) { o[x[0]] = { e: x[1], k: x[2], r: x[3], c: x[4] }; return o; }, {}) };
 })();
