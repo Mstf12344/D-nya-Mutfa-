@@ -1116,7 +1116,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 }
 :root[data-skin="silk"]{
   --bg:#121110;--surface:#1B1A18;--surface-2:#262421;--ink:#F5F1EA;--muted:#B8B1A6;--line:#38342F;
-  --glass:#121110;--shadow:none;--accent:#E5383B;--on-accent:#FFFFFF;--grid:transparent;
+  --glass:#121110;--shadow:none;--accent:#EC4144;--accent-b:#CF3034;--on-accent:#FFFFFF;--grid:transparent;
 }
 html{background:var(--bg)}
 body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);
@@ -1542,7 +1542,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     <label class="search">
       <span class="sr">Search recipes or ingredients</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search recipes or ingredients: avocado, chicken…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qSug" aria-autocomplete="list">
+      <input id="q" type="search" placeholder="Search recipes or ingredients" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qSug" aria-autocomplete="list">
       <div class="q-sug" id="qSug" role="listbox" hidden></div>
       <span class="kbd">/</span>
     </label>
@@ -2476,11 +2476,11 @@ let LANG="en";try{const _l=JSON.parse(localStorage.getItem("bm-lang")||"null");i
 /* tarif sayfalarından gelen ?dil=tr|en bağlantısı (kayıtlı dil tercihini değiştirmez) */
 try{const _d=new URLSearchParams(location.search).get("dil");if(_d==="tr"||_d==="en")LANG=_d}catch(e){}
 const T={
- tr:{docTitle:"Dünya Mutfağı — Tarifler ve Hikâyeleri",logo:"Dünya Mutfağı",searchLabel:"Tarif veya malzeme ara",searchPh:"Tarif veya malzeme ara: avokado, tavuk…",
+ tr:{docTitle:"Dünya Mutfağı — Tarifler ve Hikâyeleri",logo:"Dünya Mutfağı",searchLabel:"Tarif veya malzeme ara",searchPh:"Tarif veya malzeme ara",
   favTitle:"Favorilerim",favAria:"Sadece favorileri göster",sizeTitle:"Yazı ve görsel boyutu",themeTitle:"Tema seç",langTitle:"Switch to English",langLbl:"EN",
   heroH1:"Dünyanın mutfağı, senin tezgâhında",heroText:(n,m)=>`${n} ülkeden ${m} tarif ve arkalarındaki hikâyeler. Malzemeleri işaretle, pişirme modunda adım adım ilerle, zamanlayıcıyı kur ve takıldığın yerde videosunu izle.`,
   legH2:"Tarihe geçmiş yemekler",legP:"Bir kraliçenin adını taşıyan pizzadan mahkemelik olan tavuk yemeğine kadar, tabağın arkasındaki hikâyeler.",
-  legendToggle:"📜 Hikâyesi ünlü olanlar",allLevels:"Tüm zorluklar",lvEasy:"Kolay",lvMed:"Orta",sortDefault:"Önerilen sıra",sortFast:"En hızlı önce",sortAz:"A'dan Z'ye",sortKcal:"Düşük kalori önce",kcal:"Kalori",kcalNote:"Kalori değerleri yaklaşıktır; malzemelere ve porsiyona göre değişebilir.",
+  legendToggle:"📜 Hikâyesi ünlü olanlar",allLevels:"Tüm zorluklar",lvEasy:"Kolay",lvMed:"Orta",lvHard:"Zor",sortDefault:"Önerilen sıra",sortFast:"En hızlı önce",sortAz:"A'dan Z'ye",sortKcal:"Düşük kalori önce",kcal:"Kalori",kcalNote:"Kalori değerleri yaklaşıktır; malzemelere ve porsiyona göre değişebilir.",
   chipsAria:"Ülke filtresi",levelAria:"Zorluk",sortAria:"Sırala",
   footer:"Video düğmeleri YouTube'da o tarifin aramasını açar. Favorilerin ve işaretlediğin malzemeler bu tarayıcıda saklanır. Hikâyelerde efsane ile belgelenmiş bilgi ayrı tutulmuştur; efsaneler \"anlatılır\" diye geçer.",
   close:"Kapat",copyList:"Alışveriş listesini kopyala",addFav:"Favorilere ekle",cookMode:"Pişirme modu",exitCook:"Pişirme modundan çık",prev:"Önceki adım",next:"Sonraki adım",finish:"Bitir",
@@ -2494,11 +2494,11 @@ const T={
   up_too_large:"Dosya çok büyük; 20 MB'tan küçük bir fotoğraf seç",up_unsupported_type:"Bu dosya türü desteklenmiyor; JPG, PNG veya WebP seç",up_not_granted:"Fotoğraf eklemek için bu sayfayı düzenleme iznin olmalı",up_quota_or_state:"Fotoğraf alanı doldu; önce bir fotoğrafı kaldır",up_rate_limited:"Çok hızlı yükleme yapıldı; biraz bekleyip tekrar dene",
   pickImage:"Lütfen bir fotoğraf dosyası seç",uploading:"Fotoğraf yükleniyor…",photoAdded:"Fotoğraf eklendi",uploadFail:"Fotoğraf yüklenemedi; tekrar dene",photoRemoved:"Fotoğraf kaldırıldı",removeFail:"Fotoğraf kaldırılamadı; tekrar dene",
   sizes:["Küçük","Normal","Büyük","Çok büyük"],sizeToast:x=>`Sayfa boyutu: ${x}`,enjoy:"Afiyet olsun! 🎉",langSet:"Dil: Türkçe"},
- en:{docTitle:"World Kitchen — Recipes and Their Stories",logo:"World Kitchen",searchLabel:"Search recipes or ingredients",searchPh:"Search recipes or ingredients: avocado, chicken…",
+ en:{docTitle:"World Kitchen — Recipes and Their Stories",logo:"World Kitchen",searchLabel:"Search recipes or ingredients",searchPh:"Search recipes or ingredients",
   favTitle:"My favourites",favAria:"Show favourites only",sizeTitle:"Text and image size",themeTitle:"Choose theme",langTitle:"Language",langLbl:"EN",
   heroH1:"The world's kitchen, on your counter",heroText:(n,m)=>`${m} recipes from ${n} cuisines, and the stories behind them. Tick off ingredients, follow cooking mode step by step, set timers, and watch the video when you get stuck.`,
   legH2:"Dishes that made history",legP:"From a pizza named after a queen to a chicken dish that ended up in court: the stories behind the plate.",
-  legendToggle:"📜 Famous stories",allLevels:"All levels",lvEasy:"Easy",lvMed:"Medium",sortDefault:"Recommended",sortFast:"Quickest first",sortAz:"A to Z",sortKcal:"Lowest calories first",kcal:"Calories",kcalNote:"Calorie values are approximate and vary with ingredients and portion size.",
+  legendToggle:"📜 Famous stories",allLevels:"All levels",lvEasy:"Easy",lvMed:"Medium",lvHard:"Hard",sortDefault:"Recommended",sortFast:"Quickest first",sortAz:"A to Z",sortKcal:"Lowest calories first",kcal:"Calories",kcalNote:"Calorie values are approximate and vary with ingredients and portion size.",
   chipsAria:"Country filter",levelAria:"Difficulty",sortAria:"Sort",
   footer:"Video buttons open a YouTube search for that recipe. Your favourites and ticked ingredients are saved in this browser. The stories keep legend apart from documented fact; legends are introduced with \"the story goes\" or \"it is said\".",
   close:"Close",copyList:"Copy shopping list",addFav:"Add to favourites",cookMode:"Cooking mode",exitCook:"Exit cooking mode",prev:"Previous step",next:"Next step",finish:"Finish",
@@ -2531,7 +2531,7 @@ function applyStatic(){
   {const h=q("#tz h1");if(h){const v=t("heroH1"),i=v.indexOf(",");h.innerHTML=i>0?`<span class="h-l1">${esc(v.slice(0,i+1))}</span> <span class="h-l2">${esc(v.slice(i+1).trim())}<i class="h-dot">.</i></span>`:esc(v)}
    const rt=q("#hbRingTxt");if(rt)rt.textContent=LANG==="en"?`WORLD KITCHEN • RECIPE ATLAS • ${DATA.length} CUISINES • ${RECIPES.length} RECIPES •`:`DÜNYA MUTFAĞI • TARİF ATLASI • ${DATA.length} ÜLKE • ${RECIPES.length} TARİF •`;
    const ey=q("#heroEye");if(ey)ey.innerHTML=`<span>${LANG==="en"?"Recipe atlas":"Tarif atlası"}</span><b></b><span>${DATA.length} ${LANG==="en"?"cuisines":"ülke"} / ${RECIPES.length} ${LANG==="en"?"recipes":"tarif"}</span>`}txt("#legends h2","legH2");txt("#legends > p","legP");txt("#legendToggle","legendToggle");
-  const lo=document.querySelectorAll("#level option");["allLevels","lvEasy","lvMed"].forEach((k,i)=>lo[i]&&(lo[i].textContent=t(k)));
+  const lo=document.querySelectorAll("#level option");["allLevels","lvEasy","lvMed","lvHard"].forEach((k,i)=>lo[i]&&(lo[i].textContent=t(k)));
   const so=document.querySelectorAll("#sort option");["sortDefault","sortFast","sortAz","sortKcal"].forEach((k,i)=>so[i]&&(so[i].textContent=t(k)));
   att("#chips","aria-label","chipsAria");att("#level","aria-label","levelAria");att("#sort","aria-label","sortAria");
   txt("footer .wrap","footer");
@@ -3304,7 +3304,7 @@ const dietI=(arr)=>arr[LANG==="en"?1:0];
 function dietBadges(r){
   const d=r.diet;if(!d)return"";
   const tags=d.d.includes("vegan")?["vegan"]:d.d.includes("veg")?["veg"]:[];if(d.d.includes("gf"))tags.push("gf");
-  return tags.length?`<div class="diet-badges">${tags.map(k=>`<span class="db db-${k}">${DIETS[k][0]} ${esc(DT(DIETS[k]))}</span>`).join("")}</div>`:"";
+  return tags.length?`<div class="diet-badges">${tags.map(k=>`<span class="db db-${k}">${esc(DT(DIETS[k]))}</span>`).join("")}</div>`:"";
 }
 function dietHTML(r){
   const d=r.diet,en=LANG==="en";
@@ -3809,11 +3809,11 @@ $("sizeBtn").onclick=()=>{sizeIdx=(sizeIdx+1)%SIZES.length;store.set("bm-size",s
 applySize();
 /* ---------- Giriş sistemi ---------- */
 const GT={
- tr:{kicker:"Dünya Mutfağı",title:"Mutfağa hoş geldin",sub:"Profilinle giriş yap; favorilerin, işaretlerin ve malzemelerin sana özel saklansın.",tabIn:"Giriş yap",tabNew:"Yeni profil",name:"Adın",pin:"4 haneli PIN (isteğe bağlı)",pinNeed:"PIN",remember:"Beni hatırla",submitIn:"Giriş yap",submitNew:"Profili oluştur",guest:"Misafir olarak göz at",needAcc:{fav:"Favorilere eklemek için giriş yap ya da kayıt ol.",favList:"Favorilerini görmek için giriş yap ya da kayıt ol.",chef:"Şef'le sohbet etmek için giriş yap ya da kayıt ol.",cook:"Pişirme modunu kullanmak için giriş yap ya da kayıt ol.",list:"Alışveriş listesini kopyalamak için giriş yap ya da kayıt ol.",check:"Malzeme işaretlerini kaydetmek için giriş yap ya da kayıt ol.",pantry:"Malzemelerini kaydedip eşleştirmek için giriş yap ya da kayıt ol.",learn:"Şef'e öğrettiklerinin kaydedilmesi için giriş yap ya da kayıt ol."},guestNote:"Misafirler yalnızca tariflere bakabilir. Favoriler, malzeme işaretleme, \"Elimde ne var?\", Şef ve pişirme modu için profil gerekir.",
+ tr:{kicker:"Dünya Mutfağı",title:"Mutfağa hoş geldin",sub:"Profilinle giriş yap; favorilerin, işaretlerin ve malzemelerin sana özel saklansın.",tabIn:"Giriş yap",tabNew:"Yeni profil",name:"Adın",pin:"4 haneli PIN (isteğe bağlı)",pinNeed:"PIN",remember:"Beni hatırla",submitIn:"Giriş yap",submitNew:"Profili oluştur",guest:"Misafir olarak göz at",needAcc:{fav:"Favorilere eklemek için giriş yap ya da kayıt ol.",favList:"Favorilerini görmek için giriş yap ya da kayıt ol.",chef:"Şef'le sohbet etmek için giriş yap ya da kayıt ol.",cook:"Pişirme modunu kullanmak için giriş yap ya da kayıt ol.",list:"Alışveriş listesini kopyalamak için giriş yap ya da kayıt ol.",check:"Malzeme işaretlerini kaydetmek için giriş yap ya da kayıt ol.",pantry:"Malzemelerini kaydedip eşleştirmek için giriş yap ya da kayıt ol.",learn:"Şef'e öğrettiklerinin kaydedilmesi için giriş yap ya da kayıt ol."},guestNote:"Hesap açmadan da her şeyi kullanabilirsin; veriler bu cihazda kalır.",
   note:"Profiller yalnızca bu tarayıcıda saklanır. PIN, aynı cihazı kullananlar için basit bir kilittir; gerçek bir şifre güvenliği sağlamaz.",
   errName:"Lütfen adını yaz.",errNo:"Bu isimde bir profil yok. 'Yeni profil' sekmesinden oluşturabilirsin.",errPin:"PIN yanlış, tekrar dene.",errPinFmt:"PIN 4 rakamdan oluşmalı.",errTaken:"Bu isimde bir profil zaten var.",
   hello:n=>`Hoş geldin, ${n}! 👋`,gateBtn:"Giriş ekranı",back:"Siteye dön",bye:"Çıkış yapıldı",logoutQ:n=>`${n} olarak çıkış yapılsın mı?`,userTitle:n=>`${n} · Çıkış yap`,guestName:"Misafir"},
- en:{kicker:"World Kitchen",title:"Welcome to the kitchen",sub:"Sign in with your profile so your favourites, ticks and ingredients are kept just for you.",tabIn:"Sign in",tabNew:"New profile",name:"Your name",pin:"4-digit PIN (optional)",pinNeed:"PIN",remember:"Remember me",submitIn:"Sign in",submitNew:"Create profile",guest:"Browse as guest",needAcc:{fav:"Sign in or sign up to add favourites.",favList:"Sign in or sign up to see your favourites.",chef:"Sign in or sign up to chat with the Chef.",cook:"Sign in or sign up to use cooking mode.",list:"Sign in or sign up to copy the shopping list.",check:"Sign in or sign up to save your ticks.",pantry:"Sign in or sign up to save and match your ingredients.",learn:"Sign in or sign up so the Chef can remember what you teach."},guestNote:"Guests can only view recipes. Favourites, ticks, \"What's in my kitchen?\", the Chef and cooking mode need a profile.",
+ en:{kicker:"World Kitchen",title:"Welcome to the kitchen",sub:"Sign in with your profile so your favourites, ticks and ingredients are kept just for you.",tabIn:"Sign in",tabNew:"New profile",name:"Your name",pin:"4-digit PIN (optional)",pinNeed:"PIN",remember:"Remember me",submitIn:"Sign in",submitNew:"Create profile",guest:"Browse as guest",needAcc:{fav:"Sign in or sign up to add favourites.",favList:"Sign in or sign up to see your favourites.",chef:"Sign in or sign up to chat with the Chef.",cook:"Sign in or sign up to use cooking mode.",list:"Sign in or sign up to copy the shopping list.",check:"Sign in or sign up to save your ticks.",pantry:"Sign in or sign up to save and match your ingredients.",learn:"Sign in or sign up so the Chef can remember what you teach."},guestNote:"You can use everything without an account; your data stays on this device.",
   note:"Profiles are stored only in this browser. The PIN is a simple lock for people sharing a device; it isn't real password security.",
   errName:"Please enter your name.",errNo:"No profile with this name. Create one in the 'New profile' tab.",errPin:"Wrong PIN, try again.",errPinFmt:"The PIN must be 4 digits.",errTaken:"A profile with this name already exists.",
   hello:n=>`Welcome, ${n}! 👋`,gateBtn:"Sign-in screen",back:"Back to site",bye:"Signed out",logoutQ:n=>`Sign out as ${n}?`,userTitle:n=>`${n} · Sign out`,guestName:"Guest"}
@@ -3922,7 +3922,7 @@ const AU_T={
   user:"Kullanıcı adı",pass:"Şifre",pass2:"Şifre (tekrar)",remember:"Beni hatırla",forgot:"Şifremi unuttum",loginBtn:"Giriş yap",regBtn:"Hesabımı oluştur",
   q:"Güvenlik sorusu",a:"Cevabın",av:"Bir simge seç",userHint:"3–20 karakter: harf, rakam, boşluk, _ veya .",
   fNext:"Devam et",fReset:"Şifremi değiştir",fBack:"← Girişe dön",newPass:"Yeni şifre",or:"veya",guest:"Misafir olarak göz at",back:"Siteye dön",
-  foot:"Kullanıcı adıyla açılan hesap bu cihazda saklanır; e-postayla açılan hesap her cihazda çalışır. Misafirler tariflere bakabilir; favori, not, Şef ve pişirme modu için hesap gerekir.",
+  foot:"Kullanıcı adıyla açılan hesap bu cihazda saklanır; e-postayla açılan hesap her cihazda çalışır. Hesap açmadan da her şeyi kullanabilirsin; hesap, verilerini saklamak ve tarif paylaşmak içindir.",
   pitchH:"Bugün <em>ne pişiriyoruz?</em>",card:"MUTFAK KARTI",pitch:[["❤️","Favorilerini ve notlarını kaydet"],["👨‍🍳","Şef ile sohbet et, tarif önerisi al"],["🏅","Pişirdikçe rozet ve seviye kazan"]],
   qs:["İlk evcil hayvanının adı?","En sevdiğin yemek?","Doğduğun şehir?","İlkokul öğretmeninin adı?","En sevdiğin renk?"],
   str:["Çok zayıf","Zayıf","Orta","Güçlü","Çok güçlü"],
@@ -3936,7 +3936,7 @@ const AU_T={
   user:"Username",pass:"Password",pass2:"Password (again)",remember:"Remember me",forgot:"Forgot password",loginBtn:"Sign in",regBtn:"Create my account",
   q:"Security question",a:"Your answer",av:"Pick an icon",userHint:"3–20 characters: letters, digits, space, _ or .",
   fNext:"Continue",fReset:"Change my password",fBack:"← Back to sign in",newPass:"New password",or:"or",guest:"Browse as a guest",back:"Back to site",
-  foot:"A username account stays on this device; an e-mail account works on every device. Guests can view recipes; favourites, notes, the Chef and cooking mode need an account.",
+  foot:"A username account stays on this device; an e-mail account works on every device. You can use everything without an account; an account keeps your data and lets you share recipes.",
   pitchH:"What are we <em>cooking today?</em>",card:"KITCHEN CARD",pitch:[["❤️","Save your favourites and notes"],["👨‍🍳","Chat with the Chef for ideas"],["🏅","Earn badges as you cook"]],
   qs:["Your first pet's name?","Your favourite dish?","The city you were born in?","Your first teacher's name?","Your favourite colour?"],
   str:["Very weak","Weak","Fair","Strong","Very strong"],
@@ -4053,7 +4053,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v64";let n=0;const seen=new Set();
+  const SURUM="dm-v65";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4362,7 +4362,7 @@ Object.assign(GT.tr,{ppLevelPts:(p,n,next)=>next?`${p} puan · ${next} seviyesin
  dClearChecks:"✓ Tarif işaretlerini temizle",dClearPantry:"🧺 \"Elimde ne var?\" seçimlerini temizle",dClearRecent:"🕘 Geçmişi temizle",dPin:"🔐 PIN ekle / değiştir",
  dConfirm:"Emin misin? Bu işlem geri alınamaz.",dDone:"Temizlendi",
  pinTitle:"PIN ekle / değiştir",pinCur:"Mevcut PIN",pinNew:"Yeni PIN (4 rakam; boş bırakırsan PIN kaldırılır)",pinSave:"Kaydet",pinSaved:"PIN güncellendi",pinRemoved:"PIN kaldırıldı",pinBadFmt:"PIN 4 rakam olmalı.",
- guestCta:"Profil oluşturarak favori ekleyebilir, rozet kazanabilir ve Şef'i kullanabilirsin.",guestBtn:"🔑 Giriş yap / Profil oluştur",
+ guestCta:"Favorilerin ve listen bu cihazda duruyor. Hesap açarsan kaybolmaz, tarif paylaşabilir ve rozet kazanabilirsin.",guestBtn:"🔑 Giriş yap / Profil oluştur",
  levels:["Çırak 🥄","Kalfa 🍳","Usta 👨‍🍳","Şef 🏅","Dünya Şefi 🌍"],
  badges:{ilk:["👀","İlk Tarif","Bir tarife bak"],kasif:["🔎","Kâşif","20 farklı tarife bak"],fav5:["❤️","Koleksiyoncu","5 favori ekle"],gezgin:["🧭","Gezgin","5 ülkenin tarifine bak"],
   dunya:["🌍","Dünya Turu","10 ülkenin hepsini keşfet"],ocak:["🔥","Ocak Başında","Pişirme modunu 3 kez kullan"],hikaye:["📜","Hikâye Avcısı","5 yemeğin hikâyesini oku"],tatli:["🍯","Tatlı Sever","3 tatlı tarifine bak"]}});
@@ -4373,7 +4373,7 @@ Object.assign(GT.en,{ppLevelPts:(p,n,next)=>next?`${p} points · ${n} to ${next}
  dClearChecks:"✓ Clear recipe ticks",dClearPantry:"🧺 Clear \"What's in my kitchen?\" picks",dClearRecent:"🕘 Clear history",dPin:"🔐 Add / change PIN",
  dConfirm:"Are you sure? This can't be undone.",dDone:"Cleared",
  pinTitle:"Add / change PIN",pinCur:"Current PIN",pinNew:"New PIN (4 digits; leave empty to remove)",pinSave:"Save",pinSaved:"PIN updated",pinRemoved:"PIN removed",pinBadFmt:"The PIN must be 4 digits.",
- guestCta:"Create a profile to add favourites, earn badges and use the Chef.",guestBtn:"🔑 Sign in / Create profile",
+ guestCta:"Your favourites and list live on this device. With an account they stay safe, and you can share recipes and earn badges.",guestBtn:"🔑 Sign in / Create profile",
  levels:["Apprentice 🥄","Cook 🍳","Master 👨‍🍳","Chef 🏅","World Chef 🌍"],
  badges:{ilk:["👀","First Recipe","View a recipe"],kasif:["🔎","Explorer","View 20 different recipes"],fav5:["❤️","Collector","Add 5 favourites"],gezgin:["🧭","Traveller","View recipes from 5 countries"],
   dunya:["🌍","World Tour","Explore all 10 countries"],ocak:["🔥","At the Stove","Use cooking mode 3 times"],hikaye:["📜","Story Hunter","Read 5 dish stories"],tatli:["🍯","Sweet Tooth","View 3 dessert recipes"]}});
@@ -6842,7 +6842,7 @@ document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>{
 });
 $("msClose").onclick=closeMs;$("msScrim").onclick=closeMs;
 $("msLang").onclick=()=>{$("langBtn").click();msRender();mnavUpdate()};
-$("msTheme").onclick=e=>{e.stopPropagation();toggleSkins()};
+$("msTheme").onclick=e=>{e.stopPropagation();closeMs();toggleSkins(true)};
 $("msSize").onclick=()=>{$("sizeBtn").click();msRender()};
 $("msGate").onclick=()=>{closeMs();$("gateBtn").click()};
 $("favToggle").addEventListener("click",()=>setTimeout(mnavUpdate,0));
@@ -7572,7 +7572,7 @@ function baseServ(r){const m=String(r.serves||"").match(/(\d+)/);return m?+m[1]:
 const key=()=>K("bm-shop");
 const load=()=>{const v=store.get(key(),[]);return Array.isArray(v)?v:[]};
 const save=l=>{store.set(key(),l);badge()};
-function badge(){const n=load().filter(x=>!x.d).length;const b=$("shopBtn");if(b){let sb=b.querySelector(".sb");if(!sb){sb=document.createElement("i");sb.className="sb";b.appendChild(sb)}sb.textContent=n;sb.hidden=!n}
+function badge(){const l0=load(),n=window.AkilliListe?AkilliListe.birlestir(l0).filter(o=>!o.al&&o.reyon!=="ev").length:l0.filter(x=>!x.d).length;const b=$("shopBtn");if(b){let sb=b.querySelector(".sb");if(!sb){sb=document.createElement("i");sb.className="sb";b.appendChild(sb)}sb.textContent=n;sb.hidden=!n}
   const r=$("msShop");if(r){r.querySelector("b").textContent=TX("menu");r.querySelector("em").textContent=n?String(n):"›"}}
 function curR(){return RECIPES.find(x=>x.key===state.open)}
 window.shopAddRecipes=function(keys){let list=load(),n=0;keys.forEach(k=>{const r=RECIPES.find(x=>x.key===k);if(!r)return;L(r,"ing").forEach((x,i)=>{if(list.some(y=>y.k===k&&y.t===x))return;list.push({id:Date.now()+"-"+k+"-"+i,t:x,r:L(r,"title"),k,d:false});n++})});save(list);return n};
@@ -7587,15 +7587,22 @@ function addMissing(){
   const f=currentFactor(r);let list=load(),n=0;
   ING.forEach((x,i)=>{if(ck.has(i))return;const t=scaleLine(x,f);if(list.some(y=>y.k===r.key&&y.t===t))return;list.push({id:Date.now()+"-"+i,t,r:L(r,"title"),k:r.key,d:false});n++});
   save(list);toast(n?TX("added")(n):TX("none"));paint()}
+let LGOR="reyon";
 function renderList(){
-  const list=load(),body=$("shopBody");$("shopTitle").textContent="🛒 "+TX("title");
-  if(!list.length){body.innerHTML=`<p style="color:var(--muted)">${esc(TX("empty"))}</p>`;return}
+  const list=load(),body=$("shopBody"),A=window.AkilliListe;$("shopTitle").textContent="🛒 "+TX("title");
+  if(!list.length){body.innerHTML=`<p class="ls-bos">${esc(TX("empty"))}</p>`;return}
   const g={};list.forEach(x=>(g[x.r]=g[x.r]||[]).push(x));
-  body.innerHTML=Object.entries(g).map(([r,it])=>`<div class="sl-grp">${esc(r)}</div>`+it.map(x=>`<div class="sl-i${x.d?" d":""}"><label><input type="checkbox" data-id="${x.id}" ${x.d?"checked":""}><span>${esc(x.t)}</span></label><button class="x" data-del="${x.id}" aria-label="×">✕</button></div>`).join("")).join("")+
+  const S=A?A.birlestir(list):[];const reyon=A&&LGOR==="reyon";
+  const satir=(id,b,s,mk,d)=>`<div class="ls-i${d?" d":""}"><input type="checkbox" id="ls-${id}" data-i="${id}" ${d?"checked":""}><label for="ls-${id}"><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:""}</label><span class="mk">${esc(mk||"")}</span><button class="x" type="button" data-x="${id}" aria-label="${en()?"Remove":"Sil"}">✕</button></div>`;
+  const NR=Object.keys(g).length;
+  body.innerHTML=(A?`<div class="ls-gec" role="group"><button type="button" data-g="reyon" aria-pressed="${reyon}">${en()?"By aisle":"Reyona göre"}</button><button type="button" data-g="tarif" aria-pressed="${!reyon}">${en()?"By recipe":"Tarife göre"}</button></div>`:"")+
+   (reyon?A.SIRA.map(k=>{const l=S.map((o,i)=>[o,i]).filter(z=>z[0].reyon===k).sort((p,q)=>p[0].al-q[0].al);return l.length?`<section class="ls-g"><h3>${esc(A.reyonAd(k))}</h3>${l.map(([o,i])=>satir(i,A.ad(o),(o.alt?o.ham.find(h=>/veya|\bor\b/i.test(h))+(NR>1?" · ":""):"")+(NR>1?o.rs.join(", "):""),o.mk,o.al)).join("")}</section>`:""}).join("")
+    :Object.entries(g).map(([r,it])=>`<section class="ls-g"><h3>${esc(r)}</h3>${it.map(x=>satir(list.indexOf(x),x.t,"","",x.d)).join("")}</section>`).join(""))+
    `<div class="sl-bar"><button class="p" id="slShare">${esc(navigator.share?TX("share"):TX("copy"))}</button>${navigator.share?`<button id="slCopy">${esc(TX("copy"))}</button>`:""}<button id="slDone">${esc(TX("clearDone"))}</button><button id="slAll">${esc(TX("clearAll"))}</button></div>`;
-  body.querySelectorAll("input[data-id]").forEach(i=>i.onchange=()=>{const l=load();const x=l.find(y=>y.id===i.dataset.id);if(x)x.d=i.checked;save(l);renderList()});
-  body.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{save(load().filter(y=>y.id!==b.dataset.del));renderList()});
-  const text=()=>TX("title")+"\n"+Object.entries(g).map(([r,it])=>"\n"+r+"\n"+it.filter(x=>!x.d).map(x=>"• "+x.t).join("\n")).join("");
+  body.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{LGOR=b.dataset.g;renderList()});
+  body.querySelectorAll("input[data-i]").forEach(i=>i.onchange=()=>{let l=load();const n=+i.dataset.i;if(reyon)l=A.tikle(l,S[n],i.checked);else{const x=l.find(y=>y.id===list[n].id);if(x){x.d=i.checked;delete x.dk}}save(l);renderList();const f=$("ls-"+n);if(f)f.focus({preventScroll:true})});
+  body.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const n=+b.dataset.x;save(reyon?A.sil(load(),S[n]):load().filter(y=>y.id!==list[n].id));renderList()});
+  const text=()=>TX("title")+"\n"+(reyon?A.SIRA.map(k=>{const l=S.filter(o=>o.reyon===k&&!o.al);return l.length&&k!=="ev"?"\n"+A.reyonAd(k)+"\n"+l.map(o=>"• "+A.ad(o)+(o.mk?" – "+o.mk:"")).join("\n")+"\n":""}).join(""):Object.entries(g).map(([r,it])=>"\n"+r+"\n"+it.filter(x=>!x.d).map(x=>"• "+x.t).join("\n")).join(""));
   const cp=async()=>{try{await navigator.clipboard.writeText(text());toast(TX("copied"))}catch(e){toast(TX("fail"))}};
   $("slShare").onclick=async()=>{if(navigator.share){try{await navigator.share({title:TX("title"),text:text()})}catch(e){}}else cp()};
   const c=$("slCopy");if(c)c.onclick=cp;
@@ -7905,7 +7912,7 @@ const T=k=>({
  more:en()?"Show other picks":"Başka öner",pass:en()?"Kitchen passport":"Mutfak pasaportu",
  passIntro:(n,t)=>en()?`You’ve cooked dishes from <b>${n}</b> of ${t} cuisines.`:`${t} mutfaktan <b>${n}</b> tanesinde yemek pişirdin.`,
  next:(n)=>en()?`${n} more cuisine(s) to the next stamp milestone.`:`Sıradaki hedefe ${n} mutfak kaldı.`,
- login:en()?"Sign in and tap “I cooked this” on recipes to collect stamps.":"Giriş yap ve tariflerde “Pişirdim” butonuna basarak damga topla.",
+ login:en()?"Tap “I cooked this” on recipes to collect stamps.":"Tariflerde “Pişirdim” düğmesine basarak damga topla.",
  none:en()?"No dishes match, try another mood.":"Uygun yemek bulunamadı, başka bir ruh hali dene.",
  times:n=>en()?`${n}×`:`${n}×`})[k];
 /* ---------- ruh hali ---------- */
@@ -8166,7 +8173,7 @@ const T=k=>({title:en()?"Diet & allergy filter":"Diyet & alerji filtresi",
  res:n=>en()?`${n} recipes match`:`${n} tarif uygun`,
  foot:en()?"Based on the recipes' ingredients and is an estimate. If you have a serious allergy, always check the ingredients and labels yourself.":"Tarif malzemelerine göre yapılan tahmindir. Ciddi alerjin varsa malzemeleri ve ürün etiketlerini mutlaka kendin kontrol et.",
  clear:en()?"Clear":"Temizle",done:en()?"Show recipes":"Tarifleri göster",
- off:en()?"🥗 Diet / allergy filter":"🥗 Diyet / alerji filtresi",
+ off:en()?"Diet / allergy filter":"Diyet / alerji filtresi",
  hidden:n=>en()?`${n} recipes hidden`:`${n} tarif gizlendi`})[k];
 function matchCount(){return RECIPES.filter(window.dietOk).length}
 function refresh(){try{renderGrid()}catch(e){}try{if(typeof renderPantryResults==="function"&&$("pResults")&&$("pResults").offsetParent)renderPantryResults()}catch(e){}paintBar()}
@@ -8406,7 +8413,11 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <script src="/js/arayuz.js" defer></script>
 <script src="/js/kayan-arka.js" defer></script>
 <script src="/js/tezgah.js" defer></script>
+<link rel="stylesheet" href="/js/pencere.css">
 <script src="/js/gezinti.js" defer></script>
+<script src="/js/ikon.js" defer></script>
+<script src="/js/menu.js" defer></script>
+<script src="/js/liste.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>

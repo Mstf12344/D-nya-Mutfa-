@@ -32,12 +32,12 @@
   function esle() {
     t = 0; var yeni = KAT.filter(function (k) { return k[1](); }).map(function (k) { return k[0]; });
     /* odak */
-    yeni.forEach(function (k) { if (acik.indexOf(k) < 0) { odak[k] = odak[k] || son; var e = $(k); if (e && k !== "aiPanel" && !e.contains(D.activeElement)) { var b = e.querySelector('button[id$="Close"],button[id="closeSheet"],button:not([hidden])'); if (b) b.focus({ preventScroll: true }); } } });
+    yeni.forEach(function (k) { if (acik.indexOf(k) < 0) { odak[k] = odak[k] || son; var e = $(k); if (e && k !== "aiPanel" && !e.contains(D.activeElement)) { if (!e.hasAttribute("tabindex")) e.setAttribute("tabindex", "-1"); e.style.outline = "none"; e.focus({ preventScroll: true }); } } });
     acik.forEach(function (k) { if (yeni.indexOf(k) < 0) { var o = odak[k]; delete odak[k]; if (o && o.isConnected && (D.activeElement === D.body || !D.activeElement || !D.activeElement.offsetParent)) o.focus({ preventScroll: true }); } });
     acik = yeni; baslik();
     var n = acik.length;
     try {
-      if (n > derin) { while (derin < n) { derin++; history.pushState({ dm: derin }, "", url()); } }
+      if (n > derin) { history.scrollRestoration = "manual"; while (derin < n) { derin++; history.pushState({ dm: derin }, "", url()); } }
       else if (n < derin) { var f = n - derin; derin = n; sus++; history.go(f); }
       else if (n && location.pathname + location.search !== url()) history.replaceState({ dm: derin }, "", url());
     } catch (e) {}
@@ -45,6 +45,7 @@
   function sor() { if (!t) t = setTimeout(esle, 40); }
   var son = null; D.addEventListener("focusin", function (e) { if (!acik.some(function (k) { var x = $(k); return x && x.contains(e.target); })) son = e.target; });
   addEventListener("popstate", function (e) {
+    if (!((e.state && e.state.dm) || 0)) setTimeout(function () { if (!derin) try { history.scrollRestoration = "auto"; } catch (x) {} }, 300);
     if (sus > 0) { sus--; baslik(); return; }
     var hedef = (e.state && e.state.dm) || 0;
     if (hedef < derin) {
