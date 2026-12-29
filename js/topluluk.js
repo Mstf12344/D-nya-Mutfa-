@@ -388,7 +388,7 @@ async function bolum(){
   const uye=RECIPES.filter(r=>r.src==="uye").sort((a,b)=>String(b.uyeTarih).localeCompare(String(a.uyeTarih))).slice(0,12);
   const enIyi=[...PUAN.entries()].map(([k,p])=>({r:RECIPES.find(x=>x.key===k),p})).filter(x=>x.r)
     .sort((a,b)=>(b.p.o*b.p.n+4*3.5)/(b.p.n+3.5)-(a.p.o*a.p.n+4*3.5)/(a.p.n+3.5)||b.p.n-a.p.n).slice(0,10);
-  let h=`<div class="p-head"><h2 id="tpBolumBaslik">👩‍🍳 ${T("Üye tarifleri","Member recipes")}</h2><p>${T("Sevdiğin bir tarifi fotoğrafıyla paylaş; hemen adınla yayınlansın, herkes deneyip puanlasın.","Share a recipe you love with a photo; it goes live under your name right away for everyone to try and rate.")}</p></div>
+  let h=`<div class="tp-sol"><div class="p-head"><h2 id="tpBolumBaslik">👩‍🍳 ${T("Üye tarifleri","Member recipes")}</h2><p>${T("Sevdiğin bir tarifi fotoğrafıyla paylaş; hemen adınla yayınlansın, herkes deneyip puanlasın.","Share a recipe you love with a photo; it goes live under your name right away for everyone to try and rate.")}</p></div>
   <ol class="tp-adim">
     <li><span>📝</span><b>${T("Gönder","Send")}</b><small>${T("Tarifini ve yemeğin fotoğrafını ekle.","Add your recipe and a photo of the dish.")}</small></li>
     <li><span>🎉</span><b>${T("Yayınlanır","Goes live")}</b><small>${T("Gönderdiğin anda adınla sitede görünür.","It appears on the site under your name instantly.")}</small></li>
@@ -402,11 +402,12 @@ async function bolum(){
       <li>${T("Günde en fazla 5 tarif gönderebilirsin; tarifini istediğin zaman silebilirsin.","You can send up to 5 recipes a day and delete yours at any time.")}</li>
       <li>${T("Kurallara uymayan tarifler site yöneticisi tarafından kaldırılır.","Recipes that break the rules are removed by the site admin.")}</li></ul>
       <a href="/kosullar.html${EN()?"?lang=en":""}" target="_blank" rel="noopener">${T("Kullanım Koşulları","Terms of Use")}</a></details></div>
-  <div id="tpBenim"></div>
+  <div id="tpBenim"></div></div>
+  <div class="tp-sag">
   <h3 class="tp-alt">🆕 ${T("Son paylaşılan tarifler","Latest member recipes")}</h3>
   ${uye.length?`<div class="tp-iz">${uye.map(r=>kartcik(r,"👤 "+r.uyeAd)).join("")}</div>`:`<p class="tp-bos">${T("Henüz üye tarifi yok. İlk tarifi sen ekle, burada ilk sen görün!","No member recipes yet. Add the first one and be featured here!")}</p>`}
   <h3 class="tp-alt">⭐ ${T("En çok puan alanlar","Top rated")}</h3>
-  ${enIyi.length?`<div class="tp-iz">${enIyi.map(x=>kartcik(x.r,FLtxt(x.r))).join("")}</div>`:`<p class="tp-bos">${T("Henüz puan verilmedi. Denediğin tariflere puan ver, en sevilenler burada görünsün.","No ratings yet. Rate recipes you've tried and the favourites will show up here.")}</p>`}`;
+  ${enIyi.length?`<div class="tp-iz">${enIyi.map(x=>kartcik(x.r,FLtxt(x.r))).join("")}</div>`:`<p class="tp-bos">${T("Henüz puan verilmedi. Denediğin tariflere puan ver, en sevilenler burada görünsün.","No ratings yet. Rate recipes you've tried and the favourites will show up here.")}</p>`}</div>`;
   el.innerHTML=h;
   $$("tpBolumGonder").onclick=tarifFormu;
   el.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>openSheet(b.dataset.ac));
