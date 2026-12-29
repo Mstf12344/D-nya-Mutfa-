@@ -1573,6 +1573,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   </div>
 </header>
 
+<section id="tabak" aria-label="Dish showcase"></section>
 <main class="wrap">
   <section class="hero">
     <div class="hero-box">
@@ -3443,7 +3444,11 @@ function renderHero(){
     let HR=RECIPES.filter(r=>r.src!=="wb").concat(RECIPES.filter(r=>r.src==="wb"&&r.wb&&!r.wb.drawn).slice(0,16));if(matchMedia("(max-width:700px)").matches)HR=HR.filter(r=>r.src==="wb"||r.legend).concat(HR.filter(r=>!(r.src==="wb"||r.legend))).slice(0,18);hd.innerHTML=`<div class="hd-track">${HR.map(r=>item(r)).join("")}${HR.map(r=>item(r,1)).join("")}</div>`;
     hd.querySelectorAll(".hd-item").forEach(b=>b.onclick=()=>openSheet(b.dataset.key))}}
   $("heroText").textContent=t("heroText",DATA.length,RECIPES.length);
+  tabakInit();
 }
+function tabakInit(){try{if(!window.TabakHero)return;const by={};RECIPES.forEach(r=>{by[r.key]=r});
+  TabakHero.render(TabakHero.ORDER.map(k=>by[k]).filter(Boolean).map(r=>({key:r.key,title:L(r,"title"),sub:CN(r.country),flag:FL(r.country),img:photoUrl(r.key)})),LANG)}catch(e){}}
+window.addEventListener("DOMContentLoaded",tabakInit);
 function resetFilters(){state={...state,country:"all",q:"",level:"",sort:"default",onlyFav:false,legendOnly:false,srcOnly:false};if(typeof mdbStatic==="function")mdbStatic();$("legendToggle").setAttribute("aria-pressed","false");$("q").value="";$("level").value="";$("sort").value="default";$("favToggle").setAttribute("aria-pressed","false");renderChips();renderGrid()}
 
 function toggleFav(key){
@@ -4021,7 +4026,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v59";let n=0;const seen=new Set();
+  const SURUM="dm-v60";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -8352,6 +8357,7 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <script src="/js/arayuz.js" defer></script>
 <script src="/js/kayan-arka.js" defer></script>
 <script src="/js/dalga-arka.js" defer></script>
+<script src="/js/tabak-hero.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>
