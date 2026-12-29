@@ -17,7 +17,7 @@ window.Tarif = (function () {
       : '<span class="rt-por"><span class="rt-foto">' + (u ? '<img src="' + u + '" alt="' + ad + '" decoding="async">' : "<i>" + r.emoji + "</i>") + "</span></span>");
   }
   /* satır başındaki miktarı kalın yaz */
-  var MIK = /^(\s*(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]|Yarım|Half|Birkaç|Bir|A few)(?:\s*(?:–|-|to)\s*(?:\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]))?(?:\s*(?:kg|g|gr|ml|l|lt|oz|lb|lbs|tbsp|tsp|cups?|teaspoons?|tablespoons?|su bardağı|çay bardağı|yemek kaşığı|tatlı kaşığı|çay kaşığı|adet|diş|demet|dal|dilim|tutam|paket)(?=[\s.,(]|$)\.?)?)(?=\s|$)/i;
+  var MIK = /^(\s*(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]|Yarım|Half|Birkaç|Biraz|Bir|A few)(?:\s*(?:–|-|to)\s*(?:\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]))?(?:\s*(?:kg|g|gr|ml|l|lt|oz|lb|lbs|tbsp|tsp|cups?|teaspoons?|tablespoons?|su bardağı|çay bardağı|yemek kaşığı|tatlı kaşığı|çay kaşığı|adet|diş|demet|dal|dilim|tutam|paket|kutu|avuç|parça|baş|sap|şişe|kaşık|bardak|yaprak|kavanoz|somun|top|damla|kepçe)(?=[\s.,(]|$)\.?)?)(?=\s|$)/i;
   function mal(t) { var m = MIK.exec(t); return m ? "<b>" + esc(m[1]) + "</b>" + esc(t.slice(m[1].length)) : esc(t); }
 
   /* ---------- süreler ---------- */
@@ -30,8 +30,12 @@ window.Tarif = (function () {
 
   /* ---------- adımda geçen malzemeler ---------- */
   function olcek(r) { try { return window.DMListe && DMListe.kat ? DMListe.kat(r) : 1; } catch (e) { return 1; } }
+  function adimlar(r) { var A = L(r, "steps") || []; return !en() && r.trAdim === false ? A.map(derece) : A; }
   function malzemeler(r) { var f = olcek(r); return L(r, "ing").map(function (x) { return window.DMListe ? DMListe.scale(x, f) : x; }); }
-  function adimMalzeme(r, s) { var A = window.AkilliListe; return A && A.gecenler ? A.gecenler(malzemeler(r), s) : []; }
+  function adimMalzeme(r, s) { var A = window.AkilliListe; if (!A || !A.gecenler) return []; return !en() && r.trAdim === false ? A.gecenler(r.en.ing, s, malzemeler(r)) : A.gecenler(malzemeler(r), s); }
+  /* yapılışı henüz çevrilmemiş tarifte: açıklama, Google Çeviri bağlantısı ve °F → °C */
+  function ingNot(r) { return !en() && r.trAdim === false ? '<p class="rt-ingnot">Bu tarifin yapılışı henüz Türkçeye çevrilmedi; aşağıda İngilizce aslı var. <a href="https://translate.google.com/translate?sl=en&tl=tr&u=' + encodeURIComponent(r.wb.url) + '" target="_blank" rel="noopener">Google Çeviri ile oku</a></p>' : ""; }
+  function derece(s) { return String(s).replace(/(\d{2,3})(\s*(?:°|º|degrees)\s*F(?:ahrenheit)?\b)(?![^.]{0,18}°?\s*C\b)/g, function (m, n) { return m + " (" + Math.round((n - 32) / 9) * 5 + " °C)"; }); }
 
   /* ---------- kişisel: puan, not, fotoğraf (cihazda) ---------- */
   function puanlar() { return store.get(K("bm-puanim"), {}) || {}; }
@@ -73,7 +77,7 @@ window.Tarif = (function () {
     $("sheetFav").setAttribute("aria-pressed", favs.has(r.key));
     var ck = checks[r.key] || [], done = ck.length, total = r.ing.length;
     var yt = r.ytUrl || "https://www.youtube.com/results?search_query=" + encodeURIComponent(L(r, "yt"));
-    var ST = L(r, "steps") || [], hik = L(r, "story"), oz = [];
+    var ST = adimlar(r), hik = L(r, "story"), oz = [];
     if (r.time) oz.push([T("Süre", "Time"), L(r, "time")]);
     if (r.serves && r.serves !== "—") oz.push([T("Porsiyon", "Serves"), L(r, "serves")]);
     if (r.level) oz.push([T("Zorluk", "Level"), LV(r.level)]);
@@ -93,9 +97,9 @@ window.Tarif = (function () {
       '</div><div class="rt-tabak cover' + (yeni ? " gir" : "") + '">' + tabak(r) + "</div></div></section>" +
       '<nav class="rt-nav"><div class="rt-ic"><a href="#rt-ing" data-g="ing">' + T("Malzemeler", "Ingredients") + '</a><a href="#rt-steps" data-g="steps">' + T("Yapılışı", "Method") + "</a>" + (hik ? '<a href="#rt-story" data-g="story">' + T("Hikâyesi", "Story") + "</a>" : "") + '<a href="#rt-where" data-g="where">' + T("Nerede yenir?", "Where to eat") + '</a><a href="#rt-diet" data-g="diet">' + T("Diyet ve alerji", "Diet and allergies") + '</a><a href="#tpYorum" data-g="yorum">' + T("Yorumlar", "Reviews") + '</a><button type="button" class="rt-bas2">' + T("Pişirmeye başla", "Start cooking") + "</button></div></nav>" +
       '<div class="rt-ic rt-govde"><section class="rt-mal" id="rt-ing"><h3>' + T("Malzemeler", "Ingredients") + "</h3>" +
-        '<ul class="ing">' + L(r, "ing").map(function (x, i) { return '<li><label><input type="checkbox" data-i="' + i + '" ' + (ck.includes(i) ? "checked" : "") + "><span>" + mal(x) + "</span></label></li>"; }).join("") + "</ul>" +
+        '<ul class="ing">' + L(r, "ing").map(function (x, i) { var b = (L(r, "bolum") || {})[i]; return "<li" + (b ? ' data-b="' + esc(b) + '"' : "") + '><label><input type="checkbox" data-i="' + i + '" ' + (ck.includes(i) ? "checked" : "") + "><span>" + mal(x) + "</span></label></li>"; }).join("") + "</ul>" +
         '<div class="progress"><span>' + t("ready", done, total) + '</span><button class="link-btn" id="clearChecks" type="button"' + (done ? "" : " hidden") + ">" + t("clearChecks") + "</button></div></section>" +
-      '<section class="rt-yap" id="rt-steps"><h3>' + T("Yapılışı", "Method") + "</h3>" +
+      '<section class="rt-yap" id="rt-steps"><h3>' + T("Yapılışı", "Method") + "</h3>" + ingNot(r) +
         (ST.length ? '<ol class="steps">' + ST.map(function (s, i) { var z = sureler(s); return '<li><span class="num">' + (i + 1) + "</span><div><span>" + esc(s) + "</span>" + (z.length ? '<div class="rt-sure">' + z.map(function (d) { return '<button type="button" data-d="' + d + '" data-a="' + i + '">' + (window.IK ? IK("timer") : "") + sureYaz(d) + "</button>"; }).join("") + "</div>" : "") + "</div></li>"; }).join("") + "</ol>" : '<p class="rt-bek">' + T("Yapılışı yükleniyor…", "Loading the method…") + "</p>") +
         (L(r, "tip") ? '<div class="tip"><div><b>' + t("tip") + "</b> " + esc(L(r, "tip")) + "</div></div>" : "") + "</section></div>" +
       (hik ? '<section class="rt-hik" id="rt-story"><div class="rt-ic">' + (thumbUrl(r) ? '<figure><img src="' + thumbUrl(r) + '" alt="" loading="lazy" decoding="async"></figure>' : "") + "<div><h3>" + (r.legend ? T("Tarihî hikâyesi", "Its history") : T("Hikâyesi", "The story")) + '</h3><div class="story"><p>' + esc(hik) + "</p>" + wbCredit(r) + "</div></div></div></section>" : '<div class="rt-ic">' + wbCredit(r) + "</div>") +
@@ -139,7 +143,7 @@ window.Tarif = (function () {
   function saat(s) { s = Math.max(0, s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return String(n).padStart(2, "0"); }; return (h ? h + ":" : "") + p(m) + ":" + p(x); }
   var cz = 0;
   function pisir() {
-    var r = bul(state.open); if (!r) return; var A = L(r, "steps"), n = A.length, ck = $("cook"), i = state.step;
+    var r = bul(state.open); if (!r) return; var A = adimlar(r), n = A.length, ck = $("cook"), i = state.step;
     ck.style.setProperty("--c", col(r.country)); ck.style.setProperty("--rz", renk(r)); ck.classList.toggle("bitti", i >= n);
     $("cookTitle").innerHTML = esc(L(r, "title")) + "<small>" + (i < n ? t("stepOf", i + 1, n) : T("Tamamlandı", "Done")) + "</small>";
     $("dots").innerHTML = A.map(function (_, j) { return '<i class="' + (j < i ? "on" : j === i ? "on su" : "") + '"></i>'; }).join("");

@@ -67,6 +67,11 @@ html body .sheet .ing input{width:23px;height:23px;border-radius:50%;border:1.6p
 html body .sheet .ing input:checked{background:var(--ink);border-color:var(--ink)}
 html body .sheet .ing input:checked::after{border-color:var(--bg)}
 html body .sheet .ing b{font-weight:700}
+html body .sheet .ing li[data-b]::before{content:attr(data-b);display:block;font:500 19px/1.25 var(--display);padding:22px 0 4px}
+html body .sheet .ing li[data-b]:first-child::before{padding-top:6px}
+html body .sheet .ing li[data-b] .sub-b{top:auto;bottom:8px;transform:none}
+html body .sheet .rt-ingnot{margin:0 0 18px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:15.5px;line-height:1.5}
+html body .sheet .rt-ingnot a{color:var(--ink);font-weight:700;text-underline-offset:3px}
 html body .sheet .sub-b{border:0!important;background:transparent!important;color:var(--muted);border-radius:50%;width:36px;height:36px}
 html body .sheet .sub-b:hover{background:var(--surface-2)!important;color:var(--ink)}
 html body .sheet .srv{border:0;background:none;padding:0;margin:0 0 8px;gap:14px}

@@ -1,0 +1,409 @@
+1 1 yemek kaşığı zeytinyağı veya başka sıvı yağ
+2 Orman meyvesi veya başka meyve (yaban mersini, frenk üzümü gibi)
+3 Karabiber veya başka baharat (damak tadına göre, isteğe bağlı)
+4 1,35 kg dana eti veya başka et
+5 Pita veya başka ekmek (isteğe bağlı)
+6 1 kg kırmızı et
+7 790 g kırmızı kabuklu patates
+8 5 adet büyük tatlı kırmızı biber (tatashe)
+9 1 çay kaşığı kırmızı reçel (biraz suyla açılmış, gerekirse süzülmüş)
+10 2 kaşık şeker
+11 1–3 kaşık şeker (isteğe bağlı)
+12 2 kaşık tereyağı (isteğe bağlı)
+13 ¼ şişe beyaz şarap (Riesling)
+14 4 yemek kaşığı beyaz malt sirkesi (veya beyaz şarap sirkesi)
+15 Beyaz et suyu
+16 Biraz süt
+17 Biraz sıvı yağ
+18 Biraz tuz
+19 Birazcık süt
+20 Birazcık sirke
+21 3 yemek kaşığı mayalı siyah fasulye (Çin usulü)
+22 1 yemek kaşığı siyah pirinç sirkesi
+23 10 dilim köy ekmeği
+24 ½ çay kaşığı karbonat (ılık suda eritilmiş)
+25 Kara tuz (damak tadına göre)
+26 Siyah pirinç sirkesi ve rendelenmiş zencefil
+27 2 yemek kaşığı beş baharat karışımı
+28 1 çay kaşığı beş baharat karışımı
+29 Birer tutam tuz, karabiber, maydanoz ve frenk kimyonu
+30 Birer tutam tuz ve karabiber
+31 Ketçap veya barbekü sosu (isteğe bağlı)
+32 Esmer un
+33 4–5 adet küçük tatlı biber
+34 570 g buharda pişmiş yapışkan pirinç
+35 1 kutu konserve barbunya (410 g, süzülmüş, yıkanmış)
+36 4 yemek kaşığı koyu soya sosu
+37 12 kaşık şeker
+38 2 kaşık un
+39 -
+40 -
+41 Vanilyalı krema
+42 2 yemek kaşığı vanilyalı krema tozu
+43 500 g karışık balık (taze veya tütsülenmiş)
+44 450 g karışık kuru meyve (kuru üzüm, kiraz vb.)
+45 2 yemek kaşığı Tay acı biber sosu
+46 2–3 yemek kaşığı Tay acı biber ezmesi
+47 1 çay bardağı pirinç
+48 ½ çay bardağı su
+49 1 kaşık pandan suyu
+50 1 kaşık un
+51 Berrak çorba
+52 1 yemek kaşığı nötr sıvı yağ (kanola gibi)
+53 120 ml çok soğuk su
+54 240 ml çok soğuk su
+55 2½ yemek kaşığı beyaz un (maida)
+56 4 yemek kaşığı toz şeker
+57 150 g kaşar peyniri
+58 4–6 adet sarı taze fasulye (doğranmış)
+59 450 g domuz incik eti (küp doğranmış)
+60 6 adet domuz incik kemiği
+61 2 çay kaşığı toz ehu tohumu (Afrika muskatı)
+62 150 g un
+63 Biraz zeytinyağı
+64 370 g orta veya uzun taneli pirinç
+65 Palm meyvesi (mudu)
+66 70 g jüt yaprağı (atyever; yıkanmış, dilimlenmiş)
+67 Salamura beyaz peynir (feta da olur)
+68 2 yemek kaşığı yıllandırılmış balzamik sirke
+69 Biraz sıvı yağ
+70 1 adet baget ekmek
+71 İncecik jalapeño dilimleri
+72 Karışık filiz
+73 Dana kaburga baharatı (gerektiği kadar)
+74 2 kaşık çay yaprağı
+75 -
+76 Birkaç dolmalık biber (karışık renk, 7,5 cm'lik şeritlere kesilmiş)
+77 Dilimlenmiş parmesan
+78 Yarım yağlı krema
+79 1,35 kg dana incik kemiği (5 cm'lik parçalara kesilmiş)
+80 1,35 kg dana ilikli kemik (5 cm'lik parçalara kesilmiş)
+81 600 g yüksek proteinli un
+82 200 g düşük proteinli un
+83 1 ölçü kuru baharat karışımı
+84 190 g kokulu beyaz pirinç (basmati gibi)
+85 1 kaşık sıvı yağ
+86 450 g yağsız dana veya av eti (çok ince dilimlenmiş)
+87 2 yemek kaşığı mısır özü yağı veya başka sıvı yağ
+88 50 g tereyağı
+89 4 yemek kaşığı siyah kiraz reçeli
+90 210 g çikolatalı bisküvi kırıntısı
+91 2 yemek kaşığı domuz yağı veya sıvı yağ (isteğe bağlı)
+92 2 yemek kaşığı adobo baharatı
+93 910 g bonga balığı fileto
+94 ¾ çay kaşığı beyaz hardal tohumu
+95 ½ somun bayat ekmek
+96 1 avuç taze fesleğen yaprağı
+97 450 g karışık kuru meyve (kuru üzüm, kuş üzümü)
+98 Didiklenmiş balık
+99 Birkaç damla Worcestershire sosu
+100 1 yemek kaşığı Tabasco veya benzeri acı sos
+101 1 yemek kaşığı MSG (Çin tuzu)
+102 150 g pişmemiş pirinç eriştesi (Hokkien usulü)
+103 Asya yeşillikleri (fesleğen, taze kişniş vb.)
+104 İtalyan baharat karışımı veya kekik ve karabiber (isteğe bağlı)
+105 400 ml tam yağlı yoğunlaştırılmış süt
+106 1 adet kalın antrikot biftek
+107 Tamari veya shoyu soya sosu (damak tadına göre)
+108 2 adet küçük yeşil Tay biberi (doğranmış)
+109 2 kaşık kakao
+110 ½ çay kaşığı beş baharat karışımı
+111 250 g kabuksuz beyaz ekmek (küçük küp doğranmış)
+112 1 bardak vişne suyu
+113 yaklaşık 250 g andouille veya başka acılı sosis
+114 45 g taze parmesan (rendelenmiş)
+115 ¼ çay kaşığı karabiber (ince çekilmiş)
+116 1½ çay kaşığı köri (Madras)
+117 220 g yuvarlak taneli pirinç (yıkanmış, süzülmüş)
+118 480 ml chipotle barbekü sosu
+119 60 ml chipotleli acı sos
+120 200 g fırın patates kızartması
+121 Hindistan cevizi rendesi veya iri taneli şeker
+122 Chimichurri sosu (servis için)
+123 200 g eski gouda peyniri (rendelenmiş)
+124 80 ml hazır İtalyan salata sosu
+125 ¼ çay kaşığı iyotsuz deniz tuzu (isteğe bağlı)
+126 1,35 kg krem peynir (yumuşatılmış)
+127 1 yemek kaşığı frenk üzümü likörü
+128 2 adet kırmızı Hint biberi
+129 Kırmızı fasulye ezmesi (anko)
+130 500 g Japon tatlı patatesi
+131 Kuru uçan balık (ago)
+132 2 adet Endonezya defne yaprağı (daun salam)
+133 ½ kaşık tuz
+134 2 kg dana kıyma veya başka kıyma
+135 11–12 çay kaşığı tavuk baharatlı tuz
+136 450 g kuru siyah çavdar ekmeği (ekşi mayalı)
+137 -
+138 120 ml beyaz şarap (Chablis)
+139 Parmesan veya Grana Padano
+140 Tuz veya 4 yemek kaşığı hazır çorba karışımı (damak tadına göre)
+141 250 ml demli çay (soğutulmuş)
+142 18,9 L pastörize edilmemiş inek sütü
+143 -
+144 Hollanda usulü tütsülenmiş sosis (küçük dilimlenmiş)
+145 50 g su kerevizi (minari)
+146 30 g yenebilir kasımpatı yaprağı
+147 Birkaç parça pastırma (bacon, doğranmış)
+148 500 g manyok unu veya hazır farofa karışımı
+149 1 tutam zencefilli kurabiye baharatı (isteğe bağlı)
+150 60 ml ılık-sıcak su (yaklaşık 45 °C)
+151 1 çay kaşığı deniz ürünü baharatı
+152 910 g iri parça yengeç eti (kabukları ayıklanmış)
+153 400 g gruyère peyniri (rendelenmiş)
+154 400 g emmental peyniri (rendelenmiş)
+155 50 ml kırmızı porto şarabı
+156 300 g un veya durum irmiği unu
+157 ½ çay kaşığı C vitamini tozu (isteğe bağlı)
+158 70 g karışık yeşil yapraklı sebze (ıspanak, kara lahana; yıkanmış, doğranmış)
+159 30 g kuru siyah borazan mantarı
+160 ¼ çay kaşığı pul biber
+161 125 g yarı tuzlu tereyağı (yumuşatılmış)
+162 -
+163 750 g çiğ tavuk but eti (kemiksiz, derisiz)
+164 Birkaç damla kewra (pandan çiçeği) esansı
+165 Nane yaprağı (isteğe bağlı)
+166 Yunan zeytinyağı
+167 1 çay kaşığı beyaz susam
+168 1–3 dilim kolay eriyen peynir (cheddar, gouda gibi)
+169 Kolay dağılmayan ekmek
+170 20 adet Tay acı biberi
+171 240 ml hazır çörek karışımı (Bisquick)
+172 Shichimi (yedi baharat karışımı)
+173 225 g yahnilik kuzu eti (2,5 cm'lik küplere kesilmiş)
+174 100 g karışık kuru üzüm
+175 90 g şuruplu nohut
+176 80 g şuruplu şeker palmiyesi meyvesi (kaong)
+177 2 kepçe mor yam (ube) dondurması
+178 1–2 kutu konsantre domates çorbası
+179 4 dilim sevdiğin kolay eriyen peynir (oda sıcaklığında, isteğe bağlı)
+180 250 ml deve sütü
+181 15 ince şerit misket limonu kabuğu (5 cm uzunlukta)
+182 1–3 sıkım bal
+183 Peynir, tuz ve karabiber (damak tadına göre)
+184 1 somun ekmek
+185 1 şişe İtalyan kırmızı şarabı
+186 1 silme yemek kaşığı tuz
+187 1 tutam Himalaya kara tuzu
+188 125 ml ballı hardallı salata sosu
+189 4 paket Jamaika körisi
+190 2 yemek kaşığı kuru limon kabuğu
+191 25 g Hint saparna kökü
+192 600–840 ml koyu dana et suyu
+193 340 g kaşkaval (kaşar) peyniri
+194 1 adet tarçın yaprağı (yerine 2 defne yaprağı olur)
+195 500 g basmati veya başka uzun taneli pirinç (pişirilip süzülmüş)
+196 Kereviz yaprağı (doğranmış)
+197 1¼ su bardağı tahıl gevreği (Nestum)
+198 300 g pişmiş kabuksuz maş fasulyesi
+199 900 g pişmiş yasemin pirinci (bir gece buzdolabında bekletilmiş)
+200 250 ml uzun taneli beyaz pirinç
+201 1 yemek kaşığı baharatlı sade yağ (isteğe bağlı)
+202 Az tuzlu dana et suyu
+203 960 ml orta koyulukta hindistan cevizi sütü
+204 95 g yumuşak pirinç
+205 ½ çay kaşığı yenebilir potas (kanwa; veya suda eritilmiş küçük bir parça)
+206 1¼–1¾ su bardağı Kamerun usulü tütsülenmiş balık
+207 ½ çay kaşığı köy soğanı baharatı (country onion)
+208 3–4 kaşık domates salçası
+209 120 ml şeker kamışı sirkesi
+210 95 g uzun taneli esmer pirinç (yıkanmış)
+211 225 g pişmiş ıstakoz kuyruğu eti
+212 900 g dana bonfile veya başka yumuşak biftek
+213 480 ml buharlaştırılmış süt (sulandırılmamış)
+214 1 kaşık tuzsuz tereyağı (yumuşatılmış)
+215 240 ml ılık su
+216 2–3 adet defne yaprağı
+217 360 ml sızma zeytinyağı veya soğuk sıkım ayçiçek yağı
+218 4 adet somon biftek veya fileto
+219 2 yemek kaşığı üzüm çekirdeği yağı
+220 1 yemek kaşığı Sichuan biberi (kavrulmuş, çekilmiş)
+221 -
+222 160 ml margarita karışımı
+223 500 g siyah mercimek unu
+224 250 g dana bonfile biftek (ince şeritlere kesilmiş)
+225 -
+226 -
+227 1 su bardağı mesquite odunu talaşı (30 dakika suda ıslatılmış)
+228 yaklaşık 30 g rendelenmiş kolay eriyen peynir
+229 Konserve siyah fasulye (yıkanmış, iyice süzülmüş)
+230 Nötr sıvı yağ (kızartmak için)
+231 -
+232 70 g mohinga çorbası tozu
+233 400 g tarçınlı şeker
+234 4 dilim tuzlu limon turşusu
+235 1 kg kemikli dana eti
+236 4 adet yeşil acı biber (yarılmış)
+237 100 g karışık çiğ kuruyemiş
+238 200 g işkembe veya sakatat (ince doğranmış)
+239 20 adet kuru kırmızı biber
+240 190 g tam buğday bisküvisi kırıntısı
+241 Tuzlu soya sosu veya tuz
+242 20 adet petai (stink bean) veya taze fasulye
+243 2 adet bulyon
+244 1 kaşık nattomoto tozu
+245 60 ml krema (kaynatılmış)
+246 1 yemek kaşığı beşamel sos
+247 60 ml tatlı turşu suyu
+248 Krema tozu (custard)
+249 2–3 çay kaşığı iru (mayalı keçiboynuzu tanesi)
+250 İnek sütü
+251 1 çay kaşığı Nijerya körisi
+252 Sarı toz biber
+253 Kamerun biberi (toz, damak tadına göre)
+254 Karidesli çeşni tozu
+255 380 g ofada pirinci (Nijerya yerel pirinci)
+256 -
+257 -
+258 Karışık taze balık
+259 125 g taze fasulye
+260 400 g paella pirinci (calasparra veya bomba)
+261 1,35 kg karışık yeşil yapraklı sebze (kara lahana, ıspanak, hardal yaprağı; doğranmış)
+262 1¾ su bardağı egusi (kavun çekirdeği)
+263 1 kg palmira palmiyesi meyvesi
+264 Az miktarda un (isteğe bağlı)
+265 240 ml kırmızı şarap (Cabernet Sauvignon)
+266 Bolca bir damla iyi kalite zeytinyağı
+267 2 kutu konserve barbunya (borlotti, 235 g)
+268 100 ml taze sıvı krema (isteğe bağlı)
+269 240 ml berrak tavuk suyu
+270 1 kutu etli makarna sosu (750 g)
+271 50 g kemangi yaprağı (limon fesleğeni, isteğe bağlı)
+272 Pho eriştesi (yassı pirinç eriştesi)
+273 Sriracha veya benzeri acı sos
+274 500 g kristal tuz (toz hâlinde)
+275 1 ölçü lahana turşulu veya peynirli iç
+276 Pierogi içi (lahana turşulu veya peynirli)
+277 1 küçük parça tereyağı
+278 125 g ekmeklik un
+279 500 ml durum buğdayı unu
+280 1 paket kruvasan hamuru (225 g)
+281 Biraz sarımsak tozu
+282 4 adet kılıç balığı fileto (900 g, kemiği ayıklanmış)
+283 Derin yağda kızartmaya yetecek kadar sıvı yağ
+284 6 adet kuru shiitake mantarı
+285 5 cm'lik parça ginseng kökü (soyulmuş, hafifçe ezilmiş)
+286 400 g kuru fasulye
+287 İstediğin iç harç
+288 500 g küçük mor patates (soyulmuş)
+289 500 g pürelik patates (soyulmuş, 2 cm dilimlenmiş)
+290 225 g kılıfsız sosis harcı
+291 1 kutu poutine sosu veya et sosu (290 g)
+292 1 kg tam yağlı lor peyniri (quark)
+293 1 yemek kaşığı esmer şeker
+294 -
+295 3 yemek kaşığı susam yağı
+296 50 g yeşil maş fasulyesi
+297 2 adet pandan yaprağı (veya pandan ezmesi)
+298 480 g pirinç unu (puttu tozu)
+299 60 ml pirinç şarabı
+300 35 g rendelenmiş kolay eriyen peynir (cheddar gibi)
+301 1 L ekşi süt veya ayran (buttermilk)
+302 13–15 adet büyük tatlı ají biberi (çekirdeği çıkarılmış)
+303 200 ml kuru azuki fasulyesi
+304 250 g salamura koyun peyniri
+305 2 yemek kaşığı kremalı Rus salata sosu
+306 2 yemek kaşığı annatto (onoto) tohumu
+307 380 g ön pişmiş (parboiled) pirinç
+308 180 g lapalık pirinç
+309 1 bardak gövdeli kırmızı şarap
+310 1,9 L su
+311 240 ml kırmızı şarap veya bira
+312 Yassıbaş balığı fileto
+313 Ardıç tohumu
+314 ½ çay kaşığı karides ezmesi (terasi)
+315 2 yemek kaşığı petis (tatlı karides ezmesi)
+316 1 kg çavdar tanesi (kırılmış)
+317 Amba (mango turşusu) sosu
+318 1 adet Afrika usulü tütsülenmiş balık (kemiği ayıklanmış, didiklenmiş)
+319 -
+320 Ketçap
+321 1 paket adaçaylı sosis harcı (450 g)
+322 100 g börülce (uzun taze fasulye)
+323 50 g melinjo yaprağı ve meyvesi
+324 10 adet büyük kuru shiitake mantarı
+325 4 yemek kaşığı Çin beyaz pirinç şarabı
+326 110–220 g cheddar veya Meksika peynir karışımı (rendelenmiş, isteğe bağlı)
+327 120 g shiro tozu (nohut veya mercimek unu)
+328 4 kaşık shiro tozu
+329 900 g etli beyaz balık (levrek gibi; kılçıksız, iri küp doğranmış)
+330 1 adet Scotch bonnet veya başka acı biber (kıyılmış)
+331 1 adet longganisa (Filipin sosisi)
+332 1 kutu tuzsuz domates salçası (170 g)
+333 1 tutam Meksika baharat karışımı
+334 1½ yemek kaşığı sıvı çeşni
+335 380 g pişmiş uzun taneli esmer pirinç
+336 -
+337 950 ml tam yağlı süt (kaynatılmış)
+338 1 kutu soyulmuş doğranmış domates (410 g, suyuyla)
+339 1 kutu konserve siyah fasulye (430 g, süzülmüş)
+340 Pişmiş dana kıyma veya biftek parçaları (isteğe bağlı, sofrada da eklenebilir)
+341 120 ml midye suyu (isteğe bağlı)
+342 180 g süzme lor (cottage cheese)
+343 450 g haşlamalık (mumsu) patates
+344 280 g un (elenmemiş)
+345 900 g yahnilik dana eti (oda sıcaklığında)
+346 170 g dana antrikot (life dik, ince dilimlenmiş)
+347 Pişmiş ince dilim biftek
+348 360 ml yapışkan pirinç (mochi gome)
+349 Suyunda ananas konservesi (küçük parçalara kesilmiş)
+350 1 tutam Vegeta çeşnisi (isteğe bağlı)
+351 50 g ön pişmiş beyaz pirinç
+352 ⅛ çay kaşığı amonyum bikarbonat
+353 3 yemek kaşığı sek şeri veya Çin pirinç şarabı
+354 ½ çay kaşığı acı biber veya sarımsaklı acı sos
+355 60 ml hafif zeytinyağı veya sıvı yağ
+356 2 adet yeşil Hint biberi (yarılmış)
+357 -
+358 2 adet orta boy patates
+359 1 kaşık sıvı krema (isteğe bağlı)
+360 -
+361 1 çay kaşığı mayalı siyah fasulye
+362 790 g haşlamalık patates (5–6 adet orta boy, eşit büyüklükte)
+363 -
+364 380 g ön pişmiş uzun taneli pirinç
+365 1 kg yumuşak beyaz peynir
+366 175 g yuvarlak taneli pirinç
+367 12 adet küçük kırmızı Tay biberi (doğranmış)
+368 1 yemek kaşığı gül suyu
+369 Birazcık limon suyu
+370 1,45 L yaseminli su
+371 120 ml yağsız İtalyan salata sosu
+372 2 g kuru limon otu (mine çiçeği) yaprağı (yaklaşık 3 çay kaşığı)
+373 100 g saman mantarı (ikiye kesilmiş)
+374 ½ bardak beyaz şarap (Chablis)
+375 1½ yemek kaşığı taze zencefil rendesi veya 2 çay kaşığı hazır zencefil ezmesi
+376 500 g un
+377 Dört baharat karışımı
+378 300 ml konsantre dana et suyu
+379 1 paket hazır beyaz kek karışımı
+380 35 g kavrulmuş siyah susam (hafifçe ezilmiş)
+381 Çırpılmış yoğun krema
+382 360 g soya fasulyesi
+383 450'şer g iki çeşit patates (sarı ve kırmızı kabuklu, 5 cm'lik küplere kesilmiş)
+384 1 kutu konserve barbunya veya kuru fasulye (430 g, yıkanmış, süzülmüş)
+385 500 g kısa taneli pirinç
+386 Turşu baharatı
+387 750 ml homojenize süt
+388 Ispanaklı mercimek suyu
+389 910 g dana incik kemiği (5 cm'lik parçalara kesilmiş)
+390 450 g dana ilikli kemik
+391 9 yemek kaşığı hazır domates sosu
+392 Kırmızı renk tozu (acısız, yalnızca renk için)
+393 1 süt kutusu fasulye (415 ml, yıkanmış)
+394 4 adet kuru darı sapı yaprağı (yıkanmış)
+395 450 g acılı domuz sosisi harcı (pişmiş, süzülmüş, ufalanmış)
+396 Yer fıstığı yağı veya shea yağı
+397 450 g ekmeklik un
+398 360 ml demlenmiş çay
+399 Demlenmiş siyah çay
+400 1 demet ugu (kabak) yaprağı
+401 -
+402 225 g akkavi peyniri (rendelenmiş)
+403 Taze ata rodo (habanero) biberi (küp doğranmış)
+404 Tatlı kırmızı şarap veya üzüm suyu
+405 1 çay kaşığı zencefilli yeşil biber ezmesi
+406 240 g ince tam buğday unu
+407 2 yemek kaşığı vegan margarin (eritilmiş)
+408 165 g masau (Afrika patlıcanı) dilimi (isteğe bağlı)
+409 450 g acılı İtalyan sosisi (ufalanmış)

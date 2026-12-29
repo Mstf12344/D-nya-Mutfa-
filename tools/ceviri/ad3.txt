@@ -1,0 +1,645 @@
+1300 Biber Çorbası
+1301 Pepperonili Makarna Salatası
+1302 Sıcak Baharatlı Meyve Punçu
+1303 Peri-Peri Tavuk
+1304 İran Usulü Elma Tatlısı
+1305 Arroz Tapado (Peru usulü kalıpta pilav)
+1306 Pesto I
+1307 Pesto II
+1308 Pezzetti di Cavallo (Domatesli at eti)
+1309 Philly Cheesesteak (Peynirli biftekli sandviç)
+1310 Filozof Yahnisi
+1311 Phở Bò (Vietnam usulü etli erişte çorbası)
+1312 Phở Gà (Vietnam usulü tavuklu erişte çorbası)
+1313 Phulourie (Sarı bezelye köftesi)
+1314 Piadina (İtalyan ince ekmeği)
+1315 Picadillo (Patatesli domatesli kıyma)
+1316 Pickert (Alman usulü patates krepi)
+1317 Aavakaaya (Yeşil mango turşusu)
+1318 Pico de Gallo (Taze domates salsası)
+1319 Pie Floater (Bezelye çorbasında etli turta)
+1320 Pierogi I
+1321 Pierogi II
+1322 Zencefilli Sirkeli Domuz Paçası
+1323 Methi Tadka Dal (Çemen otlu mercimek köri)
+1324 Pikelet (Avustralya usulü mini krep)
+1325 Pimento Peynir Ezmesi I
+1326 Pinakbet (Filipin usulü karışık sebze)
+1327 Ananaslı Köri
+1328 Peynirli Ananas Garnitürü
+1329 Pita Ekmeği
+1330 Pizza Rulo
+1331 Pizza Vanegas
+1332 Sade Lassi
+1333 Tahtada Izgara Somon
+1334 Po' Boy (Louisiana sandviçi)
+1335 Yaban Mersinli Haşlama Somon
+1336 Pohe (Baharatlı ezilmiş pirinç)
+1337 Poisson Braisé (Fildişi usulü ızgara balık)
+1338 Polenta (Sade)
+1339 Polonya Usulü Galetalı Karnabahar
+1340 Pączki (Polonya usulü dolgulu donut)
+1341 Polvorones (İspanyol un kurabiyesi)
+1342 Ponche de Crème
+1343 Pork Aachi
+1344 Babi Kecap (Endonezya usulü soyalı domuz)
+1345 Yeşil Biber Soslu Domuzlu Burrito
+1346 Avcı Usulü Domuz Pirzola
+1347 Domuzlu Gyoza
+1348 Domuzlu Kapalı Turta
+1349 Bah Kut Teh (Domuz kaburga çorbası)
+1350 Saumagen (Etli sebzeli işkembe dolması)
+1351 Portekiz Usulü Feijoada
+1352 Posho (Uganda usulü mısır lapası)
+1353 Fasulyeli Posho
+1354 Tava Mantısı (Pot stickers)
+1355 Pot-au-feu (Haşlama et ve sebze)
+1356 Potage Parmentier (Pırasalı patates çorbası)
+1357 Patatesli Lahana Çorbası
+1358 Aloo Gobi (Patatesli karnabahar köri)
+1359 Ajiaco (Patatesli tavuk yahnisi)
+1360 Patatesli Sarımsaklı Ravioli İçi
+1361 Papa Turmada (Patatesli sosisli güveç)
+1362 Rakott Krumpli (Katlı patates güveci)
+1363 Aloo Masala (Patates köri)
+1364 Patatesli Lángos (Macar pişisi)
+1365 Patatesli Rulo Köfte
+1366 Patates Mücveri
+1367 Patates Pudingi
+1368 Patates Salatası
+1369 Aloo Pie (Patatesli samosa)
+1370 Patates Çorbası
+1371 Patatesli Nohutlu Köri
+1372 Anna Usulü Patates
+1373 Yeşil Soslu Patates
+1374 Dövülmüş Yam
+1375 Poundo Patates
+1376 Poundo Yam
+1377 Poutine (Peynirli soslu patates kızartması)
+1378 Pralin
+1379 Prata (Katmer ekmek)
+1380 Karidesli Köri
+1381 Prekmurska Gibanica (Sloven usulü katlı tatlı)
+1382 Tuzda Limon
+1383 Proja (Sırp mısır ekmeği)
+1384 Tako (Hindistan cevizli puding)
+1385 Gül Sulu Antep Fıstıklı Muhallebi
+1386 Pudina Hilsa (Bengal usulü naneli balık)
+1387 Ümm Ali (Kuruyemişli milföy tatlısı)
+1388 Pufftaloons (Avustralya pişisi)
+1389 Puliyodarai (Demirhindili pilav)
+1390 Bakliyatlı Çatni
+1391 Pulut Durian (Durianlı yapışkan pirinç)
+1392 Balkabaklı Ekmek II
+1393 Balkabaklı Turta II
+1394 Balkabaklı Rulo Pasta
+1395 Balkabaklı Sufle Güveç
+1396 Balkabağı Çorbası
+1397 Pupuru (Nijerya usulü manyok lapası)
+1398 Pupusa (Dolgulu mısır ekmeği)
+1399 Puri (Hint pişisi)
+1400 Puttanesca Sos (Vegan)
+1401 Puttu (Hindistan cevizli buharda pirinç unu)
+1402 Kabuli Pilavı (Orta Asya usulü)
+1403 Bıldırcın Yumurtalı Biberli Jangjorim
+1404 Pudinglerin Kraliçesi (Queen of puddings)
+1405 Quesadilla
+1406 Pratik Fırında Kıymalı Makarna
+1407 Pratik Sima (Fin limonlu içeceği)
+1408 Konijn met Paterbier (Manastır biralı tavşan)
+1409 Racuszki (Polonya usulü krep)
+1410 Ragi Dosa (Darılı pirinçli krep)
+1411 Raita (Yoğurtlu garnitür)
+1412 Rajma (Sindhi usulü barbunya köri)
+1413 Rasam (Demirhindili domates çorbası)
+1414 Rasmalai (Sütlü peynir tatlısı)
+1415 Alexandertorte (Frambuazlı hamur dilimleri)
+1416 Rassolnik (Rus usulü arpalı böbrek çorbası)
+1417 Ratatouille I
+1418 Ratatouille II
+1419 Rava Dosa (Hint usulü irmikli krep)
+1420 Ravioli
+1421 Recaíto (Porto Riko usulü ot sosu)
+1422 Kırmızı Fasulye Ezmesi
+1423 Chushki Byurek (Peynirli yumurtalı biber dolması)
+1424 Kırmızı Biber Sosu
+1425 Kırmızı Şeytanlar
+1426 Fasulye Ezmesi (Refried beans)
+1427 Reindling (Avusturya usulü mayalı Paskalya keki)
+1428 Rendang (Hindistan cevizli dana yahni)
+1429 Reuben Sandviçi
+1430 Ravent Crumble I
+1431 Ravent Crumble II
+1432 Ravent Crumble III
+1433 Kremalı Ravent Tatlısı
+1434 Rice an' Peas (Karayip usulü fasulyeli pilav)
+1435 Pirinçli Lahanalı Minestrone
+1436 Mücedderre (Pirinç ve mercimek)
+1437 Risi e Bisi (Bezelyeli pilav)
+1438 Pirinçli Şalgamlı Minestrone
+1439 Sayyadieh (Balık suyunda pilav)
+1440 Pirinç Modak (Hindistan cevizli hamur) I
+1441 Pirinç Modak (Hindistan cevizli hamur) II
+1442 Pastel de Arroz (Pirinçli tamale)
+1443 Sulu Pirinç Lapası
+1444 Arroz con Frijoles Negros (Siyah fasulyeli pilav)
+1445 Vangibhat (Patlıcanlı hindistan cevizli pilav)
+1446 Ricottalı Lazanya
+1447 Risengrød (Danimarka usulü sütlaç)
+1448 Risotto (Temel tarif)
+1449 Mantarlı Risotto
+1450 Milano Usulü Risotto
+1451 Risotto II
+1452 Rissole (Kıymalı köfte)
+1453 Riz Gras (Batı Afrika usulü yağlı pilav)
+1454 Rozbif
+1455 Tuz Yatağında Fırın Tavuk
+1456 Kızılcık Dolgulu Domuz Rosto
+1457 İç Dolgulu Fırın Hindi
+1458 Salamura Fırın Hindi I
+1459 Kavrulmuş Esmer Pirinç Mochisi
+1460 Yeşil Biberli Peynir Soslu Tavuklu Nachos
+1461 Kyufteta (Fırında köfte)
+1462 Pernil Asado (Fırında domuz omuz)
+1463 Rocky Road Çikolata I
+1464 Rolex (Uganda usulü omletli dürüm)
+1465 Rolitos (Cebelitarık usulü et rulosu)
+1466 Mititei (Romen usulü ızgara köfte)
+1467 Romen Usulü Patlıcan Ezmesi I
+1468 Romen Usulü Patlıcan Ezmesi II
+1469 Ropa Vieja (Karayip usulü didiklenmiş dana)
+1470 Kuşburnu Çorbası
+1471 Biberiyeli Sarımsaklı Balık
+1472 Biberiyeli Izgara Somon Biftek
+1473 Rosogulla (Şerbetli peynir topları)
+1474 Rosół (Polonya usulü et suyu çorbası)
+1475 Rösti (İsviçre usulü patates)
+1476 Rosto
+1477 Roti Jala (Malezya usulü dantel krep)
+1478 Roz bel Laban (Mısır sütlacı)
+1479 Rugelach (Dolgulu kurabiye)
+1480 Rujak Cingur (Endonezya usulü dana burnu salatası)
+1481 Rus Salatası
+1482 Rus Usulü Gofret Pasta
+1483 Ruanda Usulü Keçi Şiş
+1484 Çavdar Ekmeği
+1485 Çavdar Ekmekli Katlı Pasta
+1486 Sabaayad
+1487 Sabich (Patlıcanlı pita sandviçi)
+1488 Sacher Pastası
+1489 Sacher Pastası (Duramecho)
+1490 Sadza (Zimbabve usulü mısır lapası)
+1491 Safranlı Pilav
+1492 Sai Bhaji (Sindhi usulü sebze köri)
+1493 Sac Ekmeği I
+1494 Saka-Saka (Manyok yaprağı yahnisi)
+1495 Salată de Boeuf (Romen usulü etli salata)
+1496 Salata Hara (Libya usulü acılı salata)
+1497 Salmorejo (İspanyol usulü soğuk domates çorbası)
+1498 Salsa (Mayalanmış)
+1499 Salsa
+1500 Taze Salsa
+1501 Bacalhau à Gomes de Sá (Patatesli tuzlu morina)
+1502 Bacalhau à Zé do Pipo (Püreli tuzlu morina)
+1503 Hardal Turşulu Etli Erişte Çorbası
+1504 Tuzlu Lassi (Namkin)
+1505 Salzburger Nockerl (Avusturya usulü tatlı sufle)
+1506 Sambal Tempoyak (Mayalı durianlı acı ezme)
+1507 Sambar I (Sebzeli mercimek)
+1508 Sambar II (Kerala/Tamil usulü)
+1509 Sambar III
+1510 Samosa
+1511 San Francisco Usulü Deniz Tarağı Ceviche
+1512 Sancocho (Dominik usulü etli sebzeli çorba)
+1513 Katlı Sandviç Pasta
+1514 Sangah (Mısırlı manyok yaprağı)
+1515 Sangria
+1516 Sarmale (Romen usulü lahana sarması)
+1517 Sauce Feuilles (Yeşillik yahnisi)
+1518 Sauce Gombo (Bamya yahnisi)
+1519 Mornay Sos (Peynirli beşamel)
+1520 Lahana Turşusu I (Sauerkraut)
+1521 Lahana Turşulu Pierogi İçi
+1522 Sosisli Tortellini Çorbası
+1523 Mangalda Sosis Ekmek
+1524 Sosisli Yumurtalı Kahvaltı Güveci
+1525 Sosis Etli Turta
+1526 Sayadeya (Mısır usulü balıklı pilav)
+1527 Sayur Asem (Endonezya usulü ekşili sebze çorbası)
+1528 Scheiterhaufen (Avusturya usulü ekmek pudingi)
+1529 Dibi Tutmuş Pilav (Nurungji)
+1530 İskoç Usulü Yulaf Lapası
+1531 Karalanmış Yumurta
+1532 Deniz Ürünlü Gumbo
+1533 Zhug Soslu Deniz Ürünlü Şiş
+1534 Deniz Ürünlü Risotto
+1535 Pinot Noir Soslu Ördek Göğsü
+1536 Seblak (Baharatlı kraker yemeği)
+1537 Sega Wat (Etiyopya usulü acılı dana)
+1538 Semo (Nijerya usulü irmik lapası)
+1539 İrmikli Minestrone
+1540 Lepinja (Sırp yassı ekmeği)
+1541 Susamlı Zencefilli Marine Sosu
+1542 Sese Plaintains (Kamerun usulü plantain yahnisi)
+1543 Sev Puri (Patatesli çıtır Hint atıştırmalığı)
+1544 Yedi Dakika Kreması
+1545 Seviyan Ji Khirni (Sindhi usulü sütlü şehriye)
+1546 Shahan ful (Baklalı ezme)
+1547 Shakshuka bil Lahm (Libya usulü etli şakşuka)
+1548 Şakşuka I
+1549 Şakşuka II
+1550 Sharba Libya (Libya çorbası)
+1551 Sharbat bil Loz (Badem şerbeti)
+1552 Köpek Balığı Yüzgeci Çorbası
+1553 Sharmoula bil Lahm (Libya usulü marine et)
+1554 Sheer Khurma (Hurmalı sütlü şehriye)
+1555 Çoban Turtası II (Kıymalı patates)
+1556 Shirmal (Safranlı İran ekmeği)
+1557 Shiro (Etiyopya usulü nohut unu yahnisi)
+1558 Shiro Wat (Etiyopya usulü bezelye yahnisi)
+1559 Şopska Salatası
+1560 Shorba bil Lahm (Libya usulü etli çorba)
+1561 Shrewsbury Kurabiyesi
+1562 Karidesli Peynirli Mısır Lapası
+1563 Karidesli Levrek Ceviche
+1564 Karides Köri
+1565 Accra (Karides mücveri)
+1566 Limonlu Çam Fıstıklı Karidesli Makarna
+1567 Silog (Filipin kahvaltısı)
+1568 Szilvás Gombóc (Macar usulü erikli lokma)
+1569 Pratik İtalyan Sosisli Spagetti
+1570 Pratik Nachos
+1571 Lokanta Usulü Pratik Miso Çorbası
+1572 Pratik Spagetti
+1573 Pratik Tarhunlu Kiş
+1574 Sinasir (Nijerya usulü pirinç krepi)
+1575 Sincronizada (Jambonlu peynirli tortilla)
+1576 Sindhi Usulü Nohut Unlu Tatlı
+1577 Sindhi Usulü Patates Kızartması
+1578 Sindhi Usulü Pilav
+1579 Sindhi Usulü Raita
+1580 Sindhi Usulü Baharatlı Balık
+1581 Sindhi Usulü Baharatlı Maş
+1582 Sindhi Usulü Sebzeli Köfte
+1583 Sinigang (Filipin usulü ekşili çorba)
+1584 Sirene po Shopski (Bulgar usulü fırında peynir)
+1585 Sirniki (Rus usulü peynirli krep)
+1586 Altı Katlı Güveç
+1587 Sizzling Sisig (Filipin usulü domuz sote)
+1588 Tavada Mısır Ekmeği
+1589 Sloppy Joe (Kıymalı sandviç)
+1590 Krema Soslu Ağır Ateşte Tavuk
+1591 Tütsülenmiş Somonlu Kahvaltı Burritosu
+1592 Tütsülenmiş Somon Çorbası
+1593 Tütsülenmiş Somonlu Dip Sos
+1594 Tütsülenmiş Somonlu Ravioli İçi
+1595 Tütsü Aromalı Burger
+1596 Acılı Karides Creole
+1597 Smore (Avrasya usulü dana yahni)
+1598 Ağır Ateşte Bamya
+1599 Sarımsaklı Tereyağlı Salyangoz (Escargots)
+1600 Snezhanka (Bulgar usulü cacık salatası)
+1601 Socca (Nohut unu ekmeği)
+1602 Sockerdricka (İsveç usulü zencefilli içecek)
+1603 Yumuşak Şekerli Kurabiye
+1604 Soji (Hint usulü irmik tatlısı)
+1605 Sombi (Hindistan cevizli sütlaç)
+1606 Sopaipillas (Latin Amerika pişisi)
+1607 Sosso-Ngondi (Manyok lapası)
+1608 Soto Ayam (Endonezya usulü tavuklu erişte çorbası)
+1609 Canavese Usulü Çorba
+1610 Soup du Pêcheur (Balıkçı çorbası)
+1611 Pirinç Toplu Çorba (Supplì)
+1612 Güney Afrika Usulü Körili Pilav
+1613 Mudde (Güney Hint usulü darı lapası)
+1614 Güney Teksas Usulü Barbunya
+1615 Güney Usulü Midye Çorbası
+1616 Güney Usulü Mısır Ekmeği
+1617 Güney Usulü Kızarmış Tavuklu Mini Burger
+1618 Güney Usulü Yeşillik
+1619 Güneybatı Usulü Makarna
+1620 Güneybatı Usulü Siyah Fasulyeli Pilav
+1621 Güneybatı Usulü Dip Sos
+1622 Güneybatı Usulü Çırpılmış Yumurta
+1623 Soyalı Zencefilli Barbekü Sosu
+1624 Soyalı Hardallı Kuzu Pirzola
+1625 Soya Soslu Tavuk
+1626 Spaetzle (Alman usulü yumurtalı erişte)
+1627 Spaghetti alla Carbonara (Klasik)
+1628 Spaghetti alla Puttanesca
+1629 Fırında Spagetti
+1630 Spagetti Sosu
+1631 Bolonez Soslu Spagetti
+1632 Midyeli Spagetti (Vongole)
+1633 Naporitan (Japon usulü ketçaplı spagetti)
+1634 Spanakopita (Yunan usulü ıspanaklı börek)
+1635 İspanyol Usulü Krem Karamel
+1636 İspanyol Omleti
+1637 İspanyol Usulü Patatesli Omlet
+1638 İspanyol Pilavı
+1639 Baharatlı Balkabağı Çorbası
+1640 Acılı Tavuk Güveci
+1641 Acı Biberli Tavuk
+1642 Acılı Mısır Ekmeği
+1643 Acılı Meksika Omleti
+1644 Acılı Misolu Udon
+1645 Pandispanya I
+1646 Spoonbread (Kaşıkla yenen mısır ekmeği)
+1647 Springerle (Anasonlu Alman kurabiyesi)
+1648 Spritzgebäck (Alman usulü sıkma kurabiye)
+1649 Stargazy Pie (Sardalyalı turta)
+1650 Biralı Etli Turta (Steak and ale)
+1651 Biberli Biftek Sote
+1652 Biftekli Enchilada
+1653 Biftekli Taco
+1654 Barbekü Domuzlu Buharda Ekmek
+1655 Hardal Yapraklı Buharda Domuz
+1656 Buharda Tatlı Pirinç
+1657 Ton Balıklı Bao Ekmeği
+1658 Hurmalı Karamelli Kek (Sticky date pudding)
+1659 Isırgan Otu Pestosu
+1660 Erişteli Deniz Ürünü Sote
+1661 Stoofvlees (Flaman usulü dana yahni)
+1662 Stovies (İskoç usulü etli patates)
+1663 Stracciatella I
+1664 Stracciatella II
+1665 Çilekli Yoğurtlu Eton Mess
+1666 Çilekli Lokma
+1667 Yoğun Şekerli Tatlı Patates
+1668 Stroopwafel (Karamelli gofret)
+1669 Strudel
+1670 Struffoli (Napoli usulü ballı lokma)
+1671 Dolgulu Burger
+1672 Casquinha de Siri (Yengeç dolması)
+1673 Lahanalı Lokmalı Dolgulu Ördek Göğsü
+1674 Yaprak Sarma (Wikibooks tarifi)
+1675 Biber Dolması
+1676 Succotash (Mısırlı fasulye)
+1677 Sudan Usulü Ful Medames
+1678 Sukiyaki
+1679 Sukuma Wiki (Doğu Afrika usulü kara lahana)
+1680 Yaz Pudingi
+1681 Yaz Rulosu
+1682 Yumuşacık Mısır Ekmeği
+1683 Superkanja (Gambiya usulü bamya yahnisi)
+1684 Supu Ya Ndizi (Muz çorbası)
+1685 Suqaar (Somali usulü baharatlı et sote)
+1686 Bojo (Surinam usulü manyoklu hindistan cevizli kek)
+1687 Pastei (Surinam usulü tavuklu turta)
+1688 Suşi Pirinci
+1689 Svelekake (Norveç usulü yoğurtlu krep)
+1690 Kålsoppa (İsveç usulü lahana çorbası)
+1691 İsveç Köftesi I
+1692 İsveç Köftesi II
+1693 Çin Usulü Tatlı Ekşi Domuz
+1694 Tatlı Ekşi Izgara Ton Balığı
+1695 Tatlı Ekşi Domuz Rosto
+1696 Asya Usulü Tatlı Acı Tavuk
+1697 Tatlı Mısır Ekmeği
+1698 Tavada İtalyan Sosisi
+1699 Tatlı Lassi
+1700 Mangolu Tatlı Lassi
+1701 Akçaağaç Şuruplu Barbekü Tavuk
+1702 Vanilyalı Dondurmalı Tatlı Mole
+1703 Tatlı Domuz Garnitürü
+1704 Tatlı Patates Çorbası
+1705 Tatlı Pirinç I
+1706 İsviçre Pudingi
+1707 Switchel (Zencefilli su)
+1708 Sylhet Usulü Dana Köri
+1709 Sylhet Usulü Biryani
+1710 Sylhet Usulü Döner Kebap
+1711 Sylhet Usulü Kızarmış Pilav
+1712 Sylhet Usulü Handesh
+1713 Sylhet Usulü Soğanlı Pirinç Mücveri
+1714 Sylhet Usulü Sütlaç
+1715 Sylhet Usulü Ekşi Köri
+1716 Szeged Usulü Gulaş
+1717 Tabule I
+1718 Tabule II
+1719 Tabule III
+1720 Tafelspitz (Viyana usulü haşlama dana)
+1721 Tabun Ekmeği
+1722 Taco Güveci
+1723 Taco Kıyması
+1724 Taco Sosu
+1725 Taco
+1726 Tadka Dhal (Baharatlı mercimek köri) I
+1727 Tadka Dhal (Baharatlı mercimek köri) II
+1728 Tajin
+1729 Fırında Tagliatelle
+1730 Tahdiq (Çıtır İran pilavı)
+1731 Tahu Gejrot (Soslu tofu)
+1732 Tajine bil Samak (Libya usulü balık tajin)
+1733 Tamate Ka Kut (Haydarabad usulü domates köri)
+1734 Milagai Podi (Tamil baharat karışımı)
+1735 Tamina (Cezayir usulü ballı irmik tatlısı)
+1736 Tandoori Masala Baharatı
+1737 Tandoori Tofu
+1738 Mandalina Jölesi
+1739 Tanzanya Usulü Tatlı Kızarmış Spagetti
+1740 Tapai Ketan (Mayalı yapışkan pirinç)
+1741 Tapalapa (Gambiya ekmeği)
+1742 Tarhana Çorbası
+1743 Gölevezli Balık
+1744 Tarta de Santiago (Bademli İspanyol keki)
+1745 Tartiflette (Peynirli patates güveci)
+1746 Tater Tot Güveci
+1747 Tattie Scones (İskoç usulü patates ekmeği)
+1748 Tchakpolo (Togo usulü etli sebzeli yahni)
+1749 Tchari (Jollof pilavı)
+1750 Çaylı Yumurta
+1751 Tegabino Shiro (Etiyopya usulü nohut unu ezmesi)
+1752 Telur Dadar (Endonezya omleti)
+1753 Tembleque (Porto Riko usulü hindistan cevizli puding)
+1754 Tempe Mendoan I (Tempeh kızartması)
+1755 Tempura
+1756 Tequeños (Venezuela usulü peynir çubuğu)
+1757 Tekila ve Limonlu Acı Kanat
+1758 Teriyaki Izgara Somon Biftek
+1759 Teriyaki Somon
+1760 Teriyaki Sosu
+1761 Teurgoule (Normandiya usulü tarçınlı sütlaç)
+1762 Tex-Mex Mini Burger
+1763 Teksas Usulü Brisket Sandviç
+1764 Teksas Usulü Kolay Chili
+1765 Teksas Usulü Barbekü Kaburga
+1766 Teksas Usulü Pane Biftek
+1767 Tay Usulü Yeşil Köri Ezmesi
+1768 Tay Usulü Yeşil Köri Tavuk
+1769 Tay Usulü Izgara Tavuk I
+1770 Tay Limonatası
+1771 Tay Usulü Fıstıklı Kızarmış Pilav
+1772 Tay Usulü Kırmızı Köri Ezmesi
+1773 Bua Loi (Hindistan cevizi sütünde pirinç topları)
+1774 Tay Usulü Karides
+1775 Thalassery Biryani
+1776 Thiebou Yapp (Senegal usulü etli pilav)
+1777 Thobwa la Mtedza (Malavi usulü susamlı içecek)
+1778 Thong Yib (Tay usulü şekerli yumurta sarısı)
+1779 Bin Ada Sosu (Thousand Island)
+1780 Üç Fasulyeli Renkli Salata
+1781 Üç Zencefilli Çorba
+1782 Üç Kız Kardeş Çorbası
+1783 Üç Kız Kardeş Yahnisi
+1784 Tibet Usulü Etli Momo (Mantı)
+1785 Tibs (Etiyopya usulü et ve sebze sote)
+1786 Timatim Fitfit (Etiyopya usulü domates salatası)
+1787 Pescado a la Tipitapa (Salsalı balık)
+1788 Tiramisu (Klasik)
+1789 Tiramisu Mus
+1790 Biberli Tiran Fërgesë
+1791 Dana Etli Tiran Fërgesë
+1792 Tisane ma Louisa (Cezayir usulü melisa çayı)
+1793 Toad in the Hole (Hamurda sosis)
+1794 Kavrulmuş Hindistan Cevizi Talaşı
+1795 Tod Mun (Tay usulü balık köftesi)
+1796 Tofulu Tamale Turtası
+1797 Khanom Tokyo (Tay usulü dolgulu krep)
+1798 Tom Kha Kai (Hindistan cevizi sütlü tavuk çorbası)
+1799 Tom Yum Gai (Acılı ekşili tavuk çorbası)
+1800 Sarımsaklı Ekmekli Domates Fesleğen Çorbası
+1801 Domatesli Bredie (Güney Afrika yahnisi)
+1802 Domates Ketçabı
+1803 Pan Tomaca (Domatesli jambonlu ekmek)
+1804 Domatesli Pizza
+1805 Acılı Domates Sosu (Piquante)
+1806 Tonkatsu (Japon usulü pane domuz)
+1807 Tonkotsu Ramen
+1808 Torta de Acelga (Pazılı turta)
+1809 Tortilla de Patatas (Patatesli omlet)
+1810 Tortilla Española
+1811 Tortilla Española de Patatas
+1812 Tortilla Çorbası
+1813 Tostón (Plantain kızartması)
+1814 Toum (Lübnan usulü sarımsak sosu)
+1815 Tourte à la Lorraine (Etli turta)
+1816 Geleneksel Dana Stroganof
+1817 Geleneksel Sima (Fin limonlu içeceği)
+1818 Geleneksel Pilau Pilavı
+1819 Geleneksel Ton Balıklı Güveç
+1820 Trileçe I
+1821 Trileçe II
+1822 Üç Renkli Sonbahar Pirinç Topları
+1823 Trifle (Katlı meyveli tatlı)
+1824 Caen Usulü İşkembe Yahnisi
+1825 Tub Tim Krob (Hindistan cevizi sütünde su kestanesi)
+1826 Tubani (Nijerya usulü mısırlı soyalı köfte)
+1827 Ton Balıklı Pirinç Güveci
+1828 Hindili Çörek
+1829 Pavo Relleno de Mofongo (Plantain dolgulu hindi)
+1830 Lokum
+1831 Dolma İçi Pilav
+1832 Turon (Filipin usulü muzlu rulo)
+1833 Toskana Usulü Fasulye Çorbası
+1834 Toskana Usulü Mantarlı Risotto
+1835 Toskana Usulü Fırın Patates
+1836 Toskana Çorbası (Etsiz)
+1837 Tuwo Alabo (Nijerya usulü manyok lapası)
+1838 Tuwo Alkama (Buğday lapası)
+1839 Tuwo Masara (Nijerya usulü mısır fufu)
+1840 Tuwo Shinkafa (Nijerya usulü pirinç lapası)
+1841 Tuwon Dawa (Nijerya usulü sorgum lapası)
+1842 Tvorog (Rus lor peyniri)
+1843 İki Kez Fırınlanmış Patates I
+1844 İki Kez Fırınlanmış Patates II
+1845 Tyropita (Yunan usulü peynirli börek)
+1846 Cacık (Tzatziki)
+1847 Ugali (Mısır lapası)
+1848 Ugali (Ruanda usulü mısır lapası)
+1849 Ugba Yahnisi
+1850 Ukazi Çorbası
+1851 Ukpo Oka (Nijerya usulü mısır pudingi)
+1852 Ukrayna Borşu
+1853 Kapusniak (Ukrayna usulü lahana çorbası)
+1854 Nachynka (Ukrayna usulü mısır unlu iç)
+1855 Ume-shu (Japon erik içeceği)
+1856 Upeseru (Yeşillikli Hint mercimeği)
+1857 Upma (Hint usulü irmik pilavı)
+1858 Uppittu (Hint usulü irmik pilavı)
+1859 Valensiya Esintili Paella
+1860 Vanilyalı Kifli
+1861 Vanillekipferl (Bademli ay kurabiye)
+1862 Dana Kemik Suyu
+1863 Lima Fasulyeli Dana Eti
+1864 Vedhmi (Tatlı dolgulu yassı ekmek)
+1865 Vegemite'lı Sandviç
+1866 Sebze Salatası
+1867 Sebzeli Çin Böreği
+1868 Vejetaryen Rassolnik
+1869 Vejetaryen Yumuşak Taco
+1870 Sebzeli Pizza
+1871 Karışık Sebze Salatası
+1872 İtalyan Usulü Geyik Eti
+1873 Victoria Sandviç Keki
+1874 Nước Màu (Vietnam karamel sosu)
+1875 Nước mắm pha (Vietnam balık sosu)
+1876 Bún bò Huế (Vietnam usulü etli erişte çorbası)
+1877 Vitello Tonnato (Ton balığı soslu dana)
+1878 Vitumbua (Hindistan cevizli pirinç lokması)
+1879 Vorschmack (Fin usulü kıyma)
+1880 Waakye (Gana usulü fasulyeli pilav)
+1881 Waakyne (Gana usulü fasulyeli pilav)
+1882 Sosisli Kahvaltı Güveci
+1883 Waldorf Salatası
+1884 Wali Wa Nazi (Hindistan cevizli pilav)
+1885 Wasawasa (Yam kuskusu)
+1886 Watalappam (Sri Lanka usulü hindistan cevizli krem)
+1887 Karpuzlu Smoothie
+1888 Waterzooi (Belçika usulü kremalı yahni)
+1889 Galler Keki
+1890 Bara Brith (Galler meyveli ekmeği) I
+1891 Bara Brith (Galler meyveli ekmeği) II
+1892 Bara Brith (Galler meyveli ekmeği) III
+1893 Welsh Rarebit (Peynir soslu kızarmış ekmek)
+1894 Buğday Modak (Hindistan cevizli hamur)
+1895 Kabak Yapraklı Beyaz Fasulye Çorbası
+1896 Cebiche de Pescado (Beyaz balık ceviche)
+1897 Tam Buğdaylı Karbonatlı İrlanda Ekmeği
+1898 Wiejska (Polonya usulü domuz ve dana sosisi)
+1899 Yabani Ispanaklı Limonlu Salata
+1900 Şaraplı Domuz Rosto
+1901 Wisconsin Usulü Akkawi Peynirli Üçgenler
+1902 Wonjo Bissap (Gambiya usulü hibiskus içeceği)
+1903 Wonton Yufkası
+1904 Xarém (Mısır unu lapası)
+1905 Xató (Katalan usulü hindibalı balıklı salata)
+1906 Yam ve Yumurta Sosu
+1907 Yam ve Acılı Yumurta Sosu
+1908 Tatlı Patates Güveci
+1909 Yassa Poulet (Senegal usulü tavuk)
+1910 Yataklete Kilkil (Etiyopya usulü sebze yahnisi)
+1911 Mayalı Mısır Ekmeği
+1912 Mayalı Kifli
+1913 Mayalı Vanilyalı Pandispanya
+1914 Sarı Köri Ezmesi
+1915 Yemen Usulü Haroset I
+1916 Yemen Usulü Haroset II
+1917 Yemiser Selatta (Etiyopya usulü mercimek salatası)
+1918 Yerushalmi Kugel (Tatlı erişte güveci)
+1919 Yetakelt Alicha (Etiyopya usulü hafif sebze yahnisi)
+1920 Yetakelt Wot (Etiyopya usulü baharatlı sebze yahnisi)
+1921 Yetsom Beyaynetu (Etiyopya usulü vegan tabak)
+1922 Yetsom Shiro (Etiyopya usulü vegan nohut yahnisi)
+1923 Kadhi (Yoğurtlu köri çorbası)
+1924 Yorkshire Pudingi
+1925 Yorkshire Pudingi (Vegan)
+1926 Yubeshi (Japon usulü cevizli mochi)
+1927 Yuvarlak (Yunan usulü köfte)
+1928 Zacusca (Romen usulü sebze ezmesi)
+1929 Zambiya Usulü Fasulyeli Pilav
+1930 Zambiya Usulü Dana Yahni
+1931 Zambiya Usulü Balık Yahnisi
+1932 Zambiya Usulü Domates Soğan Salatası
+1933 Zambiya Usulü Sebze Sote
+1934 Zelenchukova Supa (Bulgar usulü sebze çorbası)
+1935 Zereşk Polo (Kadıntuzluğu üzümlü İran pilavı) I
+1936 Zereşk Polo (Kadıntuzluğu üzümlü İran pilavı) II
+1937 Zhug I (Yemen acı sosu)
+1938 Zilzil Tibs (Etiyopya usulü acılı dana şeritleri)
+1939 Zimbabve Usulü Tavuklu Sebze Çorbası
+1940 Zitumbuwa (Malavi usulü muzlu krep)
+1941 Fırında Kabaklı Makarna
+1942 Zupa Ogórkowa (Polonya usulü salatalık turşusu çorbası)
+1943 Zuppa Toscana (Toskana çorbası)
+1944 Zwiebelrostbraten (Şaraplı soğan soslu biftek)

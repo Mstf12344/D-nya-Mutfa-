@@ -28,8 +28,9 @@ DUMP = r"""
     try { img = thumbUrl(r); } catch (e) {}
     if (img && img.startsWith("data:")) img = null;
     const wb = r.src === "wb" ? {url: r.wb && r.wb.url, img: r.wb && r.wb.img, drawn: r.wb && r.wb.drawn} : null;
-    out.push({key: r.key, src: r.src || "", title: r.title, desc: r.desc || "", ing: r.ing || [], steps: r.steps || [],
-      tip: r.tip || "", story: r.story || "", time: r.time || "", mins: r.mins || 0, serves: r.serves || "", level: r.level || "",
+    const X = r.src === "wb" ? r.en : r; // Wikibooks sayfaları İngilizce kalır, adresleri değişmez
+    out.push({key: r.key, src: r.src || "", title: X.title, desc: r.desc || "", ing: X.ing || [], steps: X.steps || [],
+      tip: X.tip || "", story: r.story || "", time: r.time || "", mins: r.mins || 0, serves: r.serves || "", level: r.level || "",
       en: r.en || null, country: {id: r.country.id, tr: r.country.name, en: (EN_COUNTRY[r.country.id] || {}).name || r.country.name},
       img, photo: r.photo || null, wb, kcal: r.kcal || 0, ku: r.kcalUnit || "", kuEn: r.kcalUnitEn || "",
       course: cour(r), diet: (r.diet && r.diet.d) || []});

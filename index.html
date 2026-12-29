@@ -3096,7 +3096,10 @@ function mdbToRecipe(o){
   const c=mdbCountry(o.a),key="wb-"+o.i;
   const ing=o.L.filter(x=>!x.startsWith("§ "));
   /* yapılış, not ve tanıtım ayrı dosyada (veri/adim): tarif açılınca iner */
-  const D=()=>o.z?WB_ADIM.v[o.i]||{}:o,stepsOf=()=>(D().s||[]).filter(x=>!x.startsWith("§ ")).map(x=>x.replace(/^\s*\d+\s*[.)]\s*(?=\D)/,""));
+  const D=()=>o.z?WB_ADIM.v[o.i]||{}:o,duzA=a=>(a||[]).filter(x=>!x.startsWith("§ ")).map(x=>x.replace(/^\s*\d+\s*[.)]\s*(?=\D)/,"")),stepsOf=()=>duzA(D().s);
+  /* Türkçesi: ad (t) ve malzeme (T) dizinde, yapılış (S), ipucu (N), tanıtım (A) adım dosyasında; çevrilmemiş yapılış İngilizce kalır (trAdim=false) */
+  const ingTr=o.T?o.T.filter(x=>!x.startsWith("§ ")):ing,stepsTr=()=>{const S=D().S;return S&&S.length?duzA(S):stepsOf()};
+  const bolum=L=>{const b={};let n=0;(L||[]).forEach(x=>{if(x.startsWith("§ "))b[n]=x.slice(2);else n++});return b};
   const steps={join:x=>stepsOf().join(x)};
   const ad={g:[...ing,...(o.k||[])].map(x=>[x]),get s(){return stepsOf().join("\n")},c:o.c||""};
   const E=mdbQuick(o,ad,o.z?[]:stepsOf());
@@ -3108,14 +3111,14 @@ function mdbToRecipe(o){
    Object.defineProperty(NEEDS,key,{configurable:true,enumerable:true,get(){const v=mdbNeeds({g:src.map(x=>[x])});Object.defineProperty(NEEDS,key,{value:v,writable:true,configurable:true,enumerable:true});return v},set(v){Object.defineProperty(NEEDS,key,{value:v,writable:true,configurable:true,enumerable:true})}})}
   const course=WB_COURSE[o.c]||["Tarif","Recipe"];
   const url="https://en.wikibooks.org/wiki/Cookbook:"+encodeURIComponent(o.n.replace(/ /g,"_"));
-  const credit=`Bu tarif Wikibooks Cookbook’tan alınmıştır ve CC BY-SA 4.0 lisansıyla paylaşılır; malzemeler ve yapılış özgün hâliyle İngilizcedir.`;
+  const credit=`Bu tarif Wikibooks Cookbook’tan alındı, Türkçeye çevrildi ve ölçüleri metrik sisteme uyarlandı; CC BY-SA 4.0 lisansıyla paylaşılır.${o.S||!o.z?"":" Yapılış bölümü henüz çevrilmedi, özgün hâliyle İngilizcedir."}`;
   const creditEn=`This recipe comes from the Wikibooks Cookbook and is shared under CC BY-SA 4.0.`;
-  return {title:o.n,emoji:"🍽️",mins,time:wm?wbFmt(wm,false):E.time,serves:o.sv?o.sv+" kişilik":"—",level,diet:E.diet,
-    desc:o.own?`${c.name} · ${course[0]}`:`${c.name} · ${course[0]} · Wikibooks`,yt:o.n+" recipe",ing,get steps(){return stepsOf()},
-    get tip(){const d=D();return (d.nt&&d.nt[0])||(o.own?"":"Wikibooks tarifi; içerik İngilizcedir.")},get story(){const d=D();return (o.own?"Bu tarif Dünya Mutfağı’na özgüdür.":credit)+(d.in?(o.own?" ":" Wikibooks’taki açıklama: “")+d.in+(o.own?"":"”"):"")},
+  return {title:o.t||o.n,emoji:"🍽️",mins,time:wm?wbFmt(wm,false):E.time,serves:o.vt||(o.sv?o.sv+" kişilik":"—"),level,diet:E.diet,
+    desc:o.own?`${c.name} · ${course[0]}`:`${c.name} · ${course[0]} · Wikibooks`,yt:o.n+" recipe",ing:ingTr,bolum:bolum(o.T||o.L),trAdim:!!(o.S||!o.z),get steps(){return stepsTr()},
+    get tip(){return D().N||""},get story(){const d=D();return (d.A?d.A+" ":"")+(o.own?"Bu tarif Dünya Mutfağı’na özgüdür.":credit)},
     own:!!o.own,legend:false,img:o.p||wbArt({title:o.n,wbCourse:o.c,country:c}),src:"wb",wbId:o.i,wbCourse:o.c||"",ytUrl:"",key,country:c,order:RECIPES.length,
     wb:{url,drawn:!o.p,img:o.p?{a:o.pa||"",l:o.pl||"",u:o.pu||"",r:!!o.pr}:null},
-    en:{time:wm?wbFmt(wm,true):E.timeEn,serves:o.sv?"Serves "+o.sv:"—",desc:`${o.a==="Unknown"?"World":o.a} · ${course[1]}${o.own?"":" · Wikibooks"}`,
+    en:{time:wm?wbFmt(wm,true):E.timeEn,serves:o.ve||(o.sv?"Serves "+o.sv:"—"),title:o.n,ing,bolum:bolum(o.L),get steps(){return stepsOf()},desc:`${o.a==="Unknown"?"World":o.a} · ${course[1]}${o.own?"":" · Wikibooks"}`,
       get story(){const d=D();return (o.own?"This recipe is original to Dünya Mutfağı.":creditEn)+(d.in?" "+d.in:"")},get tip(){const d=D();return (d.nt&&d.nt[0])||"Recipe from the Wikibooks Cookbook."}}};
 }
 function mdbMerge(list){
@@ -3149,9 +3152,9 @@ function wbCredit(r){
   if(!r.wb){const ph=r.photo;if(!ph||!ph.p)return"";const en=LANG==="en";
     return `<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(ph.a||"")} · <a href="${esc(ph.p)}" target="_blank" rel="noopener">${/flickr/.test(ph.p||"")?"Flickr":"Wikimedia Commons"}</a> · ${esc(ph.l||"")}${en?" · Illustrative photo of the dish, not of this exact recipe.":" · Yemeği temsil eden fotoğraftır, bu tarifle birebir yapılmamıştır."}</div>`}const en=LANG==="en",im=r.wb.img;
   if(r.own)return im&&im.l?`<div class="wb-credit"><b>📷 ${en?"Photo":"Fotoğraf"}:</b> ${esc(im.a)} · <a href="${esc(im.u)}" target="_blank" rel="noopener">Wikimedia Commons</a> · ${esc(im.l)}</div>`:"";
-  return `<div class="wb-credit"><b>📖 ${en?"Source":"Kaynak"}:</b> <a href="${r.wb.url}" target="_blank" rel="noopener">Wikibooks Cookbook – ${esc(r.title)}</a>
+  return `<div class="wb-credit"><b>📖 ${en?"Source":"Kaynak"}:</b> <a href="${r.wb.url}" target="_blank" rel="noopener">Wikibooks Cookbook – ${esc(r.en.title)}</a>
     · ${en?"Licence":"Lisans"}: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${en?"en":"tr"}" target="_blank" rel="noopener">CC BY-SA 4.0</a>
-    · ${en?"Adapted for this site’s layout.":"Sitenin düzenine uyarlanmıştır."}
+    · ${en?"Adapted for this site’s layout.":"Türkçeye çevrildi, sitenin düzenine uyarlandı."}
     ${r.wb.drawn?`<br><b>🎨 ${en?"Image":"Görsel"}:</b> ${en?"Illustration drawn by Dünya Mutfağı (Wikibooks has no photo of this dish); not a photo of the actual recipe.":"Wikibooks’ta bu yemeğin fotoğrafı olmadığı için Dünya Mutfağı’nın kendi çizimidir; tarifin gerçek fotoğrafı değildir."}`:""}${im?`<br><b>📷 ${im.r?(en?"Representative photo (a similar dish, not this exact recipe)":"Temsilî fotoğraf (benzer bir yemek, bu tarifin kendisi değil)"):(en?"Photo":"Fotoğraf")}:</b> ${esc(im.a||"Wikimedia Commons")}${im.l?` · ${esc(im.l)}`:""}${im.u?` · <a href="${im.u}" target="_blank" rel="noopener">${/flickr/.test(im.u)?"Flickr":"Wikimedia Commons"}</a>`:""}`:""}</div>`;
 }
 
@@ -3298,7 +3301,7 @@ const DIET={
 for(const t in TR_EXTRA_KEYS){const m=(window.TR_EXTRA_META||{})[t];if(m){const d={a:m.a||[],d:m.d||[],p:m.p,w:m.w,s:m.s};if(m.m)d.m=m.m;DIET[TR_EXTRA_KEYS[t]]=d}}
 RECIPES.forEach(r=>{const d=DIET[r.key];if(d)r.diet=d});
 /* Wikibooks'ta fotoğrafı olmayan tariflere temsilî fotoğraf (veri/turk-tarifleri.js → WB_PHOTO_FIX) */
-if(window.WB_PHOTO_FIX||window.WB_PHOTO_FIX_ID)RECIPES.forEach(r=>{const f=r.src==="wb"&&((window.WB_PHOTO_FIX||{})[r.title]||(window.WB_PHOTO_FIX_ID||{})[r.wbId]);if(f&&r.wb){r.img=f.u;r.wb.img={a:f.a,l:f.l,u:f.p,r:true};r.wb.drawn=false;r._art=null;r.wbFixed=true}});
+if(window.WB_PHOTO_FIX||window.WB_PHOTO_FIX_ID)RECIPES.forEach(r=>{const f=r.src==="wb"&&((window.WB_PHOTO_FIX||{})[r.en.title]||(window.WB_PHOTO_FIX_ID||{})[r.wbId]);if(f&&r.wb){r.img=f.u;r.wb.img={a:f.a,l:f.l,u:f.p,r:true};r.wb.drawn=false;r._art=null;r.wbFixed=true}});
 const DT=(o)=>LANG==="en"?o[2]:o[1];
 const dietI=(arr)=>arr[LANG==="en"?1:0];
 function dietBadges(r){
@@ -3337,11 +3340,11 @@ const ICON_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.fb)return;im.dataset.fb="1";
   try{const host=im.closest("[data-key]"),k=host&&host.dataset.key;let r=k&&RECIPES.find(x=>x.key===k);
     if(!r&&im.alt)r=RECIPES.find(x=>L(x,"title")===im.alt);
-    if(r&&r.src==="wb"){im.src=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country});return}}catch(_){}
+    if(r&&r.src==="wb"){im.src=wbArt({title:r.en.title,wbCourse:r.wbCourse,country:r.country});return}}catch(_){}
   im.alt="";im.style.visibility="hidden"},true);
 const WB_BAD_IMG=new Set([129664, 129762]); /* görseli çizim/şema olan tarifler: yerine sitenin kendi çizimi */
 function thumbUrl(r){
-  if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId)&&!r.wbFixed)return r._art||(r._art=wbArt({title:r.title,wbCourse:r.wbCourse,country:r.country}));
+  if(r.src==="wb"&&r.wb&&!r.wb.drawn&&WB_BAD_IMG.has(r.wbId)&&!r.wbFixed)return r._art||(r._art=wbArt({title:r.en.title,wbCourse:r.wbCourse,country:r.country}));
   return r.img||photoUrl(r.key)||(r.course&&r.src!=="wb"?(r._art||(r._art=wbArt({title:r.title,wbCourse:r.course,country:r.country}))):null)}
 /* Kartlarda küçük boyutlu fotoğraf: telefonda 960 px'lik görseli 108 px'lik kutuya sığdırmak kaydırmayı yavaşlatıyordu */
 const CARD_W=(()=>{try{return matchMedia("(max-width:640px)").matches?330:500}catch(e){return 500}})();
@@ -3442,7 +3445,7 @@ function renderGrid(keep){
       <div class="art"><span class="fl">${FL(r.country)} ${CN(r.country)}</span>${artHTML(r)}</div>
       <button class="fav" data-fav="${r.key}" aria-pressed="${favs.has(r.key)}" aria-label="${t("addFav")}">${ICON_HEART}</button>
       <div class="body">
-        ${r.legend?`<span class="legend-badge">${t("histBadge")}</span>`:""}${r.src==="wb"?`<span class="mdb-tag">📖 Wikibooks · EN</span>`:""}${window.Topluluk?Topluluk.uyeEtiket(r):""}
+        ${r.legend?`<span class="legend-badge">${t("histBadge")}</span>`:""}${r.src==="wb"?`<span class="mdb-tag">📖 Wikibooks${LANG!=="en"&&!r.trAdim?" · yapılışı İngilizce":""}</span>`:""}${window.Topluluk?Topluluk.uyeEtiket(r):""}
         <h3>${esc(L(r,"title"))}</h3>
         <p>${esc(L(r,"desc"))}</p>
         ${dietBadges(r)}
@@ -3976,7 +3979,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v68";let n=0;const seen=new Set();
+  const SURUM="dm-v69";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -4904,6 +4907,7 @@ const ChefAI=(()=>{
   const FR={"½":.5,"¼":.25,"¾":.75};
   function fmt(v){if(Math.abs(v-Math.round(v))<.05)return String(Math.round(v));const w=Math.floor(v),f=v-w;const near=[[.25,"¼"],[.5,"½"],[.75,"¾"]].find(([x])=>Math.abs(f-x)<.08);if(near)return (w?w+" ":"")+near[1];return (Math.round(v*10)/10).toString().replace(".",LANG==="en"?".":",")}
   function scaleLine(line,k){
+    if(window.DMListe&&/^\s*(?:(?:yaklaşık|about|~)\s*)?[\d½¼¾⅓⅔⅛]/i.test(line))return DMListe.scale(line,k);
     let done=false;
     let out=line.replace(/(tip\s*)?(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?/gi,(m,tip,a,b)=>{
       if(tip)return m;done=true;const x=parseFloat(a.replace(",","."))*k;
@@ -7030,7 +7034,7 @@ $("q").addEventListener("keydown",e=>{
 
 
 /* ---------- Wikibooks paneli ---------- */
-const mdT=k=>({tr:{title:"📖 Wikibooks tarifleri",desc:"Wikibooks Cookbook’taki dünya mutfaklarından tarifler yukarıdaki listeye senin tariflerin gibi eklenir: ülke filtresinde, aramada, favorilerde, “Elimde ne var?” bölümünde, pişirme modunda ve yemek çarkında görünür. İçerikleri İngilizcedir.",
+const mdT=k=>({tr:{title:"📖 Wikibooks tarifleri",desc:"Wikibooks Cookbook’taki dünya mutfaklarından tarifler yukarıdaki listeye senin tariflerin gibi eklenir: ülke filtresinde, aramada, favorilerde, “Elimde ne var?” bölümünde, pişirme modunda ve yemek çarkında görünür. Adları, malzemeleri ve ölçüleri Türkçedir.",
   show:"📋 Sadece Wikibooks tariflerini göster",showAll:"↩ Tüm tarifleri göster",
   status:(n,c)=>`${n} Wikibooks tarifi, ${c} mutfaktan, bu sayfanın içinde; internet olmadan da listelenir (fotoğraflar için internet gerekir).`,
   note:"Tarif metinleri Wikibooks yazarlarına aittir ve CC BY-SA 4.0 lisansıyla paylaşılır; her tarifin “Hikâyesi” sekmesinde kaynak bağlantısı ve fotoğraf bilgisi bulunur."},
@@ -7486,7 +7490,11 @@ function fmt(v){
 function scaleLine(str,f){
   if(f===1)return str;
   str=str.replace(/^\s*yarım\s+/i,"½ ").replace(/^\s*half\s+(?:an?\s+)?/i,"½ ");
-  let out=str.replace(LEAD,(m,sp,a,mid,b)=>{const x=val(a);if(!isFinite(x))return m;return sp+fmt(x*f)+(b?mid+fmt(val(b)*f):"")});
+  const on=(str.match(/^\s*(?:yaklaşık|about|~)\s*/i)||[""])[0];str=str.slice(on.length);
+  let out=on+str.replace(LEAD,(m,sp,a,mid,b)=>{const x=val(a);if(!isFinite(x))return m;
+    /* kg ve litre ondalık yazılır: 2,7 kg */
+    const F=/^\s*(?:kg|L|lt|litre|liter)\b/i.test(str.slice(m.length))?v=>String(+(v>=10?v.toFixed(0):v.toFixed(v<1?2:1))).replace(".",LANG==="en"?".":","):fmt;
+    return sp+F(x*f)+(b?mid+F(val(b)*f):"")});
   return out.replace(PAR,(m,a,u)=>{const x=val(a);return isFinite(x)?"("+fmt(x*f)+u:m})}
 const SRV={};
 function baseServ(r){const m=String(r.serves||"").match(/(\d+)/);return m?+m[1]:0}
@@ -8082,7 +8090,7 @@ const PORK=/\b(pork|bacon|ham|prosciutto|pancetta|chorizo|lard|guanciale|salami|
 const ALC=/\b(wine(?! ?vinegar)|beer|ale|lager|stout|rum|vodka|whisk(?:e)?y|brandy|cognac|sake|sherry|liqueur|bourbon|gin|tequila|vermouth|marsala|mirin|shaoxing|champagne|prosecco|port|şarap|sarap|bira|rakı|raki|votka|likör)\b/i;
 const hc=new Map();
 function HARAM(r){let v=hc.get(r.key);if(v!==undefined)return v;
-  const t=[r.title,(r.en&&r.en.title)||"",...(r.ing||[]),...((r.en&&r.en.ing)||[])].join(" | ");
+  const t=[...[r.title,...(r.ing||[])].map(x=>x.replace(/\bham\b/gi,"")),(r.en&&r.en.title)||"",...((r.en&&r.en.ing)||[])].join(" | ");
   v=PORK.test(t)||ALC.test(t.replace(/\b(port(ion)?s?|ale?s?\w*)\b(?=[^|]*)/gi,m=>/^(port|ale)$/i.test(m)?m:"x"));hc.set(r.key,v);return v}
 let sel=new Set((()=>{try{const v=store.get(KEY);return Array.isArray(v)?v.filter(x=>BY[x]):[]}catch(e){return[]}})());
 const save=()=>{try{store.set(KEY,[...sel])}catch(e){}};
