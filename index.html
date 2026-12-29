@@ -933,18 +933,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 .au-veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(38% 70% at 50% 55%,rgba(246,238,227,.55) 0%,rgba(246,238,227,.22) 60%,rgba(246,238,227,0) 100%),linear-gradient(180deg,rgba(246,238,227,.55) 0%,rgba(246,238,227,0) 22%)}
 .au-gl .au-bgcols,.au-gl .au-veil{display:none!important}
 .au-bg .kayan-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-/* Ana sayfa arkasında akan kırmızı-siyah Silk shader'ı (js/dalga-arka.js) */
-#dalgaBg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block;}
-html.dalga-on,html.dalga-on body{background:transparent!important}
-/* ---- İpek teması: koyu yüzeyler, kırmızı ipek arka planın hafifçe sızdığı paneller ---- */
-html[data-skin="silk"] .hero-box,html[data-skin="silk"] .hb-foot,html[data-skin="silk"] .dtr,html[data-skin="silk"] .mood,html[data-skin="silk"] .pantry,html[data-skin="silk"] .card{
-  background:color-mix(in srgb,var(--surface) 80%,transparent)!important;border-color:rgba(255,255,255,.17)!important;box-shadow:0 22px 44px -26px rgba(0,0,0,.85)!important}
-html[data-skin="silk"] .hb-dishes{background:color-mix(in srgb,var(--bg) 72%,transparent)}
-html[data-skin="silk"] .card:hover{border-color:rgba(229,56,59,.75)!important}
-html[data-skin="silk"] .hero-box::before{opacity:0}
-html[data-skin="silk"] .hb-c{border-color:rgba(255,255,255,.5)!important}
-html[data-skin="silk"] .wh-cta{box-shadow:0 10px 30px -12px rgba(229,56,59,.65)!important}
-@media (min-width:901px) and (pointer:fine){html[data-skin="silk"] .bar{background:color-mix(in srgb,var(--bg) 78%,transparent)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important}}
 .au-check{color:var(--ink)!important}
 @media (prefers-reduced-motion: reduce){.au-bgcol{animation:none}}
 .au-shell{position:relative;z-index:1;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center}
@@ -1126,8 +1114,8 @@ html[data-skin="silk"] .wh-cta{box-shadow:0 10px 30px -12px rgba(229,56,59,.65)!
   --glass:#0E1C21;--shadow:none;--accent:#F2885A;--on-accent:#0E1C21;--grid:rgba(236,230,211,.06);
 }
 :root[data-skin="silk"]{
-  --bg:#0A0707;--surface:#171011;--surface-2:#241618;--ink:#F6EEEA;--muted:#C2B1AC;--line:#3D2A2B;
-  --glass:#0A0707;--shadow:none;--accent:#E5383B;--on-accent:#FFFFFF;--grid:transparent;
+  --bg:#121110;--surface:#1B1A18;--surface-2:#262421;--ink:#F5F1EA;--muted:#B8B1A6;--line:#38342F;
+  --glass:#121110;--shadow:none;--accent:#E5383B;--on-accent:#FFFFFF;--grid:transparent;
 }
 html{background:var(--bg)}
 body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);
@@ -1519,6 +1507,8 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
 
 </style>
 <!--/ATLAS-CSS-->
+<link rel="stylesheet" href="/js/tezgah.css">
+<link rel="preload" as="image" href="/tezgah/tahta.webp" media="(min-width:761px)">
 </head>
 <body>
 <div class="wh-scrim" id="whScrim" hidden></div>
@@ -1573,25 +1563,28 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   </div>
 </header>
 
-<section id="tabak" aria-label="Dish showcase"></section>
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-box">
-      <div class="hb-top"><div class="h-eye" id="heroEye" aria-hidden="true"></div><span class="hb-no" aria-hidden="true">Nº 01</span></div>
-      <div class="hb-main">
-        <h1><span class="h-l1">The world's kitchen,</span><span class="h-l2">on your counter<i class="h-dot">.</i></span></h1>
-        <span class="hb-mark" aria-hidden="true"><svg class="hb-ring" viewBox="0 0 200 200"><defs><path id="hbCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#hbCircle" id="hbRingTxt" textLength="508">WORLD KITCHEN • RECIPE ATLAS •</textPath></text></svg><span class="hb-core"><svg class="lg-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="9.3" stroke-width="1.4" opacity=".6"/><circle cx="16" cy="16" r="6.4" fill="var(--lg-dot,#E8A86A)" fill-opacity=".22"/><ellipse cx="16" cy="16" rx="2.8" ry="6.4"/><path d="M9.6 16h12.8M10.6 12.8h10.8M10.6 19.2h10.8"/><path d="M2.4 5.5v4.2M4.2 5.5v4.2M6 5.5v4.2M2.4 9.7c0 1.6.8 2.5 1.8 2.5S6 11.3 6 9.7M4.2 12.2V26.5"/><path d="M28.6 26.5V5.5c-1.9 1.1-2.8 3.9-2.8 6.9 0 1.5.9 2.4 2.8 2.6"/></svg></span></span>
+<section class="tz" id="tz" data-m="pick" aria-label="Pick a dish and get its ingredients ready">
+  <svg class="tz-bg" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill="#12403A"/><path d=""/></svg>
+  <div class="tz-in">
+    <div class="tz-col">
+      <h1>The world's kitchen, on your counter.</h1>
+      <div class="tz-panel">
+        <div class="tz-v tz-v-pick" aria-live="polite"><span class="tz-name">Menemen</span><div class="tz-meta"></div><p class="tz-desc"></p></div>
+        <div class="tz-v tz-v-build"></div>
+        <div class="tz-v tz-v-done"></div>
       </div>
-      <div class="hb-dishes" id="heroDishes"></div>
-      <div class="hb-foot">
-        <div class="hb-left"><p id="heroText">Tick off ingredients, follow cooking mode step by step, set timers and watch a video whenever you get stuck.</p>
-        <button type="button" class="wh-cta" id="wheelCta"><span aria-hidden="true">🎡</span><span id="wheelCtaT">Can't decide? Spin the food wheel</span></button></div>
-        <div class="flags" aria-hidden="true" id="heroFlags"></div>
+      <div class="tz-act">
+        <button type="button" class="tz-ctl"><span class="tz-lb tz-l1"></span><span class="tz-lb tz-l2"><span></span></span><span class="tz-knob" aria-hidden="true"></span></button>
+        <button type="button" class="tz-link"></button>
       </div>
-      <i class="hb-c hb-c1" aria-hidden="true"></i><i class="hb-c hb-c2" aria-hidden="true"></i><i class="hb-c hb-c3" aria-hidden="true"></i><i class="hb-c hb-c4" aria-hidden="true"></i>
+      <div class="tz-lw"><ul class="tz-list"></ul></div>
+      <div class="tz-sp"></div>
     </div>
-  </section>
-
+    <div class="tz-stage" tabindex="0" role="group"><div class="tz-c"></div></div>
+  </div>
+</section>
+<main class="wrap">
+  <div class="tz-foot"><p id="heroText"></p><button type="button" class="wh-cta" id="wheelCta"><span aria-hidden="true">🎡</span><span id="wheelCtaT">Can't decide? Spin the food wheel</span></button></div>
   <section class="bigsearch" id="bigSearch" aria-labelledby="bsTitle">
     <h2 id="bsTitle">🔍 Ne pişirmek istersin?</h2>
     <p id="bsSub">Yemek adı, malzeme ya da ülke yaz; 2000'den fazla tarif arasından hemen bulalım.</p>
@@ -2534,7 +2527,7 @@ function applyStatic(){
   att("#sizeBtn","title","sizeTitle");att("#sizeBtn","aria-label","sizeTitle");
   att("#themeBtn","title","themeTitle");att("#themeBtn","aria-label","themeTitle");
   att("#langBtn","title","langTitle");att("#pantryBtn","title","pBtn");att("#pantryBtn","aria-label","pBtn");att("#langBtn","aria-label","langTitle");langPill();
-  {const h=q(".hero h1");if(h){const v=t("heroH1"),i=v.indexOf(",");h.innerHTML=i>0?`<span class="h-l1">${esc(v.slice(0,i+1))}</span><span class="h-l2">${esc(v.slice(i+1).trim())}<i class="h-dot">.</i></span>`:esc(v)}
+  {const h=q("#tz h1");if(h){const v=t("heroH1"),i=v.indexOf(",");h.innerHTML=i>0?`<span class="h-l1">${esc(v.slice(0,i+1))}</span> <span class="h-l2">${esc(v.slice(i+1).trim())}<i class="h-dot">.</i></span>`:esc(v)}
    const rt=q("#hbRingTxt");if(rt)rt.textContent=LANG==="en"?`WORLD KITCHEN • RECIPE ATLAS • ${DATA.length} CUISINES • ${RECIPES.length} RECIPES •`:`DÜNYA MUTFAĞI • TARİF ATLASI • ${DATA.length} ÜLKE • ${RECIPES.length} TARİF •`;
    const ey=q("#heroEye");if(ey)ey.innerHTML=`<span>${LANG==="en"?"Recipe atlas":"Tarif atlası"}</span><b></b><span>${DATA.length} ${LANG==="en"?"cuisines":"ülke"} / ${RECIPES.length} ${LANG==="en"?"recipes":"tarif"}</span>`}txt("#legends h2","legH2");txt("#legends > p","legP");txt("#legendToggle","legendToggle");
   const lo=document.querySelectorAll("#level option");["allLevels","lvEasy","lvMed"].forEach((k,i)=>lo[i]&&(lo[i].textContent=t(k)));
@@ -3439,16 +3432,12 @@ function renderLegends(){
   $("lgTrack").querySelectorAll(".lg-card").forEach(b=>b.onclick=()=>openSheet(b.dataset.key,"story"));
 }
 function renderHero(){
-  $("heroFlags").innerHTML=DATA.filter(c=>!c.mdb).map(c=>`<span title="${CN(c)}">${FL(c)}</span>`).join("");
-  {const hd=$("heroDishes");if(hd){const item=(r,dup)=>`<button type="button" class="hd-item" data-key="${r.key}"${dup?' tabindex="-1" aria-hidden="true"':""}><span class="hd-img">${artHTML(r)}</span><span class="hd-txt"><b>${esc(L(r,"title"))}</b><small>${FL(r.country)} ${esc(CN(r.country))}</small></span></button>`;
-    let HR=RECIPES.filter(r=>r.src!=="wb").concat(RECIPES.filter(r=>r.src==="wb"&&r.wb&&!r.wb.drawn).slice(0,16));if(matchMedia("(max-width:700px)").matches)HR=HR.filter(r=>r.src==="wb"||r.legend).concat(HR.filter(r=>!(r.src==="wb"||r.legend))).slice(0,18);hd.innerHTML=`<div class="hd-track">${HR.map(r=>item(r)).join("")}${HR.map(r=>item(r,1)).join("")}</div>`;
-    hd.querySelectorAll(".hd-item").forEach(b=>b.onclick=()=>openSheet(b.dataset.key))}}
   $("heroText").textContent=t("heroText",DATA.length,RECIPES.length);
-  tabakInit();
+  tezgahInit();
 }
-function tabakInit(){try{if(!window.TabakHero)return;const by={};RECIPES.forEach(r=>{by[r.key]=r});
-  TabakHero.render(TabakHero.ORDER.map(k=>by[k]).filter(Boolean).map(r=>({key:r.key,title:L(r,"title"),sub:CN(r.country),flag:FL(r.country),img:photoUrl(r.key)})),LANG)}catch(e){}}
-window.addEventListener("DOMContentLoaded",tabakInit);
+function tezgahInit(){try{if(!window.Tezgah)return;const by={};RECIPES.forEach(r=>{by[r.key]=r});
+  Tezgah.render(Tezgah.keys.map(k=>by[k]).filter(Boolean).map(r=>({key:r.key,title:L(r,"title"),country:CN(r.country),flag:FL(r.country),time:L(r,"time"),level:typeof LV==="function"?LV(r.level):L(r,"level"),desc:L(r,"desc"),serves:L(r,"serves"),ing:L(r,"ing")})),LANG)}catch(e){console.error(e)}}
+window.addEventListener("DOMContentLoaded",tezgahInit);
 function resetFilters(){state={...state,country:"all",q:"",level:"",sort:"default",onlyFav:false,legendOnly:false,srcOnly:false};if(typeof mdbStatic==="function")mdbStatic();$("legendToggle").setAttribute("aria-pressed","false");$("q").value="";$("level").value="";$("sort").value="default";$("favToggle").setAttribute("aria-pressed","false");renderChips();renderGrid()}
 
 function toggleFav(key){
@@ -4026,7 +4015,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v60";let n=0;const seen=new Set();
+  const SURUM="dm-v61";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -6870,7 +6859,7 @@ $("voiceBtn").onclick=()=>{
 };
 $("prevStep").onclick=()=>{if(state.step>0){state.step--;renderCook()}};
 $("nextStep").onclick=()=>{const r=RECIPES.find(x=>x.key===state.open);if(state.step<r.steps.length-1){state.step++;renderCook()}else{const ov=voiceOn;closeCook();toast(t("enjoy"));if(ov)setTimeout(()=>speak(t("enjoyVoice")),50)}};
-const SKINS=[["silk","İpek","Silk",1,["#0A0707","#171011","#E5383B"]],["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]],
+const SKINS=[["silk","Kömür","Charcoal",1,["#121110","#1B1A18","#E5383B"]],["atlas","Atlas","Atlas",0,["#F1ECDE","#FAF7EE","#B2361B"]],["night","Gece Haritası","Night Chart",1,["#0E1C21","#14262C","#F2885A"]],
 ["navy","Lacivert","Navy",1,["#0E1726","#16233A","#8FB8FF"]],["forest","Orman","Forest",1,["#0F1F17","#173024","#E6C26B"]],["espresso","Espresso","Espresso",1,["#1E1410","#2B1D17","#E8A86A"]],
 ["plum","Erik","Plum",1,["#1A1225","#251A35","#F5B3D0"]],["ocean","Okyanus","Ocean",1,["#0A1F24","#11303A","#4FD1C5"]],["crimson","Bordo","Crimson",1,["#170B0D","#241215","#FF4D5E"]],
 ["graphite","Grafit","Graphite",1,["#1C1E22","#26292E","#F2C14E"]],["galaxy","Galaksi","Galaxy",1,["#0F0D2A","#18153D","#7DD3FC"]],["black","Siyah","Black",1,["#000000","#111111","#FFC98A"]],
@@ -7320,7 +7309,7 @@ function details(){
   addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(prog)},{passive:true});prog();
 }
 function rail(){
-  var items=[["rTop",".hero"],["rUye","#tpBolum"],["rPan","#pantry"],["rCuis","#cuisines"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
+  var items=[["rTop","#tz"],["rUye","#tpBolum"],["rPan","#pantry"],["rCuis","#cuisines"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
   items.forEach(function(it){var a=D.createElement("a");a.href="#";a.innerHTML="<span>"+T(it[0])+"</span>";a.onclick=function(e){e.preventDefault();var el=D.querySelector(it[1]);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:RM?"auto":"smooth"})};a.dataset.sel=it[1];nav.appendChild(a)});
   D.body.appendChild(nav);
   function spy(){var cur=0;items.forEach(function(it,i){var el=D.querySelector(it[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=i});nav.querySelectorAll("a").forEach(function(a,i){a.classList.toggle("on",i===cur)})}
@@ -7523,6 +7512,7 @@ function fmt(v){
   return (ww?ww:"")+gl}
 function scaleLine(str,f){
   if(f===1)return str;
+  str=str.replace(/^\s*yarım\s+/i,"½ ").replace(/^\s*half\s+(?:an?\s+)?/i,"½ ");
   let out=str.replace(LEAD,(m,sp,a,mid,b)=>{const x=val(a);if(!isFinite(x))return m;return sp+fmt(x*f)+(b?mid+fmt(val(b)*f):"")});
   return out.replace(PAR,(m,a,u)=>{const x=val(a);return isFinite(x)?"("+fmt(x*f)+u:m})}
 const SRV={};
@@ -7537,6 +7527,10 @@ function badge(){const n=load().filter(x=>!x.d).length;const b=$("shopBtn");if(b
 function curR(){return RECIPES.find(x=>x.key===state.open)}
 window.shopAddRecipes=function(keys){let list=load(),n=0;keys.forEach(k=>{const r=RECIPES.find(x=>x.key===k);if(!r)return;L(r,"ing").forEach((x,i)=>{if(list.some(y=>y.k===k&&y.t===x))return;list.push({id:Date.now()+"-"+k+"-"+i,t:x,r:L(r,"title"),k,d:false});n++})});save(list);return n};
 window.openShop=function(){openShop()};
+/* ana sayfa girişi (js/tezgah.js) bunu kullanır: aynı tarifin işaretlenmemiş eski satırlarını yeni ölçüyle değiştirir */
+window.DMListe={scale:scaleLine,serv(k,n){SRV[k]=n},open:()=>openShop(),
+  add(k,n,f,extra){const r=RECIPES.find(x=>x.key===k);if(!r)return 0;SRV[k]=n;const lines=L(r,"ing").map(x=>scaleLine(x,f)).concat(extra||[]);
+    save(load().filter(y=>y.k!==k||y.d).concat(lines.map((t,i)=>({id:Date.now()+"-"+k+"-"+i,t,r:L(r,"title"),k,d:false}))));return lines.length}};
 function currentFactor(r){const b=baseServ(r),n=SRV[r.key];return b&&n?n/b:(SRV[r.key+"|x"]||1)}
 function addMissing(){
   const r=curR();if(!r)return;const ING=L(r,"ing"),ck=new Set((checks[r.key]||[]));
@@ -8356,8 +8350,7 @@ html.app #appSplash.out{opacity:0;pointer-events:none}
 <script src="/js/hareket.js" defer></script>
 <script src="/js/arayuz.js" defer></script>
 <script src="/js/kayan-arka.js" defer></script>
-<script src="/js/dalga-arka.js" defer></script>
-<script src="/js/tabak-hero.js" defer></script>
+<script src="/js/tezgah.js" defer></script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("app"))return;var sp=document.getElementById("appSplash");sp.hidden=false;var go=function(){sp.classList.add("out");setTimeout(function(){sp.remove()},600)};if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",function(){setTimeout(go,300)});setTimeout(go,4000)})()</script>
 </body>
 </html>
