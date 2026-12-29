@@ -3096,7 +3096,7 @@ function mdbToRecipe(o){
   const c=mdbCountry(o.a),key="wb-"+o.i;
   const ing=o.L.filter(x=>!x.startsWith("§ "));
   /* yapılış, not ve tanıtım ayrı dosyada (veri/adim): tarif açılınca iner */
-  const D=()=>o.z?WB_ADIM.v[o.i]||{}:o,stepsOf=()=>(D().s||[]).filter(x=>!x.startsWith("§ "));
+  const D=()=>o.z?WB_ADIM.v[o.i]||{}:o,stepsOf=()=>(D().s||[]).filter(x=>!x.startsWith("§ ")).map(x=>x.replace(/^\s*\d+\s*[.)]\s*(?=\D)/,""));
   const steps={join:x=>stepsOf().join(x)};
   const ad={g:[...ing,...(o.k||[])].map(x=>[x]),get s(){return stepsOf().join("\n")},c:o.c||""};
   const E=mdbQuick(o,ad,o.z?[]:stepsOf());
@@ -3976,7 +3976,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v67";let n=0;const seen=new Set();
+  const SURUM="dm-v68";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;

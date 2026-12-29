@@ -69,19 +69,30 @@ LEVEL_EN = {"Kolay": "Easy", "Orta": "Medium", "Zor": "Hard"}
 DIET_TR = {"veg": "Vejetaryen", "vegan": "Vegan", "gf": "Glutensiz", "df": "Sütsüz"}
 DIET_EN = {"veg": "Vegetarian", "vegan": "Vegan", "gf": "Gluten-free", "df": "Dairy-free"}
 
-CSS = """*{box-sizing:border-box}body{margin:0;background:#F3EDE1;color:#1F2A2E;font:17px/1.6 Georgia,'Times New Roman',serif}
-a{color:#A61B29}header,main,footer{max-width:760px;margin:0 auto;padding:0 18px}header{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:6px}
-.logo{font:700 15px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1F2A2E;text-decoration:none}
-.hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#E3DBC6;margin:10px 0 4px}
-.credit{font:12px/1.5 system-ui,sans-serif;color:#5d6468;margin:0 0 14px}h1{font-size:34px;line-height:1.15;margin:14px 0 6px}
-.lead{font-size:18px;color:#3c4549;margin:0 0 14px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none;font:14px/1.3 system-ui,sans-serif}
-.meta li{background:#fff8ec;border:1px solid #d9cfbd;border-radius:10px;padding:8px 12px}.meta b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7275}
-.cta{display:inline-block;background:#A61B29;color:#fff;text-decoration:none;font:600 15px/1 system-ui,sans-serif;padding:13px 18px;border-radius:10px;margin:4px 0 22px}
-h2{font-size:22px;margin:26px 0 8px}ul.ing{padding-left:20px}ul.ing li{margin:4px 0}ul.ing li.sec{list-style:none;margin-left:-20px;font-weight:700;margin-top:12px}
-ol.steps{padding-left:22px}ol.steps li{margin:8px 0}.tip{background:#fff8ec;border-left:4px solid #A61B29;padding:10px 14px;border-radius:6px}
-.src{font:13px/1.6 system-ui,sans-serif;color:#4d5559;background:#ece4d4;border-radius:10px;padding:12px 14px;margin-top:22px}
-footer{font:13px/1.6 system-ui,sans-serif;color:#5d6468;padding-top:26px;padding-bottom:40px}.crumbs{font:13px system-ui,sans-serif;color:#5d6468}
-.list a{display:block;padding:3px 0}.cols{columns:2 240px;column-gap:28px}"""
+# görünüm: tools/seo/s.css -> tarif/s.css (bütün sayfalar aynı dosyayı kullanır)
+FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">')
+LOGO = '''<i><svg class="lg-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="9.3" stroke-width="1.4" opacity=".6"/><circle cx="16" cy="16" r="6.4" fill="var(--lg-dot,#E8A86A)" fill-opacity=".22"/><ellipse cx="16" cy="16" rx="2.8" ry="6.4"/><path d="M9.6 16h12.8M10.6 12.8h10.8M10.6 19.2h10.8"/><path d="M2.4 5.5v4.2M4.2 5.5v4.2M6 5.5v4.2M2.4 9.7c0 1.6.8 2.5 1.8 2.5S6 11.3 6 9.7M4.2 12.2V26.5"/><path d="M28.6 26.5V5.5c-1.9 1.1-2.8 3.9-2.8 6.9 0 1.5.9 2.4 2.8 2.6"/></svg></i>'''
+OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+PAL = ["#12403A", "#17335E", "#5E1B2D", "#1F4A2D", "#7A3A0C", "#0F4858", "#4A1E50", "#30401C", "#1E4569", "#6B2A16"]
+MIK = re.compile(r"^\s*((?:\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]|Yarım|Half)(?:\s*[–-]\s*\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?)?(?:\s*(?:kg|g|gr|ml|l|lt|oz|lbs?|tbsp|tsp|cups?|teaspoons?|tablespoons?|su bardağı|çay bardağı|yemek kaşığı|tatlı kaşığı|çay kaşığı|adet|diş|demet|dal|dilim|tutam|paket)(?=[\s.,(]|$)\.?)?)(?=\s|$)", re.I)
+
+
+def renk(cid):
+    """ülkenin zemin rengi (js/tarif.js ile aynı hesap)"""
+    h = 7
+    for ch in cid:
+        h = (h * 33 + ord(ch)) & 0xFFFFFFFF
+    return PAL[h % len(PAL)]
+
+
+def kucuk(u):
+    """küçük boy fotoğraf"""
+    u = u.replace("/960px-", "/330px-")
+    return re.sub(r"(staticflickr\.com/.+)_b\.jpg$", r"\1_n.jpg", u)
+
+
+BENZER = {}
 
 
 def page(rec, slug):
@@ -103,6 +114,10 @@ def page(rec, slug):
     url = f"{SITE}/tarif/{slug}.html"
     app = f"{SITE}/?tarif={rec['key']}&dil={lang}"
     img = rec["img"]
+    if not img:  # betik çalışırken fotoğraf sunucusuna ulaşılamadıysa eski sayfadaki adresi koru
+        m0 = re.search(r'<meta property="og:image" content="([^"]+)">', OLD_HTML.get(slug, ""))
+        img = rec["img"] = html.unescape(m0.group(1)).replace(SITE, "") if m0 else None
+    yerel = img
     if img and img.startswith("/"):
         img = SITE + img
     L = (lambda a, b: a) if tr else (lambda a, b: b)
@@ -143,29 +158,38 @@ def page(rec, slug):
         a, l, p = ph.get("a", ""), ph.get("l", ""), ph.get("p") or ph.get("u") or ""
         if a or l:
             host = "Flickr" if "flickr" in p else "Wikimedia Commons"
-            credit = f'<p class="credit">📷 {L("Fotoğraf", "Photo")}: {e(a)} · <a href="{e(p)}" rel="nofollow noopener" target="_blank">{host}</a> · {e(l)}' + \
-                     (L(" · Yemeği temsil eden fotoğraf.", " · Representative photo.") if ph.get("r") or rec.get("photo") else "") + "</p>"
+            credit = f'{L("Fotoğraf", "Photo")}: {e(a)} · <a href="{e(p)}" rel="nofollow noopener" target="_blank">{host}</a> · {e(l)}' + \
+                     (L(" · Yemeği temsil eden fotoğraf.", " · Representative photo.") if ph.get("r") or rec.get("photo") else "") + "<br>"
 
     def ing_li(x):
         x = str(x)
-        return f'<li class="sec">{e(x.lstrip("§ "))}</li>' if x.startswith("§") else f"<li>{e(x)}</li>"
+        if x.startswith("§"):
+            return f'<li class="sec">{e(x.lstrip("§ "))}</li>'
+        m = MIK.match(x)
+        return f"<li><b>{e(m.group(1))}</b>{e(x[m.end(1):])}</li>" if m else f"<li>{e(x)}</li>"
 
     meta = [(L("Süre", "Time"), timetxt), (L("Porsiyon", "Serves"), serves), (L("Zorluk", "Difficulty"), level)]
     if rec["kcal"]:
         meta.append((L("Kalori", "Calories"), f"≈ {rec['kcal']} kcal · {L(rec['ku'], rec['kuEn'])}"))
     if diets:
         meta.append((L("Diyet", "Diet"), ", ".join((DIET_TR if tr else DIET_EN)[x] for x in diets if x in DIET_TR)))
-    meta_html = "".join(f"<li><b>{e(k)}</b>{e(v)}</li>" for k, v in meta if v and v != "—")
+    meta_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in meta if v and v != "—")
 
     story = rec["story"] if tr else ""
     src = ""
     if not tr and rec["wb"]:
-        src = (f'<div class="src">📖 Source: <a href="{e(rec["wb"].get("url"))}" rel="noopener" target="_blank">Wikibooks Cookbook – {e(title)}</a>, '
+        src = (f'Source: <a href="{e(rec["wb"].get("url"))}" rel="noopener" target="_blank">Wikibooks Cookbook – {e(title)}</a>, '
                'shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>. '
-               'Adapted for this site\'s layout. Allergy, diet and calorie information on Dünya Mutfağı is an estimate, not medical advice.</div>')
+               'Adapted for this site\'s layout. Allergy, diet and calorie information on Dünya Mutfağı is an estimate, not medical advice.')
     elif tr:
-        src = '<div class="src">Kalori ve diyet bilgileri yaklaşıktır, tıbbi tavsiye değildir. Ciddi bir alerjin varsa kullandığın ürünlerin etiketlerini kontrol et.</div>'
+        src = 'Kalori ve diyet bilgileri yaklaşıktır, tıbbi tavsiye değildir. Ciddi bir alerjin varsa kullandığın ürünlerin etiketlerini kontrol et.'
 
+    rz = renk(rec["country"]["id"])
+    bl = BENZER.get(slug) or []
+    benzer = ""
+    if bl:
+        benzer = f'<section class="ic bn"><h2>{L("Aynı mutfaktan", "From the same cuisine")}</h2><ul>' + "".join(
+            f'<li><a href="/tarif/{s2}.html"><span>' + (f'<img src="{e(kucuk(r2["img"]))}" alt="" loading="lazy" width="50" height="50">' if r2["img"] else "") + f'</span>{e(r2["title"])}</a></li>' for r2, s2 in bl) + "</ul></section>"
     page_title = L(f"{title} Tarifi – Malzemeler ve Yapılışı | Dünya Mutfağı", f"{title} – Recipe | World Kitchen (Dünya Mutfağı)")
     meta_desc = (desc + " " + L(f"Süre: {timetxt}. {serves}.", f"Time: {timetxt}.")).strip()[:300]
     return f"""<!DOCTYPE html>
@@ -181,31 +205,38 @@ def page(rec, slug):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(url)}">
 {f'<meta property="og:image" content="{e(img)}">' if img else ''}
-<meta name="theme-color" content="#A61B29">
+<meta name="theme-color" content="{rz}">
 <link rel="icon" href="/icons/icon-192.png">
-<style>{CSS}</style>
+{FONT}
+<link rel="stylesheet" href="/tarif/s.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
-<header><a class="logo" href="/">🍽️ {L("Dünya Mutfağı", "World Kitchen")}</a><a href="/tarif/" style="font:14px system-ui,sans-serif">{L("Tüm tarifler", "All recipes")}</a></header>
+<body style="--rz:{rz}">
+<div class="u">
+<header class="ic"><a class="lg" href="/">{LOGO}{L("Dünya Mutfağı", "World Kitchen")}</a><a class="h g1" href="/tarif/">{L("Tüm tarifler", "All recipes")}</a><a class="h p" href="/">{L("Siteyi aç", "Open the site")}</a></header>
+<div class="ic g"><div>
+<p class="cr"><a href="/tarif/">{L("Tarifler", "Recipes")}</a> / <a href="/tarif/#{e(rec['country']['id'])}">{e(country)}</a></p>
+<h1{' class="z"' if len(title) > 22 else ''}>{e(title)}</h1>
+<p class="ld">{e(desc)}</p>
+<dl>{meta_html}</dl>
+<a class="b" href="{e(app)}">{L("Pişirmeye başla", "Start cooking")}<i>{OK}</i></a>
+</div>
+{f'<div class="t"><img class="th" src="/tezgah/tahta-m.webp" alt="" width="700" height="700"><div class="po"><img src="{e(yerel)}" alt="{e(title)}" fetchpriority="high"></div></div>' if img else '<div class="t"><img class="th" src="/tezgah/tahta-m.webp" alt="" width="700" height="700"></div>'}
+</div></div>
 <main>
-<p class="crumbs"><a href="/">{L("Ana sayfa", "Home")}</a> › <a href="/tarif/#{e(rec['country']['id'])}">{e(country)}</a> › {e(title)}</p>
-{f'<img class="hero" src="{e(img)}" alt="{e(title)}" loading="eager">' if img else ''}
-{credit}
-<h1>{e(title)}</h1>
-<p class="lead">{e(desc)}</p>
-<ul class="meta">{meta_html}</ul>
-<a class="cta" href="{e(app)}">{L("▶ Sitede aç: pişirme modu, zamanlayıcı, Şef", "▶ Open in the app: cooking mode, timers, Chef")}</a>
-<h2>{L("Malzemeler", "Ingredients")}</h2>
-<ul class="ing">{''.join(ing_li(x) for x in ing)}</ul>
-<h2>{L("Yapılışı", "Method")}</h2>
-<ol class="steps">{''.join(f'<li>{e(re.sub(r"<[^>]+>", "", str(s)))}</li>' for s in steps)}</ol>
-{f'<h2>{L("Püf noktası", "Tip")}</h2><p class="tip">{e(rec["tip"] if tr else (en.get("tip") or rec["tip"]))}</p>' if (rec["tip"] if tr else (en.get("tip") or rec["tip"])) else ''}
-{f'<h2>Hikâyesi</h2><p>{e(story)}</p>' if story else ''}
-{src}
+<div class="ic m">
+<section class="i"><h2>{L("Malzemeler", "Ingredients")}</h2>
+<ul>{''.join(ing_li(x) for x in ing)}</ul></section>
+<section class="y"><h2>{L("Yapılışı", "Method")}</h2>
+<ol>{''.join(f'<li>{e(re.sub(r"<[^>]+>", "", str(s)))}</li>' for s in steps)}</ol>
+{f'<p class="ip"><b>{L("Püf noktası", "Tip")}:</b> {e(rec["tip"] if tr else (en.get("tip") or rec["tip"]))}</p>' if (rec["tip"] if tr else (en.get("tip") or rec["tip"])) else ''}
+{'' if story else f'<p class="sr">{credit}{src}</p>'}
+</section></div>
+{f'<section class="hk"><div class="ic">' + (f'<img src="{e(yerel)}" alt="" loading="lazy">' if img else '') + f'<div><h2>Hikâyesi</h2><p>{e(story)}</p><div class="sr">{credit}{src}</div></div></div></section>' if story else ''}
+{benzer}
 </main>
-<footer><a href="/">{L("Dünya Mutfağı", "World Kitchen")}</a> · <a href="/tarif/">{L("Tüm tarifler", "All recipes")}</a> · <a href="/kvkk.html">KVKK</a> · <a href="/gizlilik.html">{L("Gizlilik", "Privacy")}</a> · <a href="/kosullar.html">{L("Koşullar", "Terms")}</a><br>{L("© 2026 Dünya Mutfağı · Mustafa Çakmak", "© 2026 World Kitchen · Mustafa Çakmak")}</footer>
+<footer class="ic"><a href="/">{L("Dünya Mutfağı", "World Kitchen")}</a> · <a href="/tarif/">{L("Tüm tarifler", "All recipes")}</a> · <a href="/kvkk.html">KVKK</a> · <a href="/gizlilik.html">{L("Gizlilik", "Privacy")}</a> · <a href="/kosullar.html">{L("Koşullar", "Terms")}</a><br>{L("© 2026 Dünya Mutfağı · Mustafa Çakmak", "© 2026 World Kitchen · Mustafa Çakmak")}</footer>
 </body>
 </html>
 """
@@ -216,7 +247,9 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page()
         pg.goto(LOCAL)
-        pg.wait_for_timeout(2500)
+        pg.wait_for_function("RECIPES.length > 1500", timeout=60000)
+        pg.evaluate("WB_ADIM.hepsi()")
+        pg.wait_for_function("RECIPES.every(r => r.steps && r.steps.length)", timeout=60000)
         pg.evaluate('setLang("tr")')
         recs = pg.evaluate(DUMP)
         b.close()
@@ -240,11 +273,24 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    used, rows = set(), []
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "s.css"), os.path.join(OUT, "s.css"))
+    used, rows, adlar = set(), [], []
     for r in recs:
         base = slugify(r["title"])
         slug = base if base not in used else f"{base}-{r['key']}"
         used.add(slug)
+        adlar.append((r, slug))
+    # aynı ülkeden, aynı dilde altı tarif (fotoğraflılar önce; her sayfada farklı olsun diye sırayla kayar)
+    grup = {}
+    for r, sl in adlar:
+        grup.setdefault((r["country"]["id"], r["src"] == "wb"), []).append((r, sl))
+    for g in grup.values():
+        g.sort(key=lambda x: not x[0]["img"])
+        ft = [x for x in g if x[0]["img"]] or g
+        for i, (r, sl) in enumerate(g):
+            BENZER[sl] = [x for x in (ft[(i + k) % len(ft)] for k in range(1, 8)) if x[1] != sl][:6]
+            BENZER[sl] = list({x[1]: x for x in BENZER[sl]}.values())
+    for r, slug in adlar:
         txt = page(r, slug)
         if OLD_HTML.get(slug) == txt:
             SAME.add(f"{SITE}/tarif/{slug}.html")
@@ -257,18 +303,20 @@ def main():
     for r, s in rows:
         by.setdefault(r["country"]["id"], {"name": r["country"]["tr"], "items": []})["items"].append((r, s))
     order = sorted(by.items(), key=lambda kv: (kv[0] != "tr", kv[1]["name"]))
+    nav = "".join(f'<a href="#{e(cid)}">{e(c["name"])} <small>{len(c["items"])}</small></a>' for cid, c in order)
     body = "".join(
-        f'<h2 id="{e(cid)}">{e(c["name"])} <small style="font-size:14px;color:#6b7275">({len(c["items"])})</small></h2><div class="list cols">' +
-        "".join(f'<a href="/tarif/{s}.html">{e(r["title"])}</a>' for r, s in sorted(c["items"], key=lambda x: x[0]["title"])) + "</div>"
+        f'<section class="ls"><h2 id="{e(cid)}">{e(c["name"])} <small>{len(c["items"])} tarif</small></h2><div>' +
+        "".join(f'<a href="/tarif/{s}.html">{e(r["title"])}</a>' for r, s in sorted(c["items"], key=lambda x: x[0]["title"])) + "</div></section>"
         for cid, c in order)
     idx = f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tüm Tarifler – {len(rows)} tarif, {len(by)} ülke | Dünya Mutfağı</title>
 <meta name="description" content="Dünya Mutfağı'ndaki {len(rows)} tarifin ülkelere göre listesi: Türk mutfağından dünya mutfaklarına malzemeler, yapılış ve hikâyeler.">
-<link rel="canonical" href="{SITE}/tarif/"><link rel="icon" href="/icons/icon-192.png"><style>{CSS}</style>
+<link rel="canonical" href="{SITE}/tarif/"><link rel="icon" href="/icons/icon-192.png"><meta name="theme-color" content="#12403A">{FONT}<link rel="stylesheet" href="/tarif/s.css">
 <script defer src="/_vercel/insights/script.js"></script></head><body>
-<header><a class="logo" href="/">🍽️ Dünya Mutfağı</a><a href="/" style="font:14px system-ui,sans-serif">Siteye git</a></header>
-<main><h1>Tüm tarifler</h1><p class="lead">{len(by)} ülkeden {len(rows)} tarif. Bir tarife tıkla; pişirme modu ve zamanlayıcı için sitede açabilirsin.</p>{body}</main>
-<footer><a href="/">Dünya Mutfağı</a> · <a href="/kvkk.html">KVKK</a> · <a href="/gizlilik.html">Gizlilik</a> · <a href="/kosullar.html">Koşullar</a></footer></body></html>"""
+<div class="u"><header class="ic"><a class="lg" href="/">{LOGO}Dünya Mutfağı</a><a class="h p" href="/">Siteyi aç</a></header>
+<div class="ic" style="padding-top:34px;padding-bottom:56px"><h1>Tüm tarifler</h1><p class="ld">{len(by)} ülkeden {len(rows)} tarif. Bir ülke seç ya da aşağı kaydır.</p></div></div>
+<main class="ic"><nav class="nv" aria-label="Ülkeler">{nav}</nav>{body}</main>
+<footer class="ic"><a href="/">Dünya Mutfağı</a> · <a href="/kvkk.html">KVKK</a> · <a href="/gizlilik.html">Gizlilik</a> · <a href="/kosullar.html">Koşullar</a></footer></body></html>"""
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(idx)
 
