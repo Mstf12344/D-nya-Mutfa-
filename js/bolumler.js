@@ -18,7 +18,7 @@
     s = Math.min(s, smax || .55); var c = (1 - Math.abs(2 * l - 1)) * s, z = c * (1 - Math.abs(h / 60 % 2 - 1)), k = l - c / 2, q = [[c, z, 0], [z, c, 0], [0, c, z], [0, z, c], [z, 0, c], [c, 0, z]][Math.floor(h / 60) % 6];
     return "#" + q.map(function (v) { return ("0" + Math.round((v + k) * 255).toString(16)).slice(-2); }).join("");
   }
-  var SONRA = { dayRecipe: "moodBox", pantry: "ulkeler" }, YESIL = "#123A35";
+  var SONRA = { moodBox: "pantry", pantry: "ulkeler" }, YESIL = "#123A35";
   function renk(id, c) {
     var e = $(id), n = SONRA[id] && $(SONRA[id]); e.querySelector(".bant-z").style.setProperty("--bz", c); e.style.setProperty("--koyu", c);
     if (n) n.querySelector(".bant-z").style.setProperty("--on", c);
@@ -31,10 +31,10 @@
   /* ========== 1. günün tarifi: gümüş kapak kalkar ========== */
   var KESIK = { "tr-10": 1.42, "es-0": 1.02, "tr-4": 1.02, "tr-7": 1.02, "kr-0": 1.02, "it-2": 1.12, "in-1": 1.8, "tr-1": 1.22, "tr-12": 1.62, "tr-23": 1.02 };
   function gun() {
-    var g = window.dmGun, e = $("dayRecipe"), r = g && g.sec(); if (!r) return; e.hidden = false; renk("dayRecipe", koyu(r.country.color, .19, .5));
+    var g = window.dmGun, e = $("dayRecipe"), r = g && g.sec(); if (!r) return; renk("dayRecipe", koyu(r.country.color, .19, .5));
     var a = r.key + LANG; if (e._a === a) return; e._a = a; var k = KESIK[r.key], ds = L(r, "desc") || "", u = thumbUrl(r);
-    $("gnIc").innerHTML = '<div class="gn-yazi"><p class="gn-ust">' + esc(g.ad()) + '</p><h2>' + esc(L(r, "title")) + '</h2><p class="gn-bil">' + FL(r.country) + " " + esc(CN(r.country)) + " · " + esc(L(r, "time")) + "</p>" + (ds ? '<p class="gn-ac">' + esc(ds) + "</p>" : "") +
-      '<div class="gn-bt"><button type="button" class="bt p" id="drOpen">' + esc(g.ac()) + '</button><button type="button" class="bt" id="drPlan">' + esc(g.planAd()) + '</button><button type="button" class="bt" id="drPass">' + T("Mutfak pasaportu", "Kitchen passport") + "</button></div></div>" +
+    $("gnIc").innerHTML = '<div class="ik-yazi"><p class="gn-ust">' + esc(g.ad()) + '</p><h2>' + esc(L(r, "title")) + '</h2><p class="gn-bil">' + FL(r.country) + " " + esc(CN(r.country)) + " · " + esc(L(r, "time")) + "</p>" + (ds ? '<p class="ik-ac">' + esc(ds) + "</p>" : "") +
+      '<div class="ik-bt"><button type="button" class="bt p" id="drOpen">' + esc(g.ac()) + '</button><span class="ik-ek"><button type="button" class="ik-link" id="drPlan">' + esc(g.planAd()) + '</button><button type="button" class="ik-link" id="drPass">' + T("Mutfak pasaportu", "Kitchen passport") + "</button></span></div></div>" +
       '<div class="gn-sahne"><span class="gn-golge"></span><button type="button" class="gn-tabak' + (k ? " kesik" : "") + '" id="gnTabak" aria-label="' + esc(L(r, "title")) + '"' + (k ? ' style="--k:' + k + '"' : "") + ">" + (k ? '<img src="/tezgah/' + r.key + '-m.webp" alt="" decoding="async">' : '<img src="' + u + '" alt="" decoding="async">') +
       '</button><span class="buhar" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="gn-kapak" id="gnKapak"><img src="/tezgah/gumus.webp" alt="" decoding="async"></button></div>';
     $("drOpen").onclick = $("gnTabak").onclick = function () { openSheet(r.key); }; $("drPlan").onclick = g.plan; $("drPass").onclick = function () { window.dmRuh && dmRuh.pasAc(); };
@@ -63,7 +63,7 @@
   function OK(y) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (y < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '"/></svg>'; }
   function doldur() { var gr = window.dmGun && dmGun.sec(); te.l = dmRuh.havuz(te.m).filter(function (r) { return r !== gr; }); te.p = te.h = 0; te.d.forEach(function (n) { n._i = null; }); renk("moodBox", RUH[te.m]); olcTepsi(); yerTepsi(); yaziTepsi(); }
   function oge(i) { var n = te.l.length; return n ? te.l[(i % n + n) % n] : null; }
-  function olcTepsi() { var w = te.s.clientWidth, dr = w < 700; te.w = w; te.P = dr ? Math.min(210, w * .54) : sin(w * .2, 190, 290); te.R = dr ? w * 1.25 : Math.max(w * .8, 760); te.A = te.P * (dr ? 1.06 : 1.32) / te.R; te.s.style.setProperty("--p", te.P + "px"); te.s.style.setProperty("--r", te.R + "px"); te.s.style.height = Math.round(te.P * (dr ? 1.36 : 1.5) + (dr ? 10 : 46)) + "px"; }
+  function olcTepsi() { var w = te.s.clientWidth, dr = w < 700; te.w = w; te.P = dr ? Math.min(190, w * .48) : sin(w * .155, 170, 250); te.R = dr ? w * 1.25 : Math.max(w * .8, 760); te.A = te.P * (dr ? 1.06 : 1.32) / te.R; te.s.style.setProperty("--p", te.P + "px"); te.s.style.setProperty("--r", te.R + "px"); te.s.style.height = Math.round(te.P * (dr ? 1.32 : 1.42) + (dr ? 8 : 40)) + "px"; }
   function yerTepsi() {
     var c = Math.round(te.p), fark = sin(te.h - te.p, -4, 4), dr = te.w < 700;
     for (var k = -3; k <= 3; k++) {
@@ -94,18 +94,20 @@
   function mz(id) { var i = YERI[id]; return i == null ? '<span class="mz-e">' + ((PANTRY_BY[id] || {}).e || "") + "</span>" : '<span class="mz" style="background-position:' + (i % SUT) / (SUT - 1) * 100 + "% " + Math.floor(i / SUT) / (SAT - 1) * 100 + '%"></span>'; }
   var tn = { kat: "sik", kur: 0, n: [], dal: [], kb: [], su: [214, 164, 92], sv: 0, raf: 0, gor: false, son: 0, ilk: 1 };
   function tencere() {
-    if (!tn.kur) kurTencere(); $("pTitle").textContent = String(t("pTitle")).replace(/^[^\p{L}]+/u, ""); $("pDesc").textContent = t("pDesc"); $("pNote").textContent = t("pNote"); $("pq").placeholder = t("pSearch"); $("pSearchLbl").textContent = t("pSearchLbl"); $("pClear").textContent = T("Tencereyi boşalt", "Empty the pot");
+    if (!tn.kur) kurTencere(); $("pTitle").textContent = String(t("pTitle")).replace(/^[^\p{L}]+/u, ""); $("pDesc").textContent = t("pDesc"); $("pNote").textContent = t("pNote"); $("pq").placeholder = t("pSearch"); $("pSearchLbl").textContent = t("pSearchLbl"); $("pClear").textContent = T("Tencereyi boşalt", "Empty the pot"); D.querySelectorAll(".tn-alt .yn").forEach(function (b, i) { b.setAttribute("aria-label", i ? T("Sonraki malzemeler", "More ingredients") : T("Önceki malzemeler", "Previous ingredients")); });
     secenek(); esit(); tabaklar(); listeTencere();
   }
   function listeTencere() { var b = $("pResults"); if (!b.hidden) renderPantryResults(); }
   function secenek() {
     var q = norm(String(pantryQ || "").trim()), l, k = [["sik", T("Sık kullanılan", "Common")]].concat(PANTRY_CATS.map(function (c) { return [c.id, T({ veg: "Sebze ve meyve", meat: "Et ve balık", dairy: "Süt ve yumurta", grain: "Tahıl ve bakliyat", sweet: "Kuruyemiş ve tatlı", sauce: "Sos ve baharat" }[c.id], { veg: "Veg & fruit", meat: "Meat & fish", dairy: "Dairy & eggs", grain: "Grains & pulses", sweet: "Nuts & sweets", sauce: "Sauces & spices" }[c.id])]; })), kb = $("tnKat");
     kb.innerHTML = k.map(function (x) { return '<button type="button" data-k="' + x[0] + '" aria-pressed="' + (!q && tn.kat === x[0]) + '">' + esc(x[1]) + "</button>"; }).join("");
-    kb.querySelectorAll("button").forEach(function (b) { b.onclick = function () { tn.kat = b.dataset.k; if (pantryQ) { pantryQ = ""; $("pq").value = ""; } secenek(); $("pBox").scrollTop = 0; }; });
+    kb.querySelectorAll("button").forEach(function (b) { b.onclick = function () { tn.kat = b.dataset.k; if (pantryQ) { pantryQ = ""; $("pq").value = ""; } secenek(); }; });
     l = q ? PANTRY.filter(function (p) { return norm(p.tr + " " + p.en).indexOf(q) > -1; }) : tn.kat === "sik" ? SIK.map(function (i) { return PANTRY_BY[i]; }).filter(Boolean) : PANTRY.filter(function (p) { return p.cat === tn.kat; });
-    var bx = $("pBox"); bx.innerHTML = l.length ? '<div class="tn-ml">' + l.map(function (p) { return '<button type="button" class="tn-m" data-id="' + p.id + '" aria-pressed="' + pantrySel.has(p.id) + '">' + mz(p.id) + "<span>" + esc(PN(p)) + "</span></button>"; }).join("") + "</div>" : '<p class="p-empty">' + t("pNoMatch") + "</p>";
-    bx.querySelectorAll(".tn-m").forEach(function (b) { b.onclick = function () { degis(b.dataset.id, b); }; });
+    var bx = $("pBox"), im = tn.kat + "|" + q; if (bx._im !== im) { bx._im = im; bx.scrollLeft = 0; } bx.innerHTML = l.length ? '<div class="tn-ml">' + l.map(function (p) { return '<button type="button" class="tn-m" data-id="' + p.id + '" aria-pressed="' + pantrySel.has(p.id) + '">' + mz(p.id) + "<span>" + esc(PN(p)) + "</span></button>"; }).join("") + "</div>" : '<p class="p-empty">' + t("pNoMatch") + "</p>";
+    bx.querySelectorAll(".tn-m").forEach(function (b) { b.onclick = function () { if (ul.suruk) return; degis(b.dataset.id, b); }; }); okTn();
   }
+  /* malzeme kutusu yana kayar: tekerlek ve dikey parmak hareketi sayfada kalsın */
+  function okTn() { var bx = $("pBox"), o = D.querySelectorAll(".tn-alt .yn"), f = bx.scrollWidth - bx.clientWidth; o[0].disabled = bx.scrollLeft < 8; o[1].disabled = bx.scrollLeft > f - 8; o[0].parentNode.classList.toggle("tek", f < 8); }
   function kaydet() { store.set(K("bm-pantry"), Array.from(pantrySel)); say(); D.querySelectorAll("#pBox .tn-m").forEach(function (b) { b.setAttribute("aria-pressed", pantrySel.has(b.dataset.id)); }); }
   function degis(id, b) {
     if (pantrySel.has(id)) { pantrySel.delete(id); kaydet(); cikar(id); tabaklar(); listeTencere(); return; }
@@ -113,7 +115,7 @@
   }
   function say() { var n = pantrySel.size; $("pSel").textContent = n ? T(n + " malzeme tencerede", n + " in the pot") : T("Tencere boş, bir malzeme seç", "The pot is empty, pick an ingredient"); $("pClear").hidden = !n; $("tnTuval").setAttribute("aria-label", n ? T("Tenceredekiler: ", "In the pot: ") + Array.from(pantrySel).map(function (i) { return PN(PANTRY_BY[i]); }).join(", ") : T("Boş tencere", "Empty pot")); }
   function kurTencere() {
-    tn.kur = 1; tn.c = $("tnTuval"); tn.x = tn.c.getContext("2d"); var k = $("tnKap");
+    tn.kur = 1; tn.c = $("tnTuval"); surukle($("pBox")); $("pBox").addEventListener("scroll", okTn, { passive: true }); D.querySelectorAll(".tn-alt .yn").forEach(function (b, i) { b.innerHTML = OK(i ? 1 : -1); b.onclick = function () { var bx = $("pBox"); bx.scrollBy({ left: (i ? 1 : -1) * bx.clientWidth, behavior: RM ? "auto" : "smooth" }); }; }); tn.x = tn.c.getContext("2d"); var k = $("tnKap");
     if (window.ResizeObserver) new ResizeObserver(olcTn).observe(k); else addEventListener("resize", olcTn);
     gor($("pantry"), function (v) { if (v && !tn.im) { $("pantry").classList.add("yakin"); tn.im = new Image(); tn.im.onload = function () { tn.imh = tn.im.width / SUT; dur(); }; tn.im.src = "/tezgah/malzeme.webp"; } }, { rootMargin: "900px 0px" });
     gor(k, function (v) { tn.gor = v; if (v) { if (tn.ilk) { tn.ilk = 0; esit(); } tn.son = performance.now(); dur(); } }, { threshold: .15 });
@@ -212,7 +214,7 @@
     if (!hd.querySelector("h2")) {
       hd.insertAdjacentHTML("afterbegin", '<div class="ul-bas"><h2></h2><p></p></div><div class="cu-find"><input type="search" id="cuQ" autocomplete="off"></div>'); $("cuQ").oninput = function () { ul.q = norm(this.value.trim()); suz(); };
       ch.parentNode.insertAdjacentHTML("beforeend", '<button type="button" class="yn sol" data-y="-1">' + OK(-1) + '</button><button type="button" class="yn sag" data-y="1">' + OK(1) + "</button>"); ch.parentNode.querySelectorAll(".yn").forEach(function (b) { b.onclick = function () { ch.scrollBy({ left: +b.dataset.y * ch.clientWidth * .8, behavior: RM ? "auto" : "smooth" }); }; });
-      ch.parentNode.insertAdjacentHTML("afterend", '<button type="button" class="bt ul-tum" id="ulTum" aria-expanded="false"></button>'); $("ulTum").onclick = function () { ul.ac = !ul.ac; ch.classList.toggle("acik", ul.ac); this.setAttribute("aria-expanded", ul.ac); ulYazi(); if (!ul.ac) ortala(); }; surukle(ch); renk("ulkeler", YESIL); ch.addEventListener("scroll", uclar, { passive: true });
+      hd.insertAdjacentHTML("beforeend", '<button type="button" class="bt ul-tum" id="ulTum" aria-expanded="false"></button>'); $("ulTum").onclick = function () { ul.ac = !ul.ac; ch.classList.toggle("acik", ul.ac); this.setAttribute("aria-expanded", ul.ac); ulYazi(); if (!ul.ac) ortala(); }; surukle(ch); renk("ulkeler", YESIL); ch.addEventListener("scroll", uclar, { passive: true });
     }
     $("cuQ").placeholder = T("Mutfak ara…", "Find a cuisine…"); $("cuQ").setAttribute("aria-label", T("Mutfak ara", "Find a cuisine")); ch.parentNode.querySelector(".sol").setAttribute("aria-label", T("Geri kaydır", "Scroll back")); ch.parentNode.querySelector(".sag").setAttribute("aria-label", T("İleri kaydır", "Scroll on"));
     var im = LANG + ul.n; if (ch._im !== im) {
@@ -223,7 +225,7 @@
     ulYazi(); if (ul.sec !== state.country) { var ilk = ul.sec === null; ul.sec = state.country; yay(ilk); if (!ilk || state.country !== "all") ortala(); }
   }
   function ulke() { return state.country === "all" ? null : DATA.find(function (c) { return c.id === state.country; }); }
-  function ulYazi() { var c = ulke(), h = $("cuisines"); h.querySelector("h2").textContent = c ? CN(c) : T("Mutfaklar", "Cuisines"); h.querySelector("p").textContent = c ? T((ul.say[c.id] || 0) + " tarif aşağıda. Aynı tabağa yeniden dokunursan hepsi geri gelir.", (ul.say[c.id] || 0) + " recipes below. Tap the plate again to see them all.") : T("Bir tabağa dokun, o ülkenin tarifleri gelsin.", "Touch a plate to get that country's recipes."); $("ulTum").textContent = ul.ac ? T("Şeride dön", "Back to the strip") : T("Tüm mutfakları göster (" + (Object.keys(ul.say).length) + ")", "Show all cuisines (" + Object.keys(ul.say).length + ")"); }
+  function ulYazi() { var c = ulke(), h = $("cuisines"); h.querySelector("h2").textContent = c ? CN(c) : T("Mutfaklar", "Cuisines"); h.querySelector("p").textContent = c ? T((ul.say[c.id] || 0) + " tarif aşağıda. Aynı tabağa yeniden dokunursan hepsi geri gelir.", (ul.say[c.id] || 0) + " recipes below. Tap the plate again to see them all.") : T("Bir tabağa dokun, o ülkenin tarifleri gelsin.", "Touch a plate to get that country's recipes."); $("ulTum").textContent = ul.ac ? T("Şeride dön", "Back to the strip") : T("Tüm mutfaklar (" + Object.keys(ul.say).length + ")", "All cuisines (" + Object.keys(ul.say).length + ")"); }
   function suz() { var ch = $("chips"), n = 0; ch.querySelectorAll(".chip").forEach(function (b) { var v = !ul.q || norm(b.querySelector(".ul-a").textContent).indexOf(ul.q) > -1; b.hidden = !v; if (v) n++; }); ch.classList.toggle("az", n < 6); if (ul.q) ch.scrollLeft = 0; uclar(); }
   function uclar() { var ch = $("chips"); ch.classList.toggle("basta", ch.scrollLeft < 8); ch.classList.toggle("sonda", ch.scrollLeft > ch.scrollWidth - ch.clientWidth - 8); }
   function ortala() { var ch = $("chips"), b = ch.querySelector('[aria-pressed="true"]'); if (!b || ul.ac) return; ch.scrollTo({ left: b.offsetLeft - (ch.clientWidth - b.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" }); }

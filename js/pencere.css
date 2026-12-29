@@ -192,7 +192,6 @@ html body .p-search input,html body .cu-find input,html body .tools select{borde
 html body .cu-find input{padding-left:20px}
 html body .p-cat h3{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}
 html body .count{font-family:var(--sans);font-size:14px}
-html body .tp-adim li{border-radius:16px!important}
 /* kartlar */
 html body .card{border-radius:20px!important;border:1px solid var(--line)!important;overflow:hidden}
 html body .card:hover{border-color:color-mix(in srgb,var(--ink) 55%,var(--line))!important}

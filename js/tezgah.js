@@ -109,7 +109,7 @@
     built = true;
   }
   /* sitedeki "yazı boyutu" ayarı body'yi zoom ile büyütür; ekrandan okunan ölçüler buna bölünür */
-  function Z() { var w = el.stage.offsetWidth; return w ? el.stage.getBoundingClientRect().width / w || 1 : 1; }
+  function Z() { var w = root.offsetWidth; return w ? root.getBoundingClientRect().width / w || 1 : 1; }
   function hh() { var z = Z(); root.style.setProperty("--tz-vh", Math.round(innerHeight / z) + "px"); var bar = document.querySelector("header.bar"); if (bar) root.style.setProperty("--tz-hh", Math.round(bar.getBoundingClientRect().height / z) + "px"); }
 
   function mkDishes() {

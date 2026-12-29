@@ -20,11 +20,11 @@ window.Kure = (function () {
     y.addEventListener("keydown", function (e) { if (e.key === "Escape" && sec) { e.stopPropagation(); secim(null); cv.focus({ preventScroll: true }); } });
     var sah = y.querySelector(".ku-sahne"), yb = function () { if (acik) { boyut(); kay = kayT; ciz(); } };
     dokun(); if (window.ResizeObserver) new ResizeObserver(yb).observe(sah); else addEventListener("resize", yb);
-    /* ekranda değilken ve telefonda sayfa kayarken küre kare çizmez */
+    /* ekranda değilken ve sayfa kayarken küre kare çizmez: kaydırma takılmasın */
     if (window.IntersectionObserver) new IntersectionObserver(function (x) { gorunur = x[x.length - 1].isIntersecting; if (gorunur) dur(); }).observe(sah);
     /* tarif penceresi küreyi örterken durur, kapanınca sürer */
     if (window.MutationObserver) ["sheet", "cook"].forEach(function (id) { var e = $(id); if (e) new MutationObserver(function () { dur(); }).observe(e, { attributes: true, attributeFilter: ["class"] }); });
-    if (KABA) addEventListener("scroll", function () { kaydi = performance.now(); }, { passive: true });
+    addEventListener("scroll", function () { kaydi = performance.now(); }, { passive: true });
     addEventListener("dm-tarifler", function () { if (acik) { hesap(); metin(); yan(); dur(); } });
   }
   function sin(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -116,7 +116,7 @@ window.Kure = (function () {
   function yumus(t) { return 1 - Math.pow(1 - t, 4); }
   function kare(ts) {
     raf = 0; if (!acik || !gorunur || ortulu()) return; if (oto && KABA && ts - bas > 30000) oto = false;
-    var bos = oto && !uc && !tut && kay === kayT; if (bos && (ts - kaydi < 200 || (agir > 1 && (tek ^= 1)))) { raf = requestAnimationFrame(kare); return; }
+    var bos = oto && !tut && kay === kayT; if (bos && (ts - kaydi < 200 || (!uc && agir > 1 && (tek ^= 1)))) { raf = requestAnimationFrame(kare); return; }
     var dt = son ? Math.min((ts - son) / 1000, .05) : .016; son = ts; var dv = false;
     if (uc) { uc.t += dt / uc.d; var e = yumus(Math.min(1, uc.t)); lam = uc.l0 + (uc.l1 - uc.l0) * e; phi = uc.p0 + (uc.p1 - uc.p0) * e; zum = uc.z0 + (uc.z1 - uc.z0) * e; if (uc.t >= 1) { var b = uc.bit; uc = null; lam = ((lam + 540) % 360) - 180; if (b) b(); } else dv = true; }
     else if (!tut) { if (Math.abs(vL) > .3 || Math.abs(vP) > .3) { lam += vL * dt; phi = sin(phi + vP * dt, -75, 80); var f = Math.exp(-dt * 2.6); vL *= f; vP *= f; dv = true; } else if (oto) { lam += 5 * dt; dv = true; } }

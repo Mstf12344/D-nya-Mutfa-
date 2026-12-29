@@ -38,7 +38,7 @@
 .ku-bol{display:flex;flex-direction:column;min-height:0;animation:kuGel .5s .15s both cubic-bezier(.2,.7,.1,1)}
 .ku-bol h3{font:600 14px var(--sans);opacity:.72;margin:0 0 6px;color:inherit}
 .ku-bol>div{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
-.ku-bol button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:33px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:none;color:var(--w);font:500 14.5px var(--sans);text-align:left;cursor:pointer}
+.ku-bol button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:clamp(26px,calc((var(--bh) - 150px)/14),33px);padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:none;color:var(--w);font:500 14.5px var(--sans);text-align:left;cursor:pointer}
 .ku-bol button:hover{border-bottom-color:rgba(255,255,255,.7)}
 .ku-bol small{opacity:.68;font-size:13px}
 .ku-secili .ku-yan{width:clamp(270px,40%,360px);padding-bottom:26px;justify-content:flex-start}
@@ -72,21 +72,21 @@ html body #kuMut .ik{width:19px;height:19px}
 @media (max-width:760px){
   .tz[data-y="kure"] .tz-stage{display:none}
   .tz[data-y="kure"] .ku-yer{display:contents}
-  .ku-sahne{order:1;position:relative;inset:auto;height:min(98vw,430px);margin:-4px -18px 0}
+  .ku-sahne{order:1;position:relative;inset:auto;height:min(84vw,400px);margin:-2px -18px 0}
   .ku-zum{left:auto;right:14px;bottom:8px}
   .ku-sol{order:2}.ku-yan{order:3}.ku-secili .ku-yan{order:2}.ku-secili .ku-sol{order:3}
   .tz[data-y="kure"] .ku-sol{margin-top:6px;text-align:center}
-  .ku-sol h2{font-size:clamp(28px,8vw,36px);line-height:1.08}
-  .ku-sol>p{margin:8px 0 18px;font-size:15.5px}
+  .ku-sol h2{font-size:clamp(20px,6.1vw,30px);line-height:1.12}
+  .ku-sol>p{margin:6px 0 14px;font-size:15.5px}
   .ku-sol .rt-bas{width:100%;margin:0}
-  .ku-suz,.ku-bos{justify-content:center}
+  .ku-suz{justify-content:center;margin-top:14px}.ku-bos{display:none}
   .ku-secili .ku-sol>:is(h2,p){display:none}
   .tz[data-y="kure"].ku-secili .ku-sol{margin-top:22px}
-  .ku-yan,.ku-secili .ku-yan{position:static;width:auto;padding:0;margin-top:22px;display:block}
+  .ku-yan,.ku-secili .ku-yan{position:static;width:auto;padding:0;margin-top:18px;display:block}
   .ku-secili .ku-yan{margin-top:8px}
   .ku-bol h3{text-align:center;margin-bottom:10px}
-  .ku-bol>div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;overflow:visible}
-  .ku-bol button{width:auto;min-height:38px;padding:0 13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14px;gap:7px}
+  .ku-bol>div{display:flex;gap:7px;overflow:auto hidden;margin:0 -18px;padding:0 18px;scrollbar-width:none}.ku-bol>div::-webkit-scrollbar{display:none}
+  .ku-bol button{flex:none;width:auto;min-height:40px;padding:0 13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14px;gap:7px}
   .ku-l{overflow:visible;padding-bottom:0}
   .ku-y:nth-child(n+7){display:none}
 }

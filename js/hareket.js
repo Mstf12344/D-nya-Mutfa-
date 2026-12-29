@@ -184,7 +184,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
     }, { rootMargin: "0px 0px -6% 0px" });
-    D.querySelectorAll(".bigsearch,.legends,.tp-adim,.tp-kural,footer").forEach(function (el, i) {
+    D.querySelectorAll(".bigsearch,.legends,footer").forEach(function (el, i) {
       if (el.classList.contains("rv")) return;
       var r = el.getBoundingClientRect();
       if (r.top < innerHeight * .9) return; /* ilk ekranda olanlar açılış animasyonunu kullanır */

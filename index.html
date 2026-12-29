@@ -1118,7 +1118,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 html{background:var(--bg)}
 body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:48px 48px;background-attachment:fixed}
+  background-size:48px 48px;background-attachment:scroll}
 ::selection{background:var(--accent);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
@@ -1578,7 +1578,6 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
   </div>
 </section>
 <main class="wrap">
-  <div class="tz-foot"><p id="heroText"></p></div>
   <section class="bigsearch" id="bigSearch" aria-labelledby="bsTitle">
     <h2 id="bsTitle">🔍 Ne pişirmek istersin?</h2>
     <p id="bsSub">Yemek adı, malzeme ya da ülke yaz; 2000'den fazla tarif arasından hemen bulalım.</p>
@@ -1598,11 +1597,13 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     <div class="lg-track" id="lgTrack"></div>
   </section>
 
-  <section class="bant gn" id="dayRecipe" hidden><i class="bant-z" aria-hidden="true"></i><div class="gn-ic" id="gnIc"></div></section>
+  <div class="ikili" id="ikili">
+    <section class="bant gn" id="dayRecipe"><i class="bant-z" aria-hidden="true"></i><div class="gn-ic" id="gnIc"></div></section>
+    <section class="tp-bolum" id="tpBolum" aria-labelledby="tpBolumBaslik"></section>
+    <div class="ik-serit" id="tpSerit" hidden></div>
+  </div>
 
   <section class="bant te" id="moodBox" hidden><i class="bant-z" aria-hidden="true"></i><div class="te-ic" id="teIc"></div></section>
-
-  <section class="pantry tp-bolum" id="tpBolum" aria-labelledby="tpBolumBaslik"></section>
 
   <section class="bant tn" id="pantry"><i class="bant-z" aria-hidden="true"></i>
     <div class="tn-sol">
@@ -1612,7 +1613,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
         <input id="pq" type="search" autocomplete="off"></label>
       <div class="tn-kat" id="tnKat" role="group"></div>
       <div class="p-box" id="pBox"></div>
-      <p class="p-note" id="pNote"></p>
+      <div class="tn-alt"><p class="p-note" id="pNote"></p><button type="button" class="yn" data-y="-1"></button><button type="button" class="yn" data-y="1"></button></div>
     </div>
     <div class="tn-orta">
       <div class="tn-kap" id="tnKap"><img src="/tezgah/tencere.webp" alt="" loading="lazy" decoding="async"><canvas id="tnTuval" role="img"></canvas><span class="tn-buhar" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -1652,6 +1653,7 @@ button,a,.chip,.pchip,.card{touch-action:manipulation}
     </div>
     <p class="mdb-note" id="mdbNote"></p>
   </section>
+  <div class="tz-foot"><p id="heroText"></p></div>
 </main>
 
 <noscript><p><a href="/tarif/">Tüm tarifler / All recipes</a></p></noscript>
@@ -3962,7 +3964,7 @@ const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 /* ---- Hata kaydı: sitede oluşan JavaScript hatalarını anonim olarak Supabase'e yazar (oturum başına en çok 5, kişisel veri yok) ---- */
 (function(){
   if(location.protocol!=="https:"||/^(localhost|127\.)/.test(location.hostname))return;
-  const SURUM="dm-v75";let n=0;const seen=new Set();
+  const SURUM="dm-v76";let n=0;const seen=new Set();
   const cut=(s,k)=>String(s==null?"":s).slice(0,k);
   function send(msg,src,line){
     msg=cut(msg,500);if(!msg||/^Script error\.?$/i.test(msg)||/extension:\/\//.test(src||""))return;
@@ -7062,12 +7064,12 @@ var TXT={
       ph:"Tarif, mutfak veya komut ara…",acts:"Eylemler",secs:"Bölümler",cuisines:"Mutfaklar",recipes:"Tarifler",none:"Sonuç yok",
       pantry:"Mutfağımda ne var?",wheel:"Dünya küresi",fav:"Favorilerim",voice:"Şefin sesi",theme:"Temayı değiştir",acct:"Hesap / giriş",
       top:"Başa dön",toCuis:"Mutfaklara git",toRec:"Tariflere git",hintNav:"gezin",hintOpen:"aç",hintClose:"kapat",menu:"Menü",
-      rTop:"Başlangıç",rUye:"Üye tarifleri",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar sana dönsün"},
+      rTop:"Başlangıç",rUye:"Günün tarifi",rCuis:"Mutfaklar",rPan:"Dolap",rRec:"Tarifler",cap:"İmleci oynat, tabaklar sana dönsün"},
   en:{cuis:"Cuisines",cuisSub:"Browse like an atlas: touch a country, get its recipes.",find:"Find a cuisine…",all:"Show all cuisines",less:"Show fewer",
       ph:"Search recipes, cuisines or commands…",acts:"Actions",secs:"Sections",cuisines:"Cuisines",recipes:"Recipes",none:"No results",
       pantry:"What's in my kitchen?",wheel:"World globe",fav:"My favourites",voice:"Chef's voice",theme:"Switch theme",acct:"Account / sign in",
       top:"Back to top",toCuis:"Go to cuisines",toRec:"Go to recipes",hintNav:"navigate",hintOpen:"open",hintClose:"close",menu:"Menu",
-      rTop:"Start",rUye:"Member recipes",rCuis:"Cuisines",rPan:"Pantry",rRec:"Recipes",cap:"Move the pointer, the dishes turn"}
+      rTop:"Start",rUye:"Recipe of the day",rCuis:"Cuisines",rPan:"Pantry",rRec:"Recipes",cap:"Move the pointer, the dishes turn"}
 };
 function T(k){return TXT[lang()][k]}
 
@@ -7250,7 +7252,7 @@ function details(){
   addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(prog)},{passive:true});prog();
 }
 function rail(){
-  var items=[["rTop","#tz"],["rUye","#tpBolum"],["rPan","#pantry"],["rCuis","#cuisines"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
+  var items=[["rTop","#tz"],["rUye","#ikili"],["rPan","#pantry"],["rCuis","#cuisines"],["rRec","#count"]],nav=D.createElement("nav");nav.className="rail";nav.setAttribute("aria-label",lang()==="en"?"Page sections":"Sayfa bölümleri");
   items.forEach(function(it){var a=D.createElement("a");a.href="#";a.innerHTML="<span>"+T(it[0])+"</span>";a.onclick=function(e){e.preventDefault();var el=D.querySelector(it[1]);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:RM?"auto":"smooth"})};a.dataset.sel=it[1];nav.appendChild(a)});
   D.body.appendChild(nav);
   function spy(){var cur=0;items.forEach(function(it,i){var el=D.querySelector(it[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=i});nav.querySelectorAll("a").forEach(function(a,i){a.classList.toggle("on",i===cur)})}

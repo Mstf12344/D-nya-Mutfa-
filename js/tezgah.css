@@ -1,5 +1,5 @@
 /* Tezgâh: ana sayfa girişi. Tabağı çevir, kişi sayısını seç, üstünü tamamla, malzemeleri listene al. */
-.tz{--bh:clamp(560px,calc(var(--tz-vh,100svh) - var(--tz-hh,128px)),max(560px,min(920px,72vw)));--c:#12403A;--w:#F8F3EA;--k:#191512;position:relative;overflow:hidden;overflow:clip;color:var(--w);background:var(--c);isolation:isolate;font-family:var(--sans)}
+.tz{--bh:clamp(560px,calc(var(--tz-vh,100svh) - var(--tz-hh,128px) - 72px),max(560px,min(860px,66vw)));--c:#12403A;--w:#F8F3EA;--k:#191512;position:relative;overflow:hidden;overflow:clip;color:var(--w);background:var(--c);isolation:isolate;font-family:var(--sans)}
 .tz *{box-sizing:border-box}
 .tz-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
 .tz::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 52% 74% at 69% 46%,rgba(255,255,255,.13),transparent 70%),linear-gradient(to top,rgba(0,0,0,.22),transparent 46%)}
@@ -124,8 +124,8 @@
 .tz button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .tz-ctl:focus-visible{outline-offset:4px}
 
-/* girişin altındaki ince satır */
-.tz-foot{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+/* sayfanın sonundaki tanıtım satırı */
+.tz-foot{padding:22px 0}
 .tz-foot p{margin:0;font-size:16px;line-height:1.5;color:var(--muted);max-width:68ch}
 
 @media (min-width:761px){.tz[data-m="build"] :is(.tz-head,.tz-sec){display:none}.tz[data-m="build"] .tz-panel{margin-top:0}.tz[data-m="build"] .tz-sp{display:none}}
@@ -153,19 +153,14 @@
   .tz-link{align-self:center}
   .tz-bn{font-size:25px}.tz-roll{font-size:66px}.tz-sr{margin-top:10px}
   .tz-v-done{text-align:center}.tz-dp{margin-inline:auto}.tz-db{justify-content:center;margin-top:16px}
-  .tz-foot{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:380px){.tz-head{gap:11px}.tz-logo,.tz-tall .tz-logo{width:46px;height:46px;border-radius:13px}.tz-logo svg,.tz-tall .tz-logo svg{width:31px;height:31px}.tz h1{font-size:clamp(11.5px,3.5vw,13px)}.tz h1 .tz-ad{font-size:25px!important}.tz-sec button{padding:0 14px 0 11px;font-size:14px;gap:7px}}
 @media (prefers-reduced-motion:reduce){.tz *{transition-duration:.01s!important;animation:none!important}}
 
 /* geniş ekran: üst menü ve alttaki bölümler girişle aynı hizada, yanlarda boşluk kalmadan */
-.tp-sol,.tp-sag{min-width:0}
 @media (min-width:1280px){
   .wrap{max-width:2240px;padding-left:clamp(40px,5.5%,110px);padding-right:clamp(40px,5.5%,110px)}
   main.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px}
   main.wrap>*{grid-column:1/-1;min-width:0}
-  #tpBolum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
-  #tpBolum .tp-sag{padding-left:48px;border-left:1px solid var(--line)}
-  #tpBolum .tp-sag .tp-alt:first-child{margin-top:8px}
 }
 @media (min-width:1500px){.tz-foot p,.pantry .p-head p{max-width:none!important}}

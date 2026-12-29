@@ -64,18 +64,12 @@ const css=`
 .tp-rozet{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--surface);border:1px solid var(--line)}
 .tp-rozet.bekliyor{background:#fff4d6;color:#7a5200;border-color:#f0d58a}.tp-rozet.onayli{background:#e3f5e6;color:#1d6b2c;border-color:#a9dbb2}.tp-rozet.red{background:#fde4e4;color:#8f1d1d;border-color:#f1b3b3}
 .tp-bos{color:var(--muted);font-size:15px;margin:0 0 12px}
-.tp-adim{list-style:none;margin:4px 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tp-adim li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.tp-adim span{font-size:24px}.tp-adim b{font-size:15px}.tp-adim small{color:var(--muted);font-size:13px;line-height:1.4}
-.tp-bolum-sat{margin:0 0 6px;align-items:flex-start}.tp-bolum-sat .btn{height:46px;font-size:15px}
-.tp-kural{font-size:14px;color:var(--muted);padding-top:12px}.tp-kural summary{cursor:pointer;font-weight:700;color:var(--ink)}.tp-kural ul{margin:8px 0;padding-left:18px}.tp-kural li{margin:3px 0}
-.tp-alt{font-family:var(--display);font-size:18px;margin:20px 0 10px}
+.tp-kurallar{margin:12px 0 16px;padding-left:20px;font-size:15.5px;line-height:1.55}.tp-kurallar li{margin:7px 0}
 .tp-iz{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .tp-kc{scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
 .tp-kc-img{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--surface);font-size:42px;overflow:hidden}.tp-kc-img img{width:100%;height:100%;object-fit:cover;display:block}
 .tp-kc-t{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.tp-kc-t b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tp-kc-t small{color:var(--muted);font-size:13px}
-#tpBenim .tp-mini:first-of-type{border-top:0}
-@media (max-width:640px){.tp-adim{grid-template-columns:1fr;gap:8px}.tp-adim li{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.tp-adim li small{flex:1}.tp-adim b{min-width:84px}.tp-iz{grid-auto-columns:minmax(170px,190px)}}
+
 .tp-pbtn{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tp-pbtn .btn{width:auto;flex:1 1 auto;height:42px;font-size:14px;padding:0 14px}
 .tp-pbtn .tp-say{background:#c0392b;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:4px}
 .tp-modal{width:min(600px,calc(100% - 24px));padding:24px 20px 20px}
@@ -388,38 +382,27 @@ async function bolum(){
   const uye=RECIPES.filter(r=>r.src==="uye").sort((a,b)=>String(b.uyeTarih).localeCompare(String(a.uyeTarih))).slice(0,12);
   const enIyi=[...PUAN.entries()].map(([k,p])=>({r:RECIPES.find(x=>x.key===k),p})).filter(x=>x.r)
     .sort((a,b)=>(b.p.o*b.p.n+4*3.5)/(b.p.n+3.5)-(a.p.o*a.p.n+4*3.5)/(a.p.n+3.5)||b.p.n-a.p.n).slice(0,10);
-  let h=`<div class="tp-sol"><div class="p-head"><h2 id="tpBolumBaslik">👩‍🍳 ${T("Üye tarifleri","Member recipes")}</h2><p>${T("Sevdiğin bir tarifi fotoğrafıyla paylaş; hemen adınla yayınlansın, herkes deneyip puanlasın.","Share a recipe you love with a photo; it goes live under your name right away for everyone to try and rate.")}</p></div>
-  <ol class="tp-adim">
-    <li><span>📝</span><b>${T("Gönder","Send")}</b><small>${T("Tarifini ve yemeğin fotoğrafını ekle.","Add your recipe and a photo of the dish.")}</small></li>
-    <li><span>🎉</span><b>${T("Yayınlanır","Goes live")}</b><small>${T("Gönderdiğin anda adınla sitede görünür.","It appears on the site under your name instantly.")}</small></li>
-    <li><span>⭐</span><b>${T("Puanlanır","Gets rated")}</b><small>${T("Deneyenler puan verir, yorum yazar.","People who try it rate and review it.")}</small></li>
-  </ol>
-  <div class="tp-sat tp-bolum-sat"><button class="btn primary" type="button" id="tpBolumGonder">📝 ${T("Tarif gönder","Share a recipe")}</button>
-    <details class="tp-kural"><summary>${T("Kurallar","Rules")}</summary><ul>
+  el.innerHTML=`<div class="ik-yazi"><p class="gn-ust">${T("Üye tarifleri","Member recipes")}</p><h2 id="tpBolumBaslik">${T("Kendi tarifini ekle","Add your own recipe")}</h2>
+    <p class="ik-ac">${T("Fotoğrafıyla gönder; hemen adınla yayınlansın, deneyenler puanlasın.","Send it with a photo; it goes live under your name right away and people who try it can rate it.")}</p>
+    <div class="ik-bt"><button class="btn primary" type="button" id="tpBolumGonder">${T("Tarif ekle","Add a recipe")}</button><span class="ik-ek"><button class="ik-link" type="button" id="tpKural">${T("Kurallar","Rules")}</button><button class="ik-link" type="button" id="tpBenimTum" hidden>${T("Gönderdiklerim","My submissions")}</button></span></div></div>
+  <button type="button" class="ik-tabak" id="tpTabak" aria-label="${T("Kendi tarifini ekle","Add your own recipe")}"><span></span></button>`;
+  $$("tpBolumGonder").onclick=$$("tpTabak").onclick=tarifFormu;$$("tpKural").onclick=kurallar;$$("tpBenimTum").onclick=gonderdiklerim;
+  /* üyelerin gönderdikleri ve en çok puan alanlar: yalnız gerçekten varsa, ikilinin altında tek satır */
+  const se=$$("tpSerit"),var2=new Set(uye),li=uye.map(r=>kartcik(r,"👤 "+r.uyeAd)).concat(enIyi.filter(x=>!var2.has(x.r)).map(x=>kartcik(x.r,FLtxt(x.r))));
+  se.hidden=!li.length;
+  se.innerHTML=li.length?`<h3>${uye.length&&enIyi.length?T("Yeni gelenler ve en sevilenler","New and best loved"):uye.length?T("Son paylaşılan tarifler","Latest member recipes"):T("En çok puan alanlar","Top rated")}</h3><div class="tp-iz">${li.join("")}</div>`:"";
+  se.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>openSheet(b.dataset.ac));
+  const o=await oturum();if(sira!==bolumSira||!o)return;
+  $$("tpBenimTum").hidden=false;
+}
+function kurallar(){
+  pencere(T("Tarif ekleme kuralları","Rules for adding a recipe"),`<ul class="tp-kurallar">
       <li>${T("Tarif ve fotoğraf sana ait olmalı; internetten alınan fotoğraf kabul edilmez.","The recipe and photo must be yours; photos taken from the internet are not accepted.")}</li>
       <li>${T("Fotoğraf gerçekten o yemeği göstermeli.","The photo must actually show the dish.")}</li>
       <li>${T("Reklam, hakaret, kişisel bilgi ya da yanıltıcı sağlık bilgisi yayınlanmaz.","Ads, insults, personal data or misleading health claims are not published.")}</li>
       <li>${T("Günde en fazla 5 tarif gönderebilirsin; tarifini istediğin zaman silebilirsin.","You can send up to 5 recipes a day and delete yours at any time.")}</li>
       <li>${T("Kurallara uymayan tarifler site yöneticisi tarafından kaldırılır.","Recipes that break the rules are removed by the site admin.")}</li></ul>
-      <a href="/kosullar.html${EN()?"?lang=en":""}" target="_blank" rel="noopener">${T("Kullanım Koşulları","Terms of Use")}</a></details></div>
-  <div id="tpBenim"></div></div>
-  <div class="tp-sag">
-  <h3 class="tp-alt">🆕 ${T("Son paylaşılan tarifler","Latest member recipes")}</h3>
-  ${uye.length?`<div class="tp-iz">${uye.map(r=>kartcik(r,"👤 "+r.uyeAd)).join("")}</div>`:`<p class="tp-bos">${T("Henüz üye tarifi yok. İlk tarifi sen ekle, burada ilk sen görün!","No member recipes yet. Add the first one and be featured here!")}</p>`}
-  <h3 class="tp-alt">⭐ ${T("En çok puan alanlar","Top rated")}</h3>
-  ${enIyi.length?`<div class="tp-iz">${enIyi.map(x=>kartcik(x.r,FLtxt(x.r))).join("")}</div>`:`<p class="tp-bos">${T("Henüz puan verilmedi. Denediğin tariflere puan ver, en sevilenler burada görünsün.","No ratings yet. Rate recipes you've tried and the favourites will show up here.")}</p>`}</div>`;
-  el.innerHTML=h;
-  $$("tpBolumGonder").onclick=tarifFormu;
-  el.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>openSheet(b.dataset.ac));
-  const o=await oturum();if(sira!==bolumSira||!o)return;
-  const {data}=await o.c.from("uye_tarifleri").select("id,baslik,durum,red_nedeni,olusturma,foto").eq("kullanici_id",o.user.id).order("olusturma",{ascending:false}).limit(3);
-  if(sira!==bolumSira)return;
-  const box=$$("tpBenim");if(!box)return;
-  box.innerHTML=`<h3 class="tp-alt">📋 ${T("Gönderdiklerim","My submissions")}</h3>`+((data&&data.length)?data.map(x=>`<div class="tp-mini"><img src="${esc(PUB+kucuk(x.foto))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(x.baslik)}</b><small>${esc(tarih(x.olusturma))}</small> ${rozet(x.durum)}${x.durum==="red"&&x.red_nedeni?`<small style="display:block">${T("Neden","Reason")}: ${esc(x.red_nedeni)}</small>`:""}</div>${x.durum==="onayli"?`<button class="link-btn" type="button" data-ac="uy-${esc(x.id)}">${T("Aç","Open")}</button>`:""}</div>`).join("")
-    +`<button class="link-btn" type="button" id="tpBenimTum">${T("Tümünü gör ve yorumlarım →","See all, including my reviews →")}</button>`
-    :`<p class="tp-bos">${T("Henüz tarif göndermedin.","You haven't shared a recipe yet.")} <button class="link-btn" type="button" id="tpBenimTum" style="padding:0">${T("Yorumlarım →","My reviews →")}</button></p>`);
-  box.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>openSheet(b.dataset.ac));
-  $$("tpBenimTum").onclick=gonderdiklerim;
+      <p style="margin:0"><a href="/kosullar.html${EN()?"?lang=en":""}" target="_blank" rel="noopener">${T("Kullanım Koşulları","Terms of Use")}</a></p>`);
 }
 function FLtxt(r){try{return CN(r.country)}catch(e){return""}}
 let bolumT=0;function bolumYenile(){clearTimeout(bolumT);bolumT=setTimeout(()=>{try{bolum()}catch(e){}},80)}
