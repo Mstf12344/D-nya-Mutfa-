@@ -22,8 +22,8 @@
   function satir(id, ic, f) { var b = $(id); if (!b) { b = D.createElement("button"); b.type = "button"; b.className = "ms-row"; b.id = id; b.innerHTML = "<span></span><b></b><em>›</em>"; b.onclick = f; } b.querySelector("span").innerHTML = IK(ic); return b; }
   var G = [
     ["mutfak", [["msPan", "jar", tik("pantryBtn")], ["msShop", "basket"], ["msPlan", "calendar"], ["msTm", "timer"], ["msConv", "scale"], ["msDiet", "leaf"]]],
-    ["kesfet", [["msWheel", "compass", tik("wheelBtn")], ["msPass", "passport"], ["msQuiz", "quiz"]]],
-    ["gorunum", [["msLang", "globe"], ["msTheme", "theme"], ["msSize", "text"], ["msVoice", "speak", tik("vsBtn")], ["msGate", "key"]]]
+    ["kesfet", [["msWheel", "globe", tik("wheelBtn")], ["msPass", "passport"], ["msQuiz", "quiz"]]],
+    ["gorunum", [["msLang", "speak"], ["msTheme", "theme"], ["msSize", "text"], ["msVoice", "sound", tik("vsBtn")], ["msGate", "key"]]]
   ];
   window.menuKur = function () {
     G.forEach(function (g) {
@@ -35,7 +35,7 @@
   function metin() {
     var o = { "msG-mutfak": T("Mutfağın", "Your kitchen"), "msG-kesfet": T("Keşfet", "Explore"), "msG-gorunum": T("Site", "Site") };
     Object.keys(o).forEach(function (k) { var e = $(k); if (e) e.firstChild.textContent = o[k]; });
-    var y = { msPan: T("Elimde ne var?", "What's in my kitchen?"), msWheel: T("Yemek çarkı", "Food wheel"), msVoice: T("Şefin sesi", "Chef's voice"), msGate: typeof PROFILE !== "undefined" && PROFILE ? T("Hesabı değiştir", "Switch account") : T("Giriş yap / Kayıt ol", "Sign in / Sign up") };
+    var y = { msPan: T("Elimde ne var?", "What's in my kitchen?"), msWheel: T("Dünya küresi", "World globe"), msVoice: T("Şefin sesi", "Chef's voice"), msGate: typeof PROFILE !== "undefined" && PROFILE ? T("Hesabı değiştir", "Switch account") : T("Giriş yap / Kayıt ol", "Sign in / Sign up") };
     Object.keys(y).forEach(function (k) { var e = $(k); if (e) e.querySelector("b").textContent = y[k]; });
     $("msTitle").textContent = T("Menü", "Menu");
     var bl = function (i, a, b) { var e = $(i); if (!e) return; var l = e.querySelector(".bl"); if (l) l.textContent = T(a, b); e.title = T(a, b); e.setAttribute("aria-label", T(a, b)); };
