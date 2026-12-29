@@ -10,23 +10,20 @@ window.Kure = (function () {
   var YER = { "x-north-american": [-100, 45], "x-african": [20, 3], "x-mediterranean": [16, 37], "x-asian": [92, 42], "x-caribbean": [-68, 17], "x-southeast-asian": [112, 8], "x-european": [14, 50], "x-east-asian": [116, 36], "x-south-asian": [79, 19], "x-middle-eastern": [45, 27], "x-north-african": [10, 28], "x-central-american": [-86, 14], "x-gibraltar": [-5.35, 36.14], "x-maltese": [14.4, 35.9], "x-american": [-98, 39], fr: [2.5, 46.6], "x-norwegian": [9, 61], "x-russian": [60, 57], "x-canadian": [-100, 56], "x-dutch": [5.5, 52.2], "x-portuguese": [-8, 39.6], es: [-3.6, 40.2], "x-chilean": [-71, -33], "x-british": [-1.8, 53], "x-danish": [9.4, 56], jp: [138, 36.4], "x-new-zealander": [172, -42] };
   var BOLGE = ["x-african", "x-asian", "x-middle-eastern", "x-mediterranean", "x-north-american", "x-south-asian", "x-caribbean", "x-european", "x-southeast-asian", "x-east-asian", "x-north-african", "x-central-american", "x-jewish", "x-unknown"];
   var kok, cv, cx2, U = [], veri = null, merkez = {}, say = {}, pisen = {}, sec = null, ust = null, acik = false;
-  var lam = 25, phi = 28, zum = 1, vL = 0, vP = 0, R = 200, CX = 0, CY = 0, W = 0, H = 0, dpr = 1, raf = 0, son = 0, oto = !RM, uc = null, agir = 0, resim = {}, isaret = [], kay = 0, kayT = 0, sol = 0, gorunur = true, kaydi = 0, tek = 0;
+  var lam = 25, phi = 28, zum = 1, vL = 0, vP = 0, R = 200, CX = 0, CY = 0, W = 0, H = 0, dpr = 1, raf = 0, son = 0, oto = !RM, uc = null, agir = 0, resim = {}, isaret = [], kay = 0, kayT = 0, sol = 0, gorunur = true, kaydi = 0, tek = 0, bas = 0;
   var KABA = false; try { KABA = matchMedia("(pointer:coarse)").matches; } catch (e) {}
   function dar() { return innerWidth <= 760; }
 
   function kur() {
-    kok = $("tz"); var z = D.createElement("div"), s = D.createElement("div"), y = D.createElement("div");
-    z.className = "ku-zemin"; kok.insertBefore(z, kok.querySelector(".tz-in"));
-    s.className = "ku-sol"; s.innerHTML = '<h2 id="kuBas"></h2><p id="kuAcik"></p><button type="button" class="rt-bas" id="kuRast"><span></span><i>' + IK("dice") + '</i></button><div class="ku-suz" id="kuSuz"></div><div class="ku-bos" id="kuBos"></div>';
-    kok.querySelector(".tz-col").insertBefore(s, kok.querySelector(".tz-sp"));
-    y.className = "ku-yer"; y.innerHTML = '<div class="ku-sahne"><canvas id="kuTuval" tabindex="0" role="application"></canvas><div class="ku-zum"><button type="button" data-z="1.35">+</button><button type="button" data-z=".74">−</button></div></div><aside class="ku-yan" id="kuYan" aria-live="polite"></aside>';
-    kok.querySelector(".tz-in").appendChild(y); cv = $("kuTuval"); cx2 = cv.getContext("2d"); $("kuRast").onclick = rastgele;
+    kok = $("tz"); var y = kok.querySelector(".ku-yer"); cv = $("kuTuval"); cx2 = cv.getContext("2d"); $("kuRast").lastChild.innerHTML = IK("dice"); $("kuRast").onclick = rastgele;
     y.querySelectorAll("[data-z]").forEach(function (b) { b.onclick = function () { oto = false; uc = { t: 0, d: .35, l0: lam, p0: phi, z0: zum, l1: lam, p1: phi, z1: sin(zum * +b.dataset.z, 1, 4.5) }; dur(); }; });
     y.addEventListener("keydown", function (e) { if (e.key === "Escape" && sec) { e.stopPropagation(); secim(null); cv.focus({ preventScroll: true }); } });
     var sah = y.querySelector(".ku-sahne"), yb = function () { if (acik) { boyut(); kay = kayT; ciz(); } };
     dokun(); if (window.ResizeObserver) new ResizeObserver(yb).observe(sah); else addEventListener("resize", yb);
     /* ekranda değilken ve telefonda sayfa kayarken küre kare çizmez */
     if (window.IntersectionObserver) new IntersectionObserver(function (x) { gorunur = x[x.length - 1].isIntersecting; if (gorunur) dur(); }).observe(sah);
+    /* tarif penceresi küreyi örterken durur, kapanınca sürer */
+    if (window.MutationObserver) ["sheet", "cook"].forEach(function (id) { var e = $(id); if (e) new MutationObserver(function () { dur(); }).observe(e, { attributes: true, attributeFilter: ["class"] }); });
     if (KABA) addEventListener("scroll", function () { kaydi = performance.now(); }, { passive: true });
     addEventListener("dm-tarifler", function () { if (acik) { hesap(); metin(); yan(); dur(); } });
   }
@@ -114,10 +111,11 @@ window.Kure = (function () {
   }
 
   /* ---------- hareket ---------- */
-  function dur() { if (!raf && acik && gorunur) { son = 0; raf = requestAnimationFrame(kare); } }
+  function ortulu() { return ["sheet", "cook"].some(function (id) { var e = $(id); return e && e.classList.contains("open"); }); }
+  function dur() { if (!raf && acik && gorunur && !ortulu()) { son = 0; raf = requestAnimationFrame(kare); } }
   function yumus(t) { return 1 - Math.pow(1 - t, 4); }
   function kare(ts) {
-    raf = 0; if (!acik || !gorunur) return;
+    raf = 0; if (!acik || !gorunur || ortulu()) return; if (oto && KABA && ts - bas > 30000) oto = false;
     var bos = oto && !uc && !tut && kay === kayT; if (bos && (ts - kaydi < 200 || (agir > 1 && (tek ^= 1)))) { raf = requestAnimationFrame(kare); return; }
     var dt = son ? Math.min((ts - son) / 1000, .05) : .016; son = ts; var dv = false;
     if (uc) { uc.t += dt / uc.d; var e = yumus(Math.min(1, uc.t)); lam = uc.l0 + (uc.l1 - uc.l0) * e; phi = uc.p0 + (uc.p1 - uc.p0) * e; zum = uc.z0 + (uc.z1 - uc.z0) * e; if (uc.t >= 1) { var b = uc.bit; uc = null; lam = ((lam + 540) % 360) - 180; if (b) b(); } else dv = true; }
@@ -187,11 +185,11 @@ window.Kure = (function () {
   function tus() { D.querySelectorAll("#tzSec button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.y === "kure") === acik)); }); $("tz").dataset.y = acik ? "kure" : "yemek"; }
   function ac(id) {
     if (!kok) kur(); var ilk = !acik; if (ilk && window.Tezgah) Tezgah.bosalt(); acik = true; tus(); sec = null; ust = null; zum = 1; hesap(); metin(); yan(); boyut();
-    if (ilk) { kay = kayT; oto = !RM; if (!RM && !id) { uc = { t: 0, d: 1.9, l0: lam - 130, l1: lam, p0: 6, p1: 28, z0: 1, z1: 1 }; lam -= 130; phi = 6; } }
+    if (ilk) { kay = kayT; oto = !RM; bas = performance.now(); var sh = kok.querySelector(".ku-sahne"); sh.classList.remove("gel"); sh.offsetWidth; sh.classList.add("gel"); if (!RM && !id) { uc = { t: 0, d: 1.9, l0: lam - 130, l1: lam, p0: 6, p1: 28, z0: 1, z1: 1 }; lam -= 130; phi = 6; } }
     ciz(); dur();
     yukle().then(function () { if (!acik) return; hesap(); if (id) secim(DATA.find(function (c) { return c.id === id; })); dur(); }).catch(function () {});
   }
-  function kapat() { if (!acik) return; acik = false; cancelAnimationFrame(raf); raf = 0; uc = null; sec = null; kok.classList.remove("ku-secili"); tus(); }
+  function kapat() { if (!acik) return; acik = false; cancelAnimationFrame(raf); raf = 0; uc = null; sec = null; kok.classList.remove("ku-secili"); tus(); if (window.Tezgah && Tezgah.goster) Tezgah.goster(); }
   /* sitenin başka yerinden açılınca giriş bölümüne götürür */
   function git2(id) { ac(id); scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); }
 
@@ -204,6 +202,8 @@ window.Kure = (function () {
   }
   function yaz() { var p = $("kuPas"); if (p) p.textContent = T("Kürede gör", "See on the globe"); var m = $("kuMut"); if (m) m.innerHTML = IK("globe") + T("Dünya küresi", "World globe"); var w = $("wheelBtn"); if (w) { w.title = T("Dünya küresi", "World globe"); } if (acik) { metin(); yan(); dur(); } }
   var _s = whStatic; whStatic = function () { _s.apply(this, arguments); yaz(); };
+  /* site küreyle açılır */
+  try { ac(); } catch (e) { console.error("kure", e); $("tz").dataset.y = "yemek"; }
   if (D.readyState === "complete") bagla(); else addEventListener("load", bagla); setTimeout(bagla, 0);
   return { ac: ac, kapat: kapat, _d: function () { return { lam: lam, phi: phi, zum: zum, sec: sec && sec.id, n: U.length, say: say, agir: agir }; } };
 })();

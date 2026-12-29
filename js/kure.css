@@ -9,11 +9,11 @@
 .ku-sol>p{margin:14px 0 24px;font-size:16.5px;line-height:1.5;opacity:.86}
 .ku-sol .rt-bas{min-width:270px}
 .ku-sol .rt-bas:disabled{opacity:.6}
-.ku-suz{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ku-suz{min-height:40px;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .ku-suz button{height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--w);font:600 14px var(--sans);cursor:pointer}
 .ku-suz button:hover{background:rgba(255,255,255,.12)}
 .ku-suz [aria-pressed="true"]{background:var(--w)!important;color:var(--k);border-color:var(--w)}
-.ku-bos{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:14px;opacity:.86}
+.ku-bos{min-height:22px;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:14px;opacity:.86}
 .ku-bos p{display:flex;align-items:center;gap:9px;margin:0}
 .ku-bos i{width:14px;height:14px;border-radius:4px;background:#F1E8D6;flex:none}.ku-bos .k2{background:#EDB04C}
 
@@ -25,7 +25,7 @@
   .ku-yer{grid-area:1/2;position:relative;min-width:0}
 }
 .tz[data-y="kure"] .ku-yer{display:block}
-.ku-sahne{position:absolute;inset:0 0 0 -72px;animation:kuBuyu .75s both cubic-bezier(.2,.8,.15,1)}
+.ku-sahne{position:absolute;inset:0 0 0 -72px}.ku-sahne.gel{animation:kuBuyu .75s both cubic-bezier(.2,.8,.15,1)}
 .ku-sahne canvas{position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline:none}
 .ku-sahne canvas:active{cursor:grabbing}
 .ku-sahne canvas:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:-10px;border-radius:24px}
@@ -90,4 +90,4 @@ html body #kuMut .ik{width:19px;height:19px}
   .ku-l{overflow:visible;padding-bottom:0}
   .ku-y:nth-child(n+7){display:none}
 }
-@media (prefers-reduced-motion:reduce){.ku-sol,.ku-sahne,.ku-bol,.ku-bas{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ku-sol,.ku-sahne,.ku-sahne.gel,.ku-bol,.ku-bas{animation:none!important}}
