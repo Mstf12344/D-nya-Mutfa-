@@ -10,7 +10,6 @@
   var gor = function (id) { return function () { var e = $(id); return !!e && !e.hidden; }; };
   var icte = function (id) { return function () { var e = $(id), b = e && e.querySelector('button[id$="Close"],button.x,.pm-x,button[aria-label="Close"],button[aria-label="Kapat"]'); if (b) b.click(); else if (e) e.hidden = true; }; };
   var KAT = [
-    ["kure", function () { var e = $("kure"); return !!e && e.classList.contains("open"); }, function () { window.Kure && Kure.kapat(); }],
     ["sheet", function () { return $("sheet").classList.contains("open"); }, function () { closeSheet(); }],
     ["cook", function () { return $("cook").classList.contains("open"); }, function () { closeCook(); }],
     ["whModal", gor("whModal"), tik("whClose")]
@@ -65,7 +64,6 @@
     try { if (location.search.indexOf("tarif=") >= 0) history.replaceState(null, "", "/"); } catch (e) {}
     var g = new MutationObserver(sor); KAT.forEach(function (k) { var e = $(k[0]); if (e) g.observe(e, { attributes: true, attributeFilter: ["hidden", "class"] }); });
     var _s = window.renderSheet; if (typeof _s === "function") window.renderSheet = function () { var r = _s.apply(this, arguments); sor(); return r; };
-    window.dmGezintiEkle = function (id) { var e = $(id); if (e) g.observe(e, { attributes: true, attributeFilter: ["hidden", "class"] }); };
     sor();
   }
   if (D.readyState === "complete") kur(); else addEventListener("load", kur);
