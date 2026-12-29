@@ -5,13 +5,16 @@
    bayrak/xx.png        : ülke bayrakları
    Türkçe ad, malzeme ve yapılışlar tools/ceviri/ klasöründen gelir (t, T, vt, S / adımda S, N, A).
    Kullanım: python3 tools/veri_bol.py"""
-import json,os,sys,base64
+import json,os,re,sys,base64
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 N=24
 s=open(R+'veri/veri.js',encoding='utf8').read();dec=json.JSONDecoder()
 def al(ad):
     i=s.index(ad+'=JSON.parse(')+len(ad)+12;return json.loads(dec.raw_decode(s,i)[0])
 W=al('WB_DATA');F=al('MDB_FLAGS')
+# siteden kaldırılanlar (index.html'deki WB_HIDE) dosyalara hiç yazılmaz
+GIZLI={int(x) for x in re.search(r'const WB_HIDE=new Set\(\[([\d,]+)\]\)',open(R+'index.html',encoding='utf8').read()).group(1).split(',')}
+W=[o for o in W if o['i'] not in GIZLI]
 sys.path.insert(0,R+'tools/ceviri')
 import kur
 TR=kur.kur()[1]
